@@ -19,8 +19,8 @@ export const site: SiteConfig = {
 
   location: 'Paris, France',
 
-  // À compléter : l'adresse publique du site une fois en ligne (ex. https://imad-portfolio.fr).
-  url: '',
+  // Adresse publique du site (GitHub Pages). À modifier si vous utilisez un nom de domaine.
+  url: 'https://guettss.github.io/portfolio-bts-sio',
 
   contact: {
     // À compléter : laissez vide pour masquer le lien correspondant.
