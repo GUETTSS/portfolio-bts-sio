@@ -133,7 +133,7 @@ export function VeillePage() {
                     )}
                   >
                     {item.label}
-                    <span className="font-mono text-[0.62rem] text-subtle">{countFor(item.id)}</span>
+                    <span className="font-mono text-[0.75rem] text-muted">{countFor(item.id)}</span>
                   </button>
                 )
               },

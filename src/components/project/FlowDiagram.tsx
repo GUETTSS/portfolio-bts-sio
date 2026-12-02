@@ -1,5 +1,6 @@
 import { m } from 'motion/react'
 import type { CSSProperties } from 'react'
+import { cn } from '../../lib/cn'
 import { easeLuxe } from '../../lib/motion'
 import type { FlowDiagram as FlowDiagramType } from '../../types/content'
 
@@ -7,17 +8,22 @@ import type { FlowDiagram as FlowDiagramType } from '../../types/content'
  * Schéma de principe : un « rail » qui relie les étapes d'un flux technique.
  * Horizontal à partir de la tablette, vertical sur mobile. Le tracé se dessine à l'apparition.
  */
-export function FlowDiagram({ diagram }: { diagram: FlowDiagramType }) {
+export function FlowDiagram({ diagram, compact = false }: { diagram: FlowDiagramType; compact?: boolean }) {
   const count = diagram.nodes.length
 
   return (
     <figure className="border border-line bg-surface [background-image:radial-gradient(var(--c-line)_0.7px,transparent_0.7px)] [background-size:16px_16px]">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line px-6 py-4 sm:px-8">
+      <div
+        className={cn(
+          'flex flex-wrap items-baseline justify-between gap-3 border-b border-line px-6 sm:px-8',
+          compact ? 'py-2.5' : 'py-4',
+        )}
+      >
         <p className="display text-[1.3rem] text-fg">{diagram.title}</p>
         <span className="label-meta">Schéma de principe</span>
       </div>
 
-      <div className="px-6 py-10 sm:px-8 sm:py-12">
+      <div className={cn('px-6 sm:px-8', compact ? 'py-6' : 'py-10 sm:py-12')}>
         <ol
           className="relative grid grid-cols-1 gap-8 md:grid-cols-[repeat(var(--cols),minmax(0,1fr))] md:gap-4"
           style={{ '--cols': count } as CSSProperties}
@@ -58,7 +64,7 @@ export function FlowDiagram({ diagram }: { diagram: FlowDiagramType }) {
         </ol>
       </div>
 
-      {diagram.caption && (
+      {diagram.caption && !compact && (
         <figcaption className="border-t border-line px-6 py-3 text-[0.78rem] text-subtle italic sm:px-8">
           {diagram.caption}
         </figcaption>

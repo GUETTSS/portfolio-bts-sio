@@ -29,11 +29,31 @@ npm run preview   # prévisualise la version de production → http://localhost:
 | `npm run lint`         | Analyse statique (oxlint)                                  |
 | `npm run typecheck`    | Vérification des types                                     |
 | `npm run format`       | Mise en forme du code (Prettier + tri des classes Tailwind) |
+| `npm test`             | Build + tests de bout en bout Playwright (`tests/e2e`)     |
 
 ## Stack
 
 React 19, TypeScript, Vite, Tailwind CSS 4, Motion, three.js (React Three Fiber), Lucide,
 React Router. Polices auto-hébergées (Cormorant Garamond, Manrope, JetBrains Mono).
+
+## Mode présentation (oral)
+
+Ouvrez **`/presentation`** (bouton « Lancer le mode présentation » sur la page Parcours BTS SIO,
+ou commande `Start-Presentation` dans le terminal) : le déroulé de l'oral, diapositive par
+diapositive, dans l'ordre du synoptique (Accueil, Épreuves, Ateliers, Certifications, Veille,
+Questions).
+
+| Touche              | Action                              |
+| ------------------- | ----------------------------------- |
+| → / Espace          | Diapositive suivante                |
+| ←                   | Diapositive précédente              |
+| Début / Fin         | Première / dernière diapositive     |
+| F                   | Plein écran                         |
+| T                   | Démarrer / mettre en pause le chronomètre (objectif 10 min) |
+| Échap               | Quitter                             |
+
+Les diapositives sont générées à partir de `src/data/` : complétez vos données, la présentation
+se met à jour. Les rubriques vides n'apparaissent pas.
 
 ## Interactions
 
@@ -41,6 +61,8 @@ React Router. Polices auto-hébergées (Cormorant Garamond, Manrope, JetBrains M
   réalisation correspondante ; la scène suit la souris et se traverse au défilement.
 - **Terminal** : bouton en bas à droite, `Ctrl+K` ou touche `²`. Essayez `help`, `whoami`,
   `Get-Projets`, `Open-Projet 1`, `Get-Competences cloud`, `Set-Theme clair`, `Open-CV`.
+- Tableau de synthèse : cliquez sur C1 à C6 pour mettre en évidence les réalisations associées.
+- Compétences : filtre par contexte (alternance, formation, personnel).
 - Cartes inclinables, boutons magnétiques, thème en révélation circulaire.
 - Tout est désactivé ou simplifié si l'appareil le demande (écran tactile, « réduire les
   animations », WebGL indisponible).

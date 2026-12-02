@@ -42,9 +42,12 @@ export function BtsOverview() {
             Tableau de synthèse, situations professionnelles, fiches descriptives, preuves et certifications sont
             regroupés sur une page dédiée.
           </p>
-          <Button to="/parcours-bts" className="shrink-0">
-            Tableau de synthèse
-          </Button>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Button to="/parcours-bts">Tableau de synthèse</Button>
+            <Button to="/presentation" variant="outline">
+              Mode présentation
+            </Button>
+          </div>
         </Reveal>
       </div>
     </section>

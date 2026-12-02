@@ -1,4 +1,4 @@
-import { Clock, Download, FileText, Plus } from 'lucide-react'
+import { Clock, Download, FileText, Plus, Presentation } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { CompetencyMatrix } from '../components/bts/CompetencyMatrix'
@@ -160,6 +160,14 @@ export function BtsPage() {
           <div className="mb-5 flex items-center gap-3 text-muted">
             <Clock aria-hidden="true" className="size-4 text-accent" strokeWidth={1.25} />
             <p className="text-[0.85rem]">Présentation : environ 10 minutes, dont 3 à 4 minutes de veille.</p>
+          </div>
+          <div className="mb-8 flex flex-wrap items-center gap-4">
+            <Button to="/presentation" leadingIcon={<Presentation strokeWidth={1.5} />}>
+              Lancer le mode présentation
+            </Button>
+            <p className="text-[0.85rem] text-muted">
+              Le déroulé de l'oral, diapositive par diapositive (flèches du clavier, plein écran, chronomètre).
+            </p>
           </div>
           <nav aria-label="Synoptique de la présentation">
             <ol className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">

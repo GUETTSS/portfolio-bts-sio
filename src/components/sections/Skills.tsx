@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { skillCategories, skillContextLabels, skillLevels } from '../../data/skills'
+import { cn } from '../../lib/cn'
 import { showPlaceholders } from '../../lib/config'
-import type { SkillLevel } from '../../types/content'
+import type { SkillContext, SkillLevel } from '../../types/content'
 import { Icon } from '../ui/Icon'
 import { LevelMeter } from '../ui/LevelMeter'
 import { Pending } from '../ui/Pending'
@@ -9,7 +11,24 @@ import { SectionHeader } from '../ui/SectionHeader'
 
 const levels: SkillLevel[] = [1, 2, 3, 4]
 
+type ContextFilter = 'tous' | SkillContext
+
+const filters: { id: ContextFilter; label: string }[] = [
+  { id: 'tous', label: 'Tous les contextes' },
+  { id: 'alternance', label: skillContextLabels.alternance },
+  { id: 'formation', label: skillContextLabels.formation },
+  { id: 'personnel', label: skillContextLabels.personnel },
+]
+
+const visibleSkills = skillCategories.flatMap((category) =>
+  category.skills.filter((skill) => skill.verified !== false || showPlaceholders),
+)
+
 export function Skills() {
+  // Filtre par contexte : met en évidence ce qui est pratiqué en alternance, en formation ou à titre personnel
+  const [filter, setFilter] = useState<ContextFilter>('tous')
+  const matches = (contexts: SkillContext[]) => filter === 'tous' || contexts.includes(filter)
+
   return (
     <section id="competences" aria-labelledby="competences-title" className="border-t border-line py-28 md:py-36">
       <div className="container-luxe">
@@ -28,7 +47,34 @@ export function Skills() {
           />
         )}
 
-        <div className="mt-16 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+        <div role="group" aria-label="Filtrer les compétences par contexte" className="mt-14 flex flex-wrap gap-2">
+          {filters.map((item) => {
+            const count =
+              item.id === 'tous'
+                ? visibleSkills.length
+                : visibleSkills.filter((skill) => skill.contexts.includes(item.id as SkillContext)).length
+            const active = filter === item.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setFilter(item.id)}
+                aria-pressed={active}
+                className={cn(
+                  'inline-flex h-10 items-center gap-2 border px-4 text-[0.88rem] transition-colors duration-500',
+                  active
+                    ? 'border-accent bg-accent/10 text-fg'
+                    : 'border-line text-muted hover:border-line-strong hover:text-fg',
+                )}
+              >
+                {item.label}
+                <span className="font-mono text-[0.75rem] text-muted">{count}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-8 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {skillCategories.map((category, categoryIndex) => {
             const skills = category.skills.filter((skill) => skill.verified !== false || showPlaceholders)
             return (
@@ -42,7 +88,13 @@ export function Skills() {
 
                   <ul className="mt-8 divide-y divide-line border-t border-line">
                     {skills.map((skill) => (
-                      <li key={skill.name} className="flex items-center justify-between gap-4 py-3.5">
+                      <li
+                        key={skill.name}
+                        className={cn(
+                          'flex items-center justify-between gap-4 py-3.5 transition-opacity duration-500',
+                          !matches(skill.contexts) && 'opacity-25',
+                        )}
+                      >
                         <div className="min-w-0">
                           <p className="text-[0.93rem] text-fg">
                             {skill.name}

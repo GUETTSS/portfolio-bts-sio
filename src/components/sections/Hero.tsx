@@ -128,7 +128,7 @@ export function Hero() {
       <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.4, delay: 1.5, ease: easeLuxe }}
+        transition={{ duration: 1, delay: 1, ease: easeLuxe }}
         className="border-t border-line"
       >
         <dl className="container-luxe grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">

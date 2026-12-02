@@ -246,6 +246,15 @@ export const commands: Command[] = [
     },
   },
   {
+    name: 'Start-Presentation',
+    aliases: ['presentation', 'oral'],
+    description: 'Lance le mode présentation de l’oral',
+    run: () => ({
+      lines: [line('Ouverture du mode présentation…', 'success')],
+      action: { type: 'navigate', to: '/presentation' },
+    }),
+  },
+  {
     name: 'Get-Date',
     aliases: ['date'],
     description: 'Date et heure actuelles',

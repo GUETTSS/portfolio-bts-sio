@@ -36,11 +36,25 @@ npm run dev            # développement (repères « À compléter » visibles)
 npm run build          # TypeScript + build + sitemap + 404.html
 npm run lint           # oxlint
 npm run format         # Prettier (format:check en CI)
+npm test               # build + tests Playwright (tests/e2e : fonctionnels, mobile, 3D, terminal,
+                       # présentation, interactions, accessibilité axe dans les deux thèmes)
 ```
 
-Avant chaque commit : `npm run lint`, `npm run format:check`, `npm run build`, puis
-vérification dans un navigateur (skill `webapp-testing`) : thèmes clair et sombre,
-mobile (390 px) et ordinateur (1440 px), absence d'erreur JavaScript.
+Avant chaque commit : `npm run lint`, `npm run format:check`, puis `npm test` (tous verts).
+Ajouter un test dans `tests/e2e/` pour toute nouvelle fonctionnalité. En CI, le job
+« Qualité » exécute les mêmes vérifications et bloque le déploiement en cas d'échec.
+
+## Oral du BTS (priorité)
+
+Le portfolio sert de support à l'oral : il doit rester propre, structuré, facile à expliquer
+et simple à naviguer.
+
+- Mode présentation `/presentation` (`src/components/presentation/`, `src/pages/PresentationPage.tsx`) :
+  diapositives générées depuis `src/data/`, dans l'ordre du synoptique de l'enseignant
+  (Accueil, Épreuves E5 / E6, Ateliers, Certifications, Veille 3 à 4 min, Questions).
+  Rubrique vide = diapositive omise. Clavier ← →, F plein écran, T chronomètre (10 min), Échap.
+- Règle : **chaque diapositive tient à l'écran en 1440 × 900** sans défilement (test automatisé).
+- Le tableau de synthèse est interactif (clic sur C1 à C6) : utile pour le commenter à l'oral.
 
 ## Déploiement
 

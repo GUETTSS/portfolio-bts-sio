@@ -62,7 +62,7 @@ export function ProjectsPage() {
                 )}
               >
                 {item.label}
-                <span className="font-mono text-[0.62rem] text-subtle">{count}</span>
+                <span className="font-mono text-[0.75rem] text-muted">{count}</span>
               </button>
             )
           })}

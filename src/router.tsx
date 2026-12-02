@@ -37,6 +37,13 @@ export const router = createBrowserRouter(
         { path: '*', Component: NotFoundPage },
       ],
     },
+    {
+      // Mode présentation (oral) : plein écran, sans en-tête, pied de page ni terminal
+      path: '/presentation/:slide?',
+      HydrateFallback: PageLoader,
+      ErrorBoundary: RouteError,
+      lazy: async () => ({ Component: (await import('./pages/PresentationPage')).PresentationPage }),
+    },
   ],
   { basename },
 )
