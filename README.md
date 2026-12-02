@@ -1,0 +1,157 @@
+# Portfolio — Imad · BTS SIO option SISR
+
+Portfolio professionnel de technicien informatique (administration systèmes & réseaux),
+conçu pour l'épreuve E5 du BTS SIO, les candidatures en alternance et en Bachelor.
+
+Identité visuelle inspirée des codes de l'hôtellerie de luxe parisienne : palette brun noir,
+bordeaux, bronze et ivoire, typographie éditoriale et motif d'arche architecturale
+abritant un schéma d'infrastructure. Il s'agit d'une **inspiration esthétique** : ni logo,
+ni charte, ni contenu de l'entreprise d'accueil ne sont repris.
+
+---
+
+## Démarrage
+
+Prérequis : **Node.js 22.18 ou plus récent**.
+
+```bash
+npm install       # installe les dépendances
+npm run dev       # serveur de développement → http://localhost:5173
+npm run build     # version de production dans dist/
+npm run preview   # prévisualise la version de production → http://localhost:4173
+```
+
+| Script                 | Rôle                                                       |
+| ---------------------- | ---------------------------------------------------------- |
+| `npm run dev`          | Développement, rechargement à chaud, repères « À compléter » visibles |
+| `npm run build`        | Vérification TypeScript + build + sitemap + `404.html`     |
+| `npm run preview`      | Sert le dossier `dist/` localement                         |
+| `npm run lint`         | Analyse statique (oxlint)                                  |
+| `npm run typecheck`    | Vérification des types                                     |
+| `npm run format`       | Mise en forme du code (Prettier + tri des classes Tailwind) |
+
+## Stack
+
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Lucide · React Router —
+polices auto-hébergées (Cormorant Garamond, Manrope, JetBrains Mono).
+
+## Structure
+
+```
+src/
+├── data/            ← TOUT LE CONTENU DU SITE (à modifier ici)
+├── types/           Types des contenus (documentation des champs)
+├── components/
+│   ├── layout/      En-tête, menu mobile, pied de page, SEO
+│   ├── sections/    Sections de l'accueil
+│   ├── project/     Fiches projets, schéma, galerie, extrait de code
+│   ├── bts/         Tableau de synthèse
+│   ├── veille/      Cartes d'articles
+│   ├── contact/     Formulaire (optionnel)
+│   └── ui/          Composants réutilisables (bouton, arche, repères…)
+├── pages/           Accueil, réalisations, fiche projet, BTS, veille, 404
+├── hooks/           Thème, défilement, section active…
+├── lib/             Utilitaires et réglages (config.ts)
+├── styles/          Système de design (palette, typographie, thèmes)
+└── assets/          Ressources importées par le code
+public/
+├── documents/       CV, fiches descriptives, attestations (PDF)
+└── images/          Portrait, captures d'écran des projets
+```
+
+## Modifier le contenu
+
+Aucun composant à toucher : tout se trouve dans `src/data/`.
+
+| Fichier            | Contenu                                                                |
+| ------------------ | ---------------------------------------------------------------------- |
+| `site.ts`          | Nom, titre, présentation, coordonnées, CV, disponibilité, formulaire, URL |
+| `about.ts`         | Présentation, objectifs, centres d'intérêt, frise du parcours          |
+| `presentation.ts`  | Blocs « BTS SIO », « Entreprise », « École »                           |
+| `skills.ts`        | Compétences par catégorie et niveaux de maîtrise                       |
+| `experience.ts`    | Fiche d'expérience (alternance)                                        |
+| `projects.ts`      | Fiches de réalisation et ateliers professionnels A1 à A4               |
+| `bts.ts`           | Référentiel, situations, fiches E6, documents, certifications          |
+| `veille.ts`        | Thèmes, outils et articles de veille                                   |
+| `navigation.ts`    | Menu principal                                                         |
+
+### Repères « À compléter » et brouillons
+
+- En **développement** (`npm run dev`), chaque information manquante est signalée par un
+  repère pointillé « À compléter », accompagné d'une aide à la rédaction.
+- En **production** (`npm run build`), ces repères disparaissent : les champs vides ne sont
+  simplement pas affichés. Aucun contenu provisoire n'est publié.
+- Réglage : `src/lib/config.ts` (`showPlaceholders`).
+- Une fiche avec `published: false` (les ateliers A1 à A4 par défaut) est visible en
+  développement et **masquée en production**. Passez-la à `true` une fois complétée.
+- Une compétence avec `verified: false` (Active Directory par défaut) est masquée en
+  production tant qu'elle n'est pas confirmée.
+
+Principe suivi : **rien n'est inventé**. Les fiches ne contiennent que ce qui découle des
+missions déclarées ; étapes, difficultés, résultats et captures sont à compléter avec vos
+informations réelles. Les schémas sont des schémas de principe génériques.
+
+## Liste de contrôle avant l'épreuve
+
+- [ ] `site.ts` : nom de famille, e-mail, LinkedIn, GitHub, URL du site
+- [ ] `public/documents/CV-Imad.pdf` : remplacer le fichier provisoire par votre CV
+- [ ] `experience.ts` : date de début de l'alternance
+- [ ] `presentation.ts` : nom, ville et promotion de l'école ; présentation du service informatique
+- [ ] `about.ts` : baccalauréat, établissement, dates ; votre histoire (`story`) ; portrait (optionnel)
+- [ ] `skills.ts` : ajuster les niveaux ; confirmer ou retirer Active Directory
+- [ ] `projects.ts` : période, rôle, étapes, difficultés et solutions, résultats, captures
+- [ ] `projects.ts` : statut de Windows LAPS et du projet Linux & Docker
+- [ ] `projects.ts` : compléter puis publier les ateliers A1 à A4
+- [ ] `bts.ts` : fiches de situation E6 (Réseau, Système), documents PDF, certifications
+- [ ] `bts.ts` : valider les correspondances du tableau de synthèse avec l'équipe pédagogique
+- [ ] `veille.ts` : outils de veille et articles (réels, sourcés et datés)
+- [ ] Vérifier la version de production : `npm run build && npm run preview`
+
+## Images et captures d'écran
+
+Déposez vos captures dans `public/images/projets/<slug-du-projet>/` puis renseignez
+`gallery` dans `projects.ts` (voir `public/images/projets/README.md`).
+**Anonymisez** chaque capture : noms, adresses e-mail, numéros de série, identifiants de
+locataire, adresses IP internes. Format conseillé : WebP, 1600 px de large.
+
+## Formulaire de contact (optionnel)
+
+Le formulaire n'apparaît que si un service d'envoi est réellement configuré.
+Exemple avec [Formspree](https://formspree.io) : créez un formulaire, puis dans `site.ts` :
+
+```ts
+contactForm: { enabled: true, endpoint: 'https://formspree.io/f/votre-identifiant' },
+```
+
+Sans configuration, la section Contact propose l'e-mail, LinkedIn, GitHub et le CV.
+
+## SEO
+
+- Titre, description et URL canonique propres à chaque page.
+- Image de partage : `public/og-image.png`.
+- `sitemap.xml` généré au build dès que `site.url` est renseigné ; `robots.txt` inclus.
+
+## Déploiement
+
+Le site est statique (dossier `dist/`).
+
+- **Netlify** : commande `npm run build`, dossier `dist` (le fichier `public/_redirects` est fourni).
+- **Vercel** : détection automatique de Vite (`vercel.json` fourni).
+- **GitHub Pages** : `dist/404.html` est généré pour les routes. Pour une publication dans
+  un sous-dossier (`utilisateur.github.io/depot/`), ajoutez `base: '/depot/'` dans
+  `vite.config.ts` ; un domaine personnalisé évite ce réglage.
+
+## Qualité
+
+- Thème sombre par défaut, thème clair mémorisé ; aucune couleur hors palette.
+- Accessibilité : navigation au clavier, lien d'évitement, menu et visionneuse en
+  `<dialog>` natif (focus piégé, touche Échap), contrastes WCAG AA dans les deux thèmes,
+  respect de la préférence « réduire les animations ». Audit axe-core sans violation.
+- Lighthouse (production) : 100 en accessibilité, bonnes pratiques et SEO ;
+  performance 100 sur ordinateur, 81 à 92 sur mobile simulé.
+- Responsive vérifié de 360 px à 1440 px, sans débordement horizontal.
+
+---
+
+Portfolio personnel réalisé dans le cadre du BTS SIO. Il ne constitue pas une communication
+officielle de l'entreprise d'accueil et n'y est pas affilié.

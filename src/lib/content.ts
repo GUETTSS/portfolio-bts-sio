@@ -1,0 +1,25 @@
+/** Une valeur est « renseignée » si elle n'est ni vide, ni nulle, ni un tableau vide. */
+export function isFilled<T>(value: T | null | undefined): value is T {
+  if (value === null || value === undefined) return false
+  if (typeof value === 'string') return value.trim().length > 0
+  if (Array.isArray(value)) return value.length > 0
+  return true
+}
+
+const dateFormatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+
+/** Formate une date ISO (AAAA-MM-JJ) en français. Renvoie la valeur brute si invalide. */
+export function formatDate(iso: string): string {
+  const date = new Date(`${iso}T12:00:00`)
+  return Number.isNaN(date.getTime()) ? iso : dateFormatter.format(date)
+}
+
+/** Numéro éditorial sur deux chiffres : 1 → « 01 ». */
+export function pad(index: number): string {
+  return String(index).padStart(2, '0')
+}
+
+/** Indique si un lien pointe vers un autre site. */
+export function isExternal(href: string): boolean {
+  return /^https?:\/\//.test(href)
+}

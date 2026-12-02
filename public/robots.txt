@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Renseignez l'URL de votre site dans src/data/site.ts : le sitemap est généré automatiquement au build.

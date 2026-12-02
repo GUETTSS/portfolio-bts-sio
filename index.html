@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Valeurs par défaut : mises à jour dynamiquement par chaque page (src/components/layout/Seo.tsx) -->
+    <title>Imad — Technicien informatique | Administration Systèmes & Réseaux</title>
+    <meta
+      name="description"
+      content="Portfolio d'Imad, étudiant en BTS SIO option SISR et technicien informatique en alternance : Microsoft Intune, Windows Autopilot, Entra ID, PowerShell, systèmes et réseaux."
+    />
+    <meta name="author" content="Imad" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Imad — Technicien informatique | Administration Systèmes & Réseaux" />
+    <meta
+      property="og:description"
+      content="Portfolio professionnel — BTS SIO option SISR. Microsoft Intune, Windows Autopilot, Entra ID, PowerShell."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#12100f" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Applique le thème mémorisé avant le premier rendu (évite le flash de couleur) -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme')
+          var theme = stored === 'light' ? 'light' : 'dark'
+          document.documentElement.dataset.theme = theme
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', theme === 'light' ? '#f3ede3' : '#12100f')
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p style="padding: 2rem; font-family: Georgia, serif; color: #e9dfcf; background: #12100f">
+        Ce portfolio nécessite JavaScript pour s'afficher correctement.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
