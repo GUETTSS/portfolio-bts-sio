@@ -55,6 +55,8 @@ et simple à naviguer.
   Rubrique vide = diapositive omise. Clavier ← →, F plein écran, T chronomètre (10 min), Échap.
 - Règle : **chaque diapositive tient à l'écran en 1440 × 900** sans défilement (test automatisé).
 - Le tableau de synthèse est interactif (clic sur C1 à C6) : utile pour le commenter à l'oral.
+- Version imprimable (touche P) : une diapositive par page A4 paysage, couleurs claires — c'est
+  le PDF de secours de l'oral (test automatisé : une page par diapositive).
 
 ## Déploiement
 

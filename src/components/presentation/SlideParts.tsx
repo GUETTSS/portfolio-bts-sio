@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { btsCompetencies } from '../../data/bts'
 import { showPlaceholders } from '../../lib/config'
 import { isFilled } from '../../lib/content'
@@ -82,12 +83,24 @@ export function ProjectSlide({ project }: { project: Project }) {
               </li>
             ))}
           </ul>
-          {competencies.length > 0 && (
-            <p className="text-[0.98rem] text-muted">
-              <span className="font-mono text-accent">{competencies.map((c) => c.id).join(', ')}</span>
-              <span className="text-subtle"> : compétences du référentiel mobilisées</span>
-            </p>
-          )}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            {competencies.length > 0 && (
+              <p className="text-[0.98rem] text-muted">
+                <span className="font-mono text-accent">{competencies.map((c) => c.id).join(', ')}</span>
+                <span className="text-subtle"> : compétences mobilisées</span>
+              </p>
+            )}
+            {/* Pour les questions du jury : la fiche détaillée s'ouvre sans quitter la présentation */}
+            <Link
+              to={`/projets/${project.slug}`}
+              target="_blank"
+              rel="noopener"
+              className="text-[0.95rem] text-fg underline decoration-line-strong underline-offset-4 hover:text-accent print:hidden"
+            >
+              Fiche complète
+              <span className="sr-only"> (nouvel onglet)</span>
+            </Link>
+          </div>
         </div>
       </div>
       {project.diagram && <FlowDiagram diagram={project.diagram} compact />}

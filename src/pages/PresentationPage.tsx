@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Clock, Maximize, Minimize, Pause, Play, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Clock, Maximize, Minimize, Pause, Play, Printer, X } from 'lucide-react'
 import { AnimatePresence, m } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -21,7 +21,7 @@ function formatTime(ms: number): string {
 /**
  * Mode présentation pour l'oral : une diapositive à la fois, dans l'ordre du synoptique.
  * Clavier : ← → (ou Espace, Page précédente / suivante), Début / Fin, F plein écran,
- * T chronomètre, Échap pour quitter. Balayage horizontal sur écran tactile.
+ * T chronomètre, P impression (PDF de secours), Échap pour quitter. Balayage horizontal sur écran tactile.
  */
 export function PresentationPage() {
   const slides = useMemo(() => buildSlides(), [])
@@ -117,6 +117,10 @@ export function PresentationPage() {
         case 'T':
           setRunning((value) => !value)
           break
+        case 'p':
+        case 'P':
+          window.print()
+          break
         case 'Escape':
           if (!document.fullscreenElement) navigate('/parcours-bts')
           break
@@ -140,7 +144,7 @@ export function PresentationPage() {
   const currentSection: SlideSection = slide.section
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-bg text-fg">
+    <div className="flex h-dvh flex-col overflow-hidden bg-bg text-fg print:block print:h-auto print:overflow-visible">
       <Seo
         title={`Présentation, ${slide.title}`}
         description="Mode présentation de l'oral du BTS SIO."
@@ -198,6 +202,15 @@ export function PresentationPage() {
           <ThemeToggle />
           <button
             type="button"
+            onClick={() => window.print()}
+            className="hidden size-10 items-center justify-center text-muted hover:text-fg sm:inline-flex"
+            aria-label="Imprimer ou enregistrer en PDF (P)"
+            title="Imprimer ou enregistrer en PDF"
+          >
+            <Printer aria-hidden="true" className="size-[18px]" strokeWidth={1.25} />
+          </button>
+          <button
+            type="button"
             onClick={toggleFullscreen}
             className="hidden size-10 items-center justify-center text-muted hover:text-fg sm:inline-flex"
             aria-label={fullscreen ? 'Quitter le plein écran (F)' : 'Plein écran (F)'}
@@ -221,7 +234,7 @@ export function PresentationPage() {
       {/* Diapositive */}
       <main
         id="contenu"
-        className="relative flex-1 overflow-x-hidden overflow-y-auto"
+        className="relative flex-1 overflow-x-hidden overflow-y-auto print:hidden"
         aria-roledescription="présentation"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -244,6 +257,24 @@ export function PresentationPage() {
           </m.section>
         </AnimatePresence>
       </main>
+
+      {/* Version imprimable (secours) : toutes les diapositives, une par page A4 paysage */}
+
+      <div className="hidden print:block" aria-hidden="true">
+        {slides.map((item, position) => (
+          <section key={item.id} className="print-slide">
+            <p className="eyebrow">{item.kicker}</p>
+
+            <h2 className="mt-2 display text-[2.4rem] text-fg">{item.title}</h2>
+
+            <div className="mt-5">{item.content}</div>
+
+            <p className="print-folio">
+              {fullName}, BTS SIO option SISR. {position + 1} / {slides.length}
+            </p>
+          </section>
+        ))}
+      </div>
 
       {/* Navigation et progression */}
       <footer className="border-t border-line px-4 py-2.5 sm:px-6">
@@ -281,7 +312,7 @@ export function PresentationPage() {
             </div>
             {index < 2 && (
               <p className="mt-1.5 hidden text-[0.78rem] text-subtle lg:block">
-                ← → naviguer, F plein écran, T chronomètre, Échap quitter
+                ← → naviguer, F plein écran, T chronomètre, P imprimer, Échap quitter
               </p>
             )}
           </div>

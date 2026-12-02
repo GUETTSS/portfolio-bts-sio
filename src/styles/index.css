@@ -453,3 +453,50 @@
     transform: none;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Impression du mode présentation (support de secours / PDF)                */
+/* -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 9mm 10mm;
+  }
+
+  /* Couleurs claires à l'impression, quel que soit le thème affiché */
+  html[data-theme] {
+    --c-bg: #ffffff;
+    --c-surface: #f6f2ec;
+    --c-raised: #ffffff;
+    --c-fg: #211817;
+    --c-muted: #4f443e;
+    --c-subtle: #6b5e55;
+    --c-accent: #7a5c38;
+    --c-line: rgb(33 24 23 / 0.14);
+    --c-line-strong: rgb(122 92 56 / 0.5);
+    --c-glow: rgb(182 154 112 / 0.16);
+    background: #ffffff;
+  }
+
+  .print-slide {
+    /* Contenu légèrement réduit : chaque diapositive tient sur une page */
+    zoom: 0.9;
+    position: relative;
+    min-height: 100vh;
+    padding-bottom: 8mm;
+    break-after: page;
+    break-inside: avoid;
+  }
+
+  .print-slide:last-child {
+    break-after: auto;
+  }
+
+  .print-folio {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 0.75rem;
+    color: var(--c-subtle);
+  }
+}

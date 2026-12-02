@@ -60,7 +60,7 @@ export function buildSlides(): Slide[] {
           <AvailabilityBadge className="text-[1rem]" />
         </div>
         <div className="hidden lg:col-span-4 lg:block">
-          <ArchMotif className="mx-auto h-auto max-h-[52vh] w-full" />
+          <ArchMotif animate={false} className="mx-auto h-auto max-h-[52vh] w-full" />
         </div>
       </div>
     ),

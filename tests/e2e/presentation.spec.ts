@@ -45,3 +45,14 @@ test.describe('Mode présentation (oral)', () => {
     await expect(page).toHaveURL(/\/presentation$/)
   })
 })
+
+test.describe('Version imprimable (secours)', () => {
+  test('une page A4 paysage par diapositive', async ({ page }) => {
+    await page.goto('/presentation', { waitUntil: 'networkidle' })
+    const counter = await page.locator('footer [aria-live]').innerText()
+    const total = Number(counter.split('/')[1].trim())
+    const pdf = await page.pdf({ format: 'A4', landscape: true, printBackground: true, preferCSSPageSize: true })
+    const pages = pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)?.length ?? 0
+    expect(pages).toBe(total)
+  })
+})

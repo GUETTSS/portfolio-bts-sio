@@ -50,10 +50,32 @@ Questions).
 | Début / Fin         | Première / dernière diapositive     |
 | F                   | Plein écran                         |
 | T                   | Démarrer / mettre en pause le chronomètre (objectif 10 min) |
+| P                   | Imprimer ou enregistrer en PDF (une diapositive par page)   |
 | Échap               | Quitter                             |
 
 Les diapositives sont générées à partir de `src/data/` : complétez vos données, la présentation
-se met à jour. Les rubriques vides n'apparaissent pas.
+se met à jour. Les rubriques vides n'apparaissent pas. Sur chaque réalisation, le lien
+« Fiche complète » ouvre la fiche détaillée dans un nouvel onglet (pratique pour les questions).
+
+### Le jour de l'oral
+
+**La veille**
+
+1. Vérifiez que le site en ligne est à jour : https://guettss.github.io/portfolio-bts-sio/
+2. Ouvrez le mode présentation, appuyez sur **P** (ou le bouton imprimante) et choisissez
+   « Enregistrer au format PDF » : une diapositive par page A4 paysage, en couleurs claires.
+   Gardez ce PDF sur une clé USB (et imprimez-le si possible) : c'est votre **plan B**.
+3. Faites une répétition chronométrée (touche **T**, objectif 10 minutes dont 3 à 4 de veille).
+
+**Pendant l'oral**
+
+1. Ouvrez `/presentation`, puis **F** pour le plein écran.
+2. Avancez avec **→** ou **Espace** ; les onglets en haut permettent de sauter à une partie.
+3. Sur le tableau de synthèse, cliquez sur **C1 à C6** pour montrer les réalisations associées.
+4. Pour une question précise, « Fiche complète » ouvre la réalisation dans un nouvel onglet.
+
+**Sans réseau** : présentez le PDF de secours, ou lancez le site en local
+(`npm install`, `npm run build`, `npm run preview`, puis http://localhost:4173/presentation).
 
 ## Interactions
 
