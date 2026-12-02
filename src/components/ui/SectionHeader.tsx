@@ -3,9 +3,6 @@ import { cn } from '../../lib/cn'
 import { Reveal } from './Reveal'
 
 interface SectionHeaderProps {
-  /** Numéro éditorial (« 01 »). */
-  number?: string
-  eyebrow: string
   title: ReactNode
   intro?: ReactNode
   id?: string
@@ -14,21 +11,16 @@ interface SectionHeaderProps {
   as?: 'h1' | 'h2'
 }
 
-/** En-tête de section façon magazine : numéro, filet, titre serif, chapeau à droite. */
-export function SectionHeader({ number, eyebrow, title, intro, id, className, as = 'h2' }: SectionHeaderProps) {
+/** En-tête de section : titre serif à gauche, chapeau à droite (grille éditoriale). */
+export function SectionHeader({ title, intro, id, className, as = 'h2' }: SectionHeaderProps) {
   const Heading = as
   return (
     <header className={cn('grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12', className)}>
       <Reveal className="lg:col-span-7">
-        <p className="flex items-center gap-4 eyebrow">
-          {number && <span>N° {number}</span>}
-          <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
-          <span>{eyebrow}</span>
-        </p>
         <Heading
           id={id}
           className={cn(
-            'mt-6 display text-fg',
+            'display text-fg',
             as === 'h1' ? 'text-[2.75rem] sm:text-6xl lg:text-[4.5rem]' : 'text-[2.5rem] sm:text-5xl lg:text-[3.75rem]',
           )}
         >
@@ -42,9 +34,4 @@ export function SectionHeader({ number, eyebrow, title, intro, id, className, as
       )}
     </header>
   )
-}
-
-/** Mot mis en valeur dans un titre : italique, couleur bronze. */
-export function Accent({ children }: { children: ReactNode }) {
-  return <em className="font-light text-accent italic">{children}</em>
 }

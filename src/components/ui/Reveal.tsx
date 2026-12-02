@@ -6,7 +6,7 @@ interface RevealProps {
   className?: string
   /** Délai d'apparition, en secondes. */
   delay?: number
-  /** Décalage vertical initial, en pixels. */
+  /** Décalage vertical initial, en pixels (0 : simple fondu). */
   y?: number
   as?: 'div' | 'li' | 'section' | 'article' | 'header' | 'span'
 }
@@ -41,7 +41,7 @@ function observe(element: HTMLElement | null) {
 }
 
 /** Apparition douce lorsque l'élément entre dans l'écran (une seule fois). */
-export function Reveal({ children, className, delay = 0, y = 22, as = 'div' }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 0, as = 'div' }: RevealProps) {
   const style = { '--reveal-delay': `${delay}s`, '--reveal-y': `${y}px` } as CSSProperties
   return createElement(as, { ref: observe, className: cn('reveal', className), style }, children)
 }

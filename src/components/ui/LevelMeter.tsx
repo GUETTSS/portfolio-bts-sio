@@ -22,7 +22,7 @@ export function LevelMeter({ level, className, showLabel = true }: LevelMeterPro
         ))}
       </span>
       {showLabel && (
-        <span aria-hidden="true" className="w-16 font-mono text-[0.62rem] tracking-[0.14em] text-subtle uppercase">
+        <span aria-hidden="true" className="w-16 text-[0.8rem] text-subtle">
           {label}
         </span>
       )}

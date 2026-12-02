@@ -25,7 +25,7 @@ export function Pending({ label = 'À compléter', hint, block = false, classNam
         className={cn('border border-dashed border-line-strong bg-accent/[0.03] px-5 py-4', className)}
         data-placeholder
       >
-        <p className="flex items-center gap-2 font-mono text-[0.66rem] tracking-[0.16em] text-accent uppercase">
+        <p className="flex items-center gap-2 text-[0.85rem] text-accent">
           <PenLine aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
           {label}
         </p>
@@ -37,7 +37,7 @@ export function Pending({ label = 'À compléter', hint, block = false, classNam
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 border border-dashed border-line-strong px-2 py-0.5 align-middle font-mono text-[0.62rem] leading-normal tracking-[0.14em] text-accent uppercase',
+        'inline-flex items-center gap-1.5 border border-dashed border-line-strong px-2 py-0.5 align-middle text-[0.8rem] leading-normal text-accent',
         className,
       )}
       title={hint}

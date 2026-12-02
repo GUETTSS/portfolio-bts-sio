@@ -18,7 +18,7 @@ export function RouteError() {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-8 inline-flex h-12 items-center bg-wine px-7 text-[0.72rem] tracking-[0.18em] text-on-wine uppercase hover:bg-wine-strong"
+          className="mt-8 inline-flex h-12 items-center bg-wine px-7 text-[0.85rem] text-on-wine hover:bg-wine-strong"
         >
           Recharger la page
         </button>

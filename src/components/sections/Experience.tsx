@@ -1,14 +1,13 @@
-import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { experiences } from '../../data/experience'
 import { getProject } from '../../data/projects'
 import { showPlaceholders } from '../../lib/config'
-import { isFilled, pad } from '../../lib/content'
+import { isFilled } from '../../lib/content'
 import type { Experience as ExperienceType } from '../../types/content'
 import { Icon } from '../ui/Icon'
 import { Pending } from '../ui/Pending'
 import { Reveal } from '../ui/Reveal'
-import { Accent, SectionHeader } from '../ui/SectionHeader'
+import { SectionHeader } from '../ui/SectionHeader'
 import { Tag } from '../ui/Tag'
 
 function ExperienceSheet({ experience }: { experience: ExperienceType }) {
@@ -33,7 +32,7 @@ function ExperienceSheet({ experience }: { experience: ExperienceType }) {
                 {experience.period.end}
               </>
             ) : (
-              `${experience.contract} — en cours`
+              `${experience.contract} en cours`
             )}
           </p>
           <h3 id={`exp-${experience.id}`} className="mt-5 display text-[2.2rem] text-fg sm:text-[2.8rem]">
@@ -67,16 +66,9 @@ function ExperienceSheet({ experience }: { experience: ExperienceType }) {
       <div className="p-8 sm:p-12">
         <h4 className="eyebrow">Missions</h4>
         <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {experience.domains.map((domain, index) => (
-            <section key={domain.title} className="group bg-bg p-7 transition-colors duration-700 hover:bg-surface">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[0.66rem] tracking-[0.16em] text-accent">{pad(index + 1)}</span>
-                <Icon
-                  name={domain.icon}
-                  className="size-5 text-subtle transition-colors duration-700 group-hover:text-accent"
-                  strokeWidth={1}
-                />
-              </div>
+          {experience.domains.map((domain) => (
+            <section key={domain.title} className="bg-bg p-7">
+              <Icon name={domain.icon} className="size-5 text-accent" strokeWidth={1} />
               <h5 className="mt-5 display text-[1.5rem] text-fg">{domain.title}</h5>
               <ul className="mt-4 space-y-2">
                 {domain.items.map((item) => (
@@ -110,14 +102,9 @@ function ExperienceSheet({ experience }: { experience: ExperienceType }) {
               <li key={project.slug}>
                 <Link
                   to={`/projets/${project.slug}`}
-                  className="group flex items-center justify-between gap-6 py-3.5 text-[0.95rem] text-fg transition-colors duration-500 hover:text-accent"
+                  className="flex items-center justify-between gap-6 py-3.5 text-[0.95rem] text-fg underline decoration-line-strong underline-offset-4 transition-colors duration-500 hover:text-accent hover:decoration-accent"
                 >
                   <span>{project.title}</span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-4 shrink-0 text-subtle transition-all duration-500 ease-luxe group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                    strokeWidth={1.25}
-                  />
                 </Link>
               </li>
             ))}
@@ -133,14 +120,8 @@ export function Experience() {
     <section id="experience" aria-labelledby="experience-title" className="border-t border-line py-28 md:py-36">
       <div className="container-luxe">
         <SectionHeader
-          number="03"
-          eyebrow="Expérience"
           id="experience-title"
-          title={
-            <>
-              Expérience <Accent>professionnelle</Accent>
-            </>
-          }
+          title="Expérience professionnelle"
           intro="Une alternance au cœur d'un établissement hôtelier haut de gamme, où l'informatique doit être aussi fiable que discrète."
         />
         <div className="mt-16 space-y-10">

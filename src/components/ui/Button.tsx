@@ -29,7 +29,7 @@ type ButtonAsButton = BaseProps & {
 type ButtonProps = ButtonAsLink | ButtonAsAnchor | ButtonAsButton
 
 const base =
-  'group/btn relative inline-flex items-center justify-center gap-3 whitespace-nowrap select-none text-[0.72rem] font-medium uppercase tracking-[0.18em] transition-[background-color,border-color,color] duration-500 ease-luxe disabled:pointer-events-none disabled:opacity-50'
+  'group/btn relative inline-flex items-center justify-center gap-3 whitespace-nowrap select-none text-[0.85rem] font-medium transition-[background-color,border-color,color] duration-500 ease-luxe disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
   primary: 'h-12 px-7 bg-wine text-on-wine hover:bg-wine-strong',

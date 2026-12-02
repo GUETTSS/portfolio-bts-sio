@@ -1,23 +1,16 @@
-import { ArrowRight } from 'lucide-react'
 import { btsCompetencies } from '../../data/bts'
 import { competencyCoverage } from '../../lib/bts'
 import { Button } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
-import { Accent, SectionHeader } from '../ui/SectionHeader'
+import { SectionHeader } from '../ui/SectionHeader'
 
 export function BtsOverview() {
   return (
     <section id="bts-sio" aria-labelledby="bts-title" className="border-t border-line py-28 md:py-36">
       <div className="container-luxe">
         <SectionHeader
-          number="05"
-          eyebrow="Parcours BTS SIO"
           id="bts-title"
-          title={
-            <>
-              Le référentiel, <Accent>en situation</Accent>
-            </>
-          }
+          title="Parcours BTS SIO"
           intro="Les six compétences du bloc « Support et mise à disposition de services informatiques », reliées aux réalisations qui les mobilisent."
         />
 
@@ -49,7 +42,7 @@ export function BtsOverview() {
             Tableau de synthèse, situations professionnelles, fiches descriptives, preuves et certifications sont
             regroupés sur une page dédiée.
           </p>
-          <Button to="/parcours-bts" icon={<ArrowRight strokeWidth={1.25} />} className="shrink-0">
+          <Button to="/parcours-bts" className="shrink-0">
             Tableau de synthèse
           </Button>
         </Reveal>

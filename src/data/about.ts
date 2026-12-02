@@ -56,7 +56,7 @@ export const about: AboutContent = {
     {
       kind: 'formation',
       period: '',
-      title: 'BTS SIO — Option SISR, en alternance',
+      title: 'BTS SIO, option SISR, en alternance',
       organization: '',
       description: "Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux.",
       hint: "Précisez l'établissement et les années de formation.",
@@ -65,7 +65,8 @@ export const about: AboutContent = {
       kind: 'experience',
       period: '',
       title: 'Technicien informatique & Assistant DSI',
-      organization: 'Hôtel Costes — Paris',
+      organization: 'Hôtel Costes',
+      location: 'Paris',
       description:
         'Support utilisateurs, gestion du parc, déploiement de postes avec Intune et Autopilot, administration Microsoft 365 et Entra ID.',
       hint: 'Précisez la date de début de votre alternance.',
@@ -73,7 +74,7 @@ export const about: AboutContent = {
     {
       kind: 'objectif',
       period: 'Prochaine étape',
-      title: 'Bachelor — Systèmes, réseaux, Cloud & cybersécurité',
+      title: 'Bachelor en systèmes, réseaux, cloud et cybersécurité',
       description: "Poursuivre en alternance vers l'administration systèmes et réseaux, le Cloud et la cybersécurité.",
       hint: 'Précisez les formations visées et la rentrée concernée.',
     },

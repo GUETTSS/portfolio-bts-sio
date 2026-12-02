@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, Copy, Download, MapPin } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { site } from '../../data/site'
+import { headlineSentence, site } from '../../data/site'
 import { showPlaceholders } from '../../lib/config'
 import { isFilled } from '../../lib/content'
 import { ContactForm } from '../contact/ContactForm'
@@ -8,7 +8,7 @@ import { AvailabilityBadge } from '../ui/AvailabilityBadge'
 import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons'
 import { Pending } from '../ui/Pending'
 import { Reveal } from '../ui/Reveal'
-import { Accent, SectionHeader } from '../ui/SectionHeader'
+import { SectionHeader } from '../ui/SectionHeader'
 import { asset } from '../../lib/assets'
 
 interface Channel {
@@ -41,7 +41,7 @@ function CopyEmailButton({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex h-10 items-center gap-2 border border-line px-4 text-[0.68rem] tracking-[0.18em] text-muted uppercase transition-colors duration-500 hover:border-accent hover:text-fg"
+      className="inline-flex h-10 items-center gap-2 border border-line px-4 text-[0.85rem] text-muted transition-colors duration-500 hover:border-accent hover:text-fg"
     >
       {copied ? (
         <Check aria-hidden="true" className="size-3.5 text-accent" strokeWidth={1.5} />
@@ -73,14 +73,8 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-28 md:py-36">
       <div className="container-luxe">
         <SectionHeader
-          number="07"
-          eyebrow="Contact"
           id="contact-title"
-          title={
-            <>
-              Prenons <Accent>contact</Accent>
-            </>
-          }
+          title="Contact"
           intro="Pour une alternance, une poursuite d'études en Bachelor ou un échange autour de l'infrastructure, je vous répondrai avec plaisir."
         />
 
@@ -132,11 +126,13 @@ export function Contact() {
                           </span>
                           <span className="flex min-w-0 items-center gap-3 text-[0.85rem] text-subtle transition-colors duration-500 group-hover:text-fg">
                             <span className="truncate">{channel.value}</span>
-                            <ArrowUpRight
-                              aria-hidden="true"
-                              className="size-4 shrink-0 transition-transform duration-500 ease-luxe group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              strokeWidth={1.25}
-                            />
+                            {/* Flèche ↗ seulement pour les liens externes (nouvel onglet), pas pour le téléchargement */}
+                            {!channel.download && (
+                              <>
+                                <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.25} />
+                                <span className="sr-only">(nouvel onglet)</span>
+                              </>
+                            )}
                           </span>
                         </a>
                       </li>
@@ -176,7 +172,7 @@ export function Contact() {
                 <p className="mt-8 border-t border-line pt-6 text-[0.85rem] leading-relaxed text-subtle">
                   {site.education}
                   <br />
-                  {site.headline}
+                  {headlineSentence}
                 </p>
               </div>
             )}

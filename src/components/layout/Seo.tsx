@@ -15,7 +15,7 @@ interface SeoProps {
 /** URL publique : celle de site.ts, sinon celle fournie au déploiement (GitHub Pages). */
 const siteUrl = (site.url || import.meta.env.VITE_SITE_URL || '').replace(/\/$/, '')
 
-const defaultTitle = `${fullName} — ${site.headline.replace(' — ', ' | ')}`
+const defaultTitle = `${fullName} — ${site.headline} | ${site.specialty}`
 const defaultDescription = `Portfolio de ${fullName}, ${site.education.toLowerCase()} et technicien informatique en alternance : Microsoft Intune, Windows Autopilot, Entra ID, PowerShell, systèmes et réseaux.`
 
 function setMeta(selector: string, value: string) {

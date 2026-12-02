@@ -1,6 +1,5 @@
 import { m } from 'motion/react'
 import type { CSSProperties } from 'react'
-import { pad } from '../../lib/content'
 import { easeLuxe } from '../../lib/motion'
 import type { FlowDiagram as FlowDiagramType } from '../../types/content'
 
@@ -51,9 +50,7 @@ export function FlowDiagram({ diagram }: { diagram: FlowDiagramType }) {
               >
                 <span className="size-[5px] rounded-full bg-accent" />
               </span>
-              <span className="block font-mono text-[0.62rem] tracking-[0.16em] text-accent md:mt-8">
-                {pad(index + 1)}
-              </span>
+              <span className="block font-serif text-[1rem] text-accent italic md:mt-7">{index + 1}</span>
               <span className="mt-2 block display text-[1.2rem] leading-tight text-fg">{node.label}</span>
               {node.detail && <span className="mt-1.5 block text-[0.8rem] leading-snug text-muted">{node.detail}</span>}
             </m.li>

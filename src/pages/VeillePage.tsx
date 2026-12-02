@@ -4,7 +4,6 @@ import { Seo } from '../components/layout/Seo'
 import { Icon } from '../components/ui/Icon'
 import { Pending } from '../components/ui/Pending'
 import { Reveal } from '../components/ui/Reveal'
-import { Accent } from '../components/ui/SectionHeader'
 import { Tag } from '../components/ui/Tag'
 import { ArticleCard } from '../components/veille/ArticleCard'
 import { VeilleEmpty } from '../components/veille/VeilleEmpty'
@@ -37,13 +36,8 @@ export function VeillePage() {
         description="Veille technologique et juridique : cybersécurité, cryptographie, intelligence artificielle, réseaux et 5G, Cloud, Microsoft Azure, RGPD et CNIL."
       />
       <PageHeader
-        eyebrow="Veille"
         crumbs={[{ label: 'Veille' }]}
-        title={
-          <>
-            Veille technologique <Accent>& juridique</Accent>
-          </>
-        }
+        title="Veille technologique et juridique"
         intro="Une sélection d'articles réels, datés et sourcés, accompagnés de mon analyse : ce que chaque évolution change pour l'administration des systèmes et des réseaux."
       />
 
@@ -132,7 +126,7 @@ export function VeillePage() {
                     onClick={() => setFilter(item.id)}
                     aria-pressed={active}
                     className={cn(
-                      'inline-flex h-10 items-center gap-2 border px-4 text-[0.68rem] tracking-[0.16em] uppercase transition-colors duration-500',
+                      'inline-flex h-10 items-center gap-2 border px-4 text-[0.85rem] transition-colors duration-500',
                       active
                         ? 'border-accent bg-accent/10 text-fg'
                         : 'border-line text-muted hover:border-line-strong hover:text-fg',

@@ -6,7 +6,7 @@ import { navigation } from '../../data/navigation'
 import { fullName, site } from '../../data/site'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { cn } from '../../lib/cn'
-import { isFilled, pad } from '../../lib/content'
+import { isFilled } from '../../lib/content'
 import { easeLuxe } from '../../lib/motion'
 import { AvailabilityBadge } from '../ui/AvailabilityBadge'
 import { Monogram } from '../ui/Monogram'
@@ -53,7 +53,7 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
             className="inline-flex h-10 items-center gap-3 text-fg"
             aria-label="Fermer le menu"
           >
-            <span className="text-[0.7rem] tracking-[0.18em] uppercase" aria-hidden="true">
+            <span className="text-[0.85rem]" aria-hidden="true">
               Fermer
             </span>
             <X aria-hidden="true" className="size-5" strokeWidth={1.25} />
@@ -76,11 +76,8 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
                       to={item.to}
                       onClick={onClose}
                       aria-current={active ? 'true' : undefined}
-                      className="group flex items-baseline gap-5 border-b border-line py-4"
+                      className="group flex items-baseline border-b border-line py-4"
                     >
-                      <span className="w-6 font-mono text-[0.66rem] tracking-[0.16em] text-accent">
-                        {pad(index + 1)}
-                      </span>
                       <span
                         className={cn(
                           'display text-[2.1rem] transition-colors duration-500 sm:text-5xl',
@@ -104,7 +101,7 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
               <a
                 href={asset(site.cv.href)}
                 download={site.cv.fileName}
-                className="inline-flex h-11 items-center gap-2 border border-line-strong px-5 text-[0.7rem] tracking-[0.18em] uppercase"
+                className="inline-flex h-11 items-center gap-2 border border-line-strong px-5 text-[0.85rem]"
               >
                 <Download aria-hidden="true" className="size-4" strokeWidth={1.5} />
                 Télécharger mon CV

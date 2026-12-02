@@ -42,7 +42,7 @@ export function ThemeToggle({ className, withLabel = false }: ThemeToggleProps) 
           )}
         />
       </span>
-      {withLabel && <span className="text-[0.72rem] tracking-[0.18em] uppercase">Thème {next}</span>}
+      {withLabel && <span className="text-[0.85rem]">Thème {next}</span>}
     </button>
   )
 }

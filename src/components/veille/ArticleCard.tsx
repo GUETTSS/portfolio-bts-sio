@@ -36,7 +36,7 @@ export function ArticleCard({ article }: { article: VeilleArticle }) {
         </div>
       )}
 
-      <p className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.68rem] tracking-[0.18em] text-fg uppercase transition-colors duration-500 group-hover:text-accent">
+      <p className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.85rem] text-fg transition-colors duration-500 group-hover:text-accent">
         Lire l'article
         <span className="sr-only"> (nouvel onglet)</span>
         <ArrowUpRight

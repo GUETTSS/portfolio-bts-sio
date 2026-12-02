@@ -1,7 +1,5 @@
-import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { btsCompetencies } from '../../data/bts'
-import { projectLabel } from '../../lib/projects'
 import type { Project } from '../../types/content'
 import { Icon } from '../ui/Icon'
 import { Pending } from '../ui/Pending'
@@ -19,8 +17,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="group relative flex h-full flex-col border border-line bg-bg transition-colors duration-700 ease-luxe hover:border-line-strong">
       <div className="flex items-center justify-between gap-4 border-b border-line px-7 py-4">
-        <span className="shrink-0 font-mono text-[0.66rem] tracking-[0.16em] text-accent">
-          {project.code ? `Atelier ${project.code}` : `N° ${projectLabel(project)}`}
+        <span className="shrink-0 text-[0.85rem] text-accent">
+          {project.code ? `Atelier ${project.code}` : project.setting}
         </span>
         <span className="min-w-0 truncate label-meta">{project.category}</span>
       </div>
@@ -72,13 +70,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
               ))}
             </span>
           </div>
-          <p className="mt-5 inline-flex items-center gap-2 text-[0.7rem] tracking-[0.18em] text-fg uppercase transition-colors duration-500 group-hover:text-accent">
+          <p className="mt-5 inline-flex items-center gap-2 text-[0.85rem] text-fg transition-colors duration-500 group-hover:text-accent">
             Lire la fiche
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-transform duration-500 ease-luxe group-hover:translate-x-1"
-              strokeWidth={1.25}
-            />
           </p>
         </div>
       </div>

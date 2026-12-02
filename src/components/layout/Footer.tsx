@@ -1,7 +1,7 @@
 import { ArrowUp } from 'lucide-react'
 import { Link } from 'react-router'
 import { navigation } from '../../data/navigation'
-import { fullName, site } from '../../data/site'
+import { fullName, headlineSentence, site } from '../../data/site'
 import { showPlaceholders } from '../../lib/config'
 import { isFilled } from '../../lib/content'
 import { Monogram } from '../ui/Monogram'
@@ -39,7 +39,7 @@ export function Footer() {
               <Monogram className="h-10 w-auto" />
               <span className="font-serif text-2xl">{fullName}</span>
             </div>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">{site.headline}</p>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">{headlineSentence}</p>
             <p className="mt-1 text-sm text-subtle">{site.education}</p>
           </div>
 
@@ -89,12 +89,12 @@ export function Footer() {
           </p>
           <div className="flex items-start justify-between gap-6 md:col-span-4 md:flex-col md:items-end">
             <p>
-              © {year} {fullName} — Portfolio BTS SIO SISR
+              © {year} {fullName}. Portfolio BTS SIO, option SISR.
             </p>
             <button
               type="button"
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-2 tracking-[0.16em] text-muted uppercase hover:text-fg"
+              className="group inline-flex items-center gap-2 text-muted hover:text-fg"
             >
               Haut de page
               <ArrowUp

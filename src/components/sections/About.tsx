@@ -1,9 +1,9 @@
 import { about } from '../../data/about'
 import { initials, site } from '../../data/site'
-import { isFilled, pad } from '../../lib/content'
+import { isFilled } from '../../lib/content'
 import { Pending } from '../ui/Pending'
 import { Reveal } from '../ui/Reveal'
-import { Accent, SectionHeader } from '../ui/SectionHeader'
+import { SectionHeader } from '../ui/SectionHeader'
 import { PresentationCards } from './PresentationCards'
 import { Timeline } from './Timeline'
 import { asset } from '../../lib/assets'
@@ -35,7 +35,7 @@ function Portrait() {
       </div>
       <figcaption className="mt-4 flex justify-between label-meta">
         <span>{site.location}</span>
-        <span>Systèmes & Réseaux</span>
+        <span>Systèmes & réseaux</span>
       </figcaption>
     </figure>
   )
@@ -45,19 +45,7 @@ export function About() {
   return (
     <section id="a-propos" aria-labelledby="a-propos-title" className="py-28 md:py-36">
       <div className="container-luxe">
-        <SectionHeader
-          number="01"
-          eyebrow="À propos"
-          id="a-propos-title"
-          title={
-            <>
-              Entre l'art de recevoir
-              <br />
-              et l'<Accent>infrastructure</Accent>
-            </>
-          }
-          intro={about.lead}
-        />
+        <SectionHeader id="a-propos-title" title="À propos" intro={about.lead} />
 
         <div className="mt-20 grid gap-16 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-4">
@@ -86,15 +74,14 @@ export function About() {
 
             <Reveal className="mt-16">
               <h3 className="eyebrow">Objectifs professionnels</h3>
-              <ol className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2">
-                {about.goals.map((goal, index) => (
+              <ul className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2">
+                {about.goals.map((goal) => (
                   <li key={goal.title} className="bg-bg p-6">
-                    <span className="font-mono text-[0.66rem] tracking-[0.16em] text-accent">{pad(index + 1)}</span>
-                    <p className="mt-3 display text-[1.45rem] text-fg">{goal.title}</p>
+                    <p className="display text-[1.45rem] text-fg">{goal.title}</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{goal.description}</p>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </Reveal>
 
             <Reveal className="mt-14">
@@ -113,18 +100,14 @@ export function About() {
 
         <div className="mt-28">
           <Reveal>
-            <h3 className="display text-[2rem] text-fg sm:text-[2.5rem]">
-              Le diplôme, l'entreprise, <Accent>l'école</Accent>
-            </h3>
+            <h3 className="display text-[2rem] text-fg sm:text-[2.5rem]">Le diplôme, l'entreprise, l'école</h3>
           </Reveal>
           <PresentationCards className="mt-12" />
         </div>
 
         <div className="mt-28">
           <Reveal>
-            <h3 className="display text-[2rem] text-fg sm:text-[2.5rem]">
-              Parcours <Accent>& évolution</Accent>
-            </h3>
+            <h3 className="display text-[2rem] text-fg sm:text-[2.5rem]">Parcours et évolution</h3>
           </Reveal>
           <Timeline entries={about.timeline} className="mt-12" />
         </div>

@@ -20,7 +20,7 @@ export function AvailabilityBadge({ className }: AvailabilityBadgeProps) {
       </span>
       <span>
         <span className="text-fg">{label}</span>
-        {detail && <span className="text-subtle"> — {detail}</span>}
+        {detail && <span className="text-subtle">, {detail}</span>}
       </span>
     </p>
   )

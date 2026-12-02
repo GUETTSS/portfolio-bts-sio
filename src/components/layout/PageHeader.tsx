@@ -9,7 +9,6 @@ interface Crumb {
 }
 
 interface PageHeaderProps {
-  eyebrow: string
   title: ReactNode
   intro?: ReactNode
   crumbs: Crumb[]
@@ -17,7 +16,7 @@ interface PageHeaderProps {
 }
 
 /** En-tête des pages secondaires : fil d'Ariane + titre éditorial (h1). */
-export function PageHeader({ eyebrow, title, intro, crumbs, children }: PageHeaderProps) {
+export function PageHeader({ title, intro, crumbs, children }: PageHeaderProps) {
   return (
     <div className="relative isolate overflow-hidden border-b border-line pt-36 pb-20 md:pt-44 md:pb-24">
       <div
@@ -26,7 +25,7 @@ export function PageHeader({ eyebrow, title, intro, crumbs, children }: PageHead
       />
       <div className="container-luxe">
         <nav aria-label="Fil d'Ariane" className="mb-12">
-          <ol className="flex flex-wrap items-center gap-2 font-mono text-[0.66rem] tracking-[0.16em] text-subtle uppercase">
+          <ol className="flex flex-wrap items-center gap-2 text-[0.85rem] text-subtle">
             <li>
               <Link to="/" className="transition-colors hover:text-fg">
                 Accueil
@@ -48,7 +47,7 @@ export function PageHeader({ eyebrow, title, intro, crumbs, children }: PageHead
             ))}
           </ol>
         </nav>
-        <SectionHeader as="h1" eyebrow={eyebrow} title={title} intro={intro} />
+        <SectionHeader as="h1" title={title} intro={intro} />
         {children}
       </div>
     </div>

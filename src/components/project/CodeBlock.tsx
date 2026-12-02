@@ -19,11 +19,11 @@ export function CodeBlock({ sample }: { sample: CodeSample }) {
   return (
     <figure className="overflow-hidden border border-line bg-surface">
       <div className="flex items-center justify-between border-b border-line px-5 py-2.5">
-        <span className="font-mono text-[0.66rem] tracking-[0.16em] text-accent uppercase">{sample.language}</span>
+        <span className="font-mono text-[0.85rem] text-accent">{sample.language}</span>
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.14em] text-subtle uppercase transition-colors hover:text-fg"
+          className="inline-flex items-center gap-2 font-mono text-[0.8rem] text-subtle transition-colors hover:text-fg"
         >
           {copied ? (
             <Check aria-hidden="true" className="size-3.5" />

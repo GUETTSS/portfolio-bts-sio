@@ -25,7 +25,7 @@ export const presentation: PresentationBlock[] = [
     id: 'entreprise',
     label: "L'entreprise",
     title: 'Hôtel Costes',
-    subtitle: 'Hôtellerie de luxe — Paris',
+    subtitle: 'Hôtellerie de luxe, Paris',
     paragraphs: [
       "Établissement hôtelier haut de gamme parisien, où l'informatique accompagne au quotidien l'ensemble des services de l'hôtel.",
       // À compléter : présentez le service informatique (taille de l'équipe, périmètre, environnement).
@@ -34,7 +34,7 @@ export const presentation: PresentationBlock[] = [
     facts: [
       { label: 'Secteur', value: 'Hôtellerie de luxe' },
       { label: 'Lieu', value: 'Paris' },
-      { label: 'Service', value: 'Service informatique — DSI' },
+      { label: 'Service', value: 'Service informatique (DSI)' },
       { label: 'Mon poste', value: 'Technicien informatique & Assistant DSI' },
     ],
     hint: "Présentez le service informatique : organisation, périmètre, environnement technique. N'indiquez que des informations publiques ou validées par votre tuteur.",
@@ -47,7 +47,7 @@ export const presentation: PresentationBlock[] = [
     subtitle: '',
     paragraphs: [],
     facts: [
-      { label: 'Formation', value: 'BTS SIO — Option SISR' },
+      { label: 'Formation', value: 'BTS SIO, option SISR' },
       // À compléter : ville de l'établissement.
       { label: 'Lieu', value: '' },
       // À compléter : promotion (ex. « 2025 — 2027 »).

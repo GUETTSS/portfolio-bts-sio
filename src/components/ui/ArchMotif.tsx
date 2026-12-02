@@ -40,10 +40,10 @@ const edges: [NodeId, NodeId][] = [
 ]
 
 const labels = [
-  { text: 'CLOUD', x: 210, y: 98, anchor: 'middle' },
-  { text: 'IDENTITÉS', x: 114, y: 241, anchor: 'end' },
-  { text: 'POSTES', x: 306, y: 241, anchor: 'start' },
-  { text: 'UTILISATEURS', x: 210, y: 562, anchor: 'middle' },
+  { text: 'Cloud', x: 210, y: 98, anchor: 'middle' },
+  { text: 'Identités', x: 114, y: 242, anchor: 'end' },
+  { text: 'Postes', x: 306, y: 242, anchor: 'start' },
+  { text: 'Utilisateurs', x: 210, y: 564, anchor: 'middle' },
 ] as const
 
 const position = (id: NodeId) => nodes.find((node) => node.id === id)!
@@ -154,7 +154,7 @@ export function ArchMotif({ className, animate = true }: ArchMotifProps) {
       {/* Légendes */}
       <m.g
         className="fill-subtle"
-        style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, letterSpacing: '0.22em' }}
+        style={{ fontFamily: 'var(--font-serif)', fontSize: 14, fontStyle: 'italic' }}
         {...(draw
           ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 1.4, delay: 2.3 } }
           : {})}

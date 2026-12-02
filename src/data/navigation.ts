@@ -2,7 +2,7 @@ import type { NavItem } from '../types/content'
 
 /** Menu principal. Les ancres « /#… » pointent vers les sections de l'accueil. */
 export const navigation: NavItem[] = [
-  { label: 'Parcours', to: '/#a-propos', sectionId: 'a-propos' },
+  { label: 'À propos', to: '/#a-propos', sectionId: 'a-propos' },
   { label: 'Compétences', to: '/#competences', sectionId: 'competences' },
   { label: 'Expérience', to: '/#experience', sectionId: 'experience' },
   { label: 'Réalisations', to: '/projets', sectionId: 'realisations' },

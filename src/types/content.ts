@@ -41,8 +41,10 @@ export interface SiteConfig {
   firstName: string
   /** Nom de famille — laisser vide tant qu'il n'est pas renseigné. */
   lastName: string
-  /** Titre affiché sous le nom. */
+  /** Métier, affiché sous le nom (ex. « Technicien informatique »). */
   headline: string
+  /** Spécialité, seconde ligne du titre (ex. « Administration systèmes & réseaux »). */
+  specialty: string
   /** Mention formation. */
   education: string
   /** Présentation courte (accueil). */

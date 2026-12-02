@@ -25,10 +25,3 @@ export function getSiblings(project: Project): { previous?: Project; next?: Proj
     next: group[(index + 1) % group.length],
   }
 }
-
-/** Libellé court : code de l'atelier (« A1 ») ou numéro de la réalisation (« 01 »). */
-export function projectLabel(project: Project): string {
-  if (project.code) return project.code
-  const index = professionalProjects.findIndex((item) => item.slug === project.slug)
-  return String(index + 1).padStart(2, '0')
-}

@@ -9,8 +9,9 @@ export const site: SiteConfig = {
   // À compléter : votre nom de famille (laissé vide, il n'est pas affiché).
   lastName: '',
 
-  headline: 'Technicien informatique — Administration Systèmes & Réseaux',
-  education: 'Étudiant en BTS SIO — Option SISR',
+  headline: 'Technicien informatique',
+  specialty: 'Administration systèmes & réseaux',
+  education: 'Étudiant en BTS SIO, option SISR',
 
   intro:
     "Étudiant en BTS SIO option SISR et alternant au sein du service informatique d'un hôtel haut de gamme parisien, j'administre un environnement Microsoft moderne — Intune, Autopilot, Entra ID — avec l'exigence de qualité et de discrétion propre à l'hôtellerie de luxe.",
@@ -40,7 +41,7 @@ export const site: SiteConfig = {
     // 'open' : en recherche active · 'listening' : à l'écoute · 'unavailable' : non disponible
     state: 'open',
     label: "À l'écoute d'opportunités en alternance",
-    detail: 'Bachelor — Systèmes, réseaux & cloud',
+    detail: 'en Bachelor systèmes, réseaux et cloud',
   },
 
   contactForm: {
@@ -58,6 +59,9 @@ export const site: SiteConfig = {
 
 /** Nom complet affichable (le nom de famille n'apparaît que s'il est renseigné). */
 export const fullName = [site.firstName, site.lastName].filter(Boolean).join(' ')
+
+/** Titre complet en une phrase (pied de page, contact). */
+export const headlineSentence = `${site.headline}, ${site.specialty.toLowerCase()}`
 
 /** Initiales pour le monogramme. */
 export const initials = [site.firstName, site.lastName]

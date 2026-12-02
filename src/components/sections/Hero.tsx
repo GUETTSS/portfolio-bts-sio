@@ -1,4 +1,4 @@
-import { ArrowDown, Download } from 'lucide-react'
+import { Download } from 'lucide-react'
 import { m, type Variants } from 'motion/react'
 import { experiences } from '../../data/experience'
 import { fullName, site } from '../../data/site'
@@ -26,20 +26,21 @@ const mask: Variants = {
 }
 
 export function Hero() {
-  const [titleMain, titleSecond] = site.headline.split(' — ')
+  const titleMain = site.headline
+  const titleSecond = site.specialty
   const current = experiences[0]
 
   const facts = [
     {
       label: 'Poste actuel',
       value: current?.role ?? '',
-      detail: current ? `${current.sector} — ${current.location}` : '',
+      detail: current ? `${current.sector}, ${current.location}` : '',
     },
     { label: 'Formation', value: site.education.replace('Étudiant en ', ''), detail: 'En alternance' },
     {
       label: 'Environnement',
-      value: 'Microsoft 365 · Intune',
-      detail: 'Autopilot · Entra ID · PowerShell',
+      value: 'Microsoft 365 et Intune',
+      detail: 'Autopilot, Entra ID, PowerShell',
     },
   ]
 
@@ -57,15 +58,9 @@ export function Hero() {
 
       <div className="container-luxe grid flex-1 items-center gap-16 pb-12 lg:grid-cols-12 lg:gap-10">
         <m.div className="lg:col-span-7" variants={container} initial="hidden" animate="show">
-          <m.p variants={item} className="flex items-center gap-4 eyebrow">
-            <span>Portfolio</span>
-            <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
-            <span>BTS SIO — SISR</span>
-          </m.p>
-
           <h1
             id="hero-title"
-            className="mt-8 display text-[3.6rem] leading-[0.95] font-light text-fg sm:text-7xl lg:text-[5.6rem]"
+            className="display text-[3.6rem] leading-[0.95] font-light text-fg sm:text-7xl lg:text-[5.6rem]"
           >
             <span className="block overflow-hidden pb-2">
               <m.span variants={mask} className="block">
@@ -96,14 +91,12 @@ export function Hero() {
           </m.p>
 
           <m.div variants={item} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-            <p className="font-mono text-[0.7rem] tracking-[0.16em] text-fg uppercase">{site.education}</p>
+            <p className="text-[0.85rem] text-fg">{site.education}</p>
             <AvailabilityBadge />
           </m.div>
 
           <m.div variants={item} className="mt-10 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
-            <Button to="/#a-propos" icon={<ArrowDown strokeWidth={1.5} />}>
-              Découvrir mon parcours
-            </Button>
+            <Button to="/#a-propos">Découvrir mon parcours</Button>
             {isFilled(site.cv.href) && (
               <Button
                 href={asset(site.cv.href)}
@@ -124,9 +117,9 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1.2, delay: 2.6 }}
-              className="mt-5 text-center label-meta"
+              className="mt-5 text-center font-serif text-[1.05rem] text-muted italic"
             >
-              Fig. 01 — L'infrastructure, au service de chacun
+              L'infrastructure, au service de chacun
             </m.figcaption>
           </figure>
         </div>

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Clock, Download, FileText, Plus } from 'lucide-react'
+import { Clock, Download, FileText, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { CompetencyMatrix } from '../components/bts/CompetencyMatrix'
@@ -10,7 +10,6 @@ import { AvailabilityBadge } from '../components/ui/AvailabilityBadge'
 import { Button } from '../components/ui/Button'
 import { Pending } from '../components/ui/Pending'
 import { Reveal } from '../components/ui/Reveal'
-import { Accent } from '../components/ui/SectionHeader'
 import { Tag } from '../components/ui/Tag'
 import {
   btsCompetencies,
@@ -21,10 +20,10 @@ import {
   situations,
 } from '../data/bts'
 import { experiences } from '../data/experience'
-import { fullName, site } from '../data/site'
+import { fullName, headlineSentence, site } from '../data/site'
 import { veilleArticles, veilleCategories, veilleFamilyLabels, veilleMethod } from '../data/veille'
 import { showPlaceholders } from '../lib/config'
-import { isFilled, pad } from '../lib/content'
+import { isFilled } from '../lib/content'
 import { findVisibleProject, workshopProjects } from '../lib/projects'
 import { asset } from '../lib/assets'
 
@@ -49,26 +48,26 @@ const synoptique = [
   {
     id: 'epreuves',
     label: 'Épreuves',
-    tag: 'E5 · E6',
-    items: ['E5 — Tableau de synthèse', 'E6 — Fiche de situation 1 : Réseau', 'E6 — Fiche de situation 2 : Système'],
+    tag: 'E5 et E6',
+    items: ['E5 : tableau de synthèse', 'E6 : fiche de situation Réseau', 'E6 : fiche de situation Système'],
   },
   {
     id: 'ateliers',
     label: 'Ateliers pro',
-    tag: 'A1 — A4',
-    items: ['A1 — Projet AD', 'A2 — Projet GLPI', 'A3 — Projet Cyber', 'A4 — Projet Cisco'],
+    tag: 'A1 à A4',
+    items: ['A1 : projet AD', 'A2 : projet GLPI', 'A3 : projet Cyber', 'A4 : projet Cisco'],
   },
   {
     id: 'certifications',
     label: 'Certifications',
     tag: 'Option EF3',
-    items: ['NDG Linux · CCNA', 'CNIL · ANSSI', 'Azure · AWS', 'Badges de sociétés certifiantes'],
+    items: ['NDG Linux, CCNA', 'CNIL, ANSSI', 'Azure, AWS', 'Badges de sociétés certifiantes'],
   },
   {
     id: 'veille-bts',
     label: 'Veille tech & juridique',
-    tag: '3 — 4 min',
-    items: ['5G · IA', 'RGPD · CNIL', 'Cryptographie', 'Cybersécurité', 'Outils de veille'],
+    tag: '3 à 4 min',
+    items: ['5G et IA', 'RGPD et CNIL', 'Cryptographie', 'Cybersécurité', 'Outils de veille'],
   },
 ]
 
@@ -90,10 +89,7 @@ function Part({
       <div className="container-luxe">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="flex items-center gap-4 eyebrow">
-              <span>Partie {pad(index)}</span>
-              <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
-            </p>
+            <p className="eyebrow">Partie {index}</p>
             <h2 id={`${id}-title`} className="mt-5 display text-[2.4rem] text-fg sm:text-5xl">
               {title}
             </h2>
@@ -130,11 +126,11 @@ function DocumentLink({ href, label = 'Consulter' }: { href?: string; label?: st
       href={asset(href ?? '')}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 text-[0.68rem] tracking-[0.18em] text-fg uppercase transition-colors hover:text-accent"
+      className="inline-flex items-center gap-2 text-[0.85rem] text-fg transition-colors hover:text-accent"
     >
       <FileText aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
       {label}
-      <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
+      <span className="sr-only"> (nouvel onglet)</span>
     </a>
   )
 }
@@ -156,14 +152,9 @@ export function BtsPage() {
       />
 
       <PageHeader
-        eyebrow="Parcours BTS SIO — Option SISR"
         crumbs={[{ label: 'Parcours BTS SIO' }]}
-        title={
-          <>
-            Synoptique <Accent>du portfolio</Accent>
-          </>
-        }
-        intro="Le déroulé de ma présentation : accueil, épreuves, ateliers professionnels, certifications et veille technologique et juridique."
+        title="Parcours BTS SIO"
+        intro="Synoptique de ma présentation : accueil, épreuves, ateliers professionnels, certifications, puis veille technologique et juridique."
       >
         <Reveal className="mt-16" delay={0.2}>
           <div className="mb-5 flex items-center gap-3 text-muted">
@@ -179,7 +170,7 @@ export function BtsPage() {
                     className="group flex h-full flex-col p-6 transition-colors duration-700 ease-luxe hover:bg-surface"
                   >
                     <span className="flex items-center justify-between">
-                      <span className="font-mono text-[0.66rem] tracking-[0.16em] text-accent">{pad(index + 1)}</span>
+                      <span className="font-serif text-[1.15rem] text-accent italic">{index + 1}</span>
                       <span className="label-meta">{block.tag}</span>
                     </span>
                     <span className="mt-5 display text-[1.45rem] leading-tight text-fg transition-colors group-hover:text-accent">
@@ -201,15 +192,7 @@ export function BtsPage() {
       </PageHeader>
 
       {/* 01 — Accueil ---------------------------------------------------- */}
-      <Part
-        id="accueil-e5"
-        index={1}
-        title={
-          <>
-            Accueil <Accent>— E5</Accent>
-          </>
-        }
-      >
+      <Part id="accueil-e5" index={1} title="Accueil" aside={<span className="label-meta">Épreuve E5</span>}>
         <div className="grid gap-px border border-line bg-line lg:grid-cols-12">
           <Reveal className="bg-bg p-8 sm:p-10 lg:col-span-5">
             <p className="eyebrow">Le candidat</p>
@@ -217,7 +200,7 @@ export function BtsPage() {
               {fullName}
               {!isFilled(site.lastName) && <Pending label="Nom" className="ml-3" />}
             </p>
-            <p className="mt-2 text-[0.95rem] text-fg">{site.headline}</p>
+            <p className="mt-2 text-[0.95rem] text-fg">{headlineSentence}</p>
             <p className="mt-1 text-[0.9rem] text-subtle">{site.education}</p>
             <AvailabilityBadge className="mt-6" />
             <div className="mt-8 flex flex-wrap gap-3">
@@ -231,7 +214,11 @@ export function BtsPage() {
                   CV à jour
                 </Button>
               )}
-              <Button to="/#a-propos" variant="text" icon={<ArrowRight strokeWidth={1.25} />} className="h-12">
+              <Button
+                to="/#a-propos"
+                variant="text"
+                className="h-12 underline decoration-line-strong underline-offset-4"
+              >
                 Mon parcours
               </Button>
             </div>
@@ -241,7 +228,7 @@ export function BtsPage() {
             <p className="eyebrow">Rôle dans l'entreprise</p>
             <p className="mt-6 display text-[1.9rem] text-fg">{experience.role}</p>
             <p className="mt-1 text-[0.9rem] text-subtle">
-              {experience.company} — {experience.contract}
+              {experience.company}, en {experience.contract.toLowerCase()}
             </p>
             <p className="mt-5 text-[0.93rem] leading-relaxed text-muted">{experience.summary}</p>
             <ul className="mt-6 flex flex-wrap gap-1.5">
@@ -253,10 +240,9 @@ export function BtsPage() {
             </ul>
             <Link
               to="/#experience"
-              className="mt-6 inline-flex items-center gap-2 text-[0.68rem] tracking-[0.18em] text-muted uppercase hover:text-fg"
+              className="mt-6 inline-block text-[0.9rem] text-fg underline decoration-line-strong underline-offset-4 hover:text-accent"
             >
               Fiche d'expérience détaillée
-              <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
             </Link>
           </Reveal>
         </div>
@@ -266,7 +252,7 @@ export function BtsPage() {
 
       {/* 02 — Épreuves --------------------------------------------------- */}
       <Part id="epreuves" index={2} title="Épreuves">
-        <SubHeading id="tableau-synthese" meta="E5 — Support et mise à disposition de services informatiques">
+        <SubHeading id="tableau-synthese" meta="Épreuve E5 : support et mise à disposition de services informatiques">
           Tableau de synthèse
         </SubHeading>
         <Reveal>
@@ -316,9 +302,7 @@ export function BtsPage() {
                 <li key={situation.id} className="py-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <p className="display text-[1.3rem] text-fg">{situation.title}</p>
-                    <span className="font-mono text-[0.68rem] tracking-[0.1em] text-accent">
-                      {situation.competencies.join(' · ')}
-                    </span>
+                    <span className="font-mono text-[0.75rem] text-accent">{situation.competencies.join(', ')}</span>
                   </div>
                   <p className="mt-2 text-[0.88rem] leading-relaxed text-muted">{situation.description}</p>
                   <div className="mt-3 flex flex-wrap items-center gap-4">
@@ -334,7 +318,7 @@ export function BtsPage() {
         </div>
 
         <div className="mt-24">
-          <SubHeading meta="E6 — Administration des systèmes et des réseaux">Fiches de situation</SubHeading>
+          <SubHeading meta="Épreuve E6 : administration des systèmes et des réseaux">Fiches de situation</SubHeading>
           <div className="grid gap-6 md:grid-cols-2">
             {e6Situations.map((situation, index) => {
               const linked = findVisibleProject(situation.project)
@@ -365,10 +349,9 @@ export function BtsPage() {
                         {linked ? (
                           <Link
                             to={`/projets/${linked.slug}`}
-                            className="inline-flex items-center gap-2 text-[0.68rem] tracking-[0.18em] text-fg uppercase hover:text-accent"
+                            className="text-[0.9rem] text-fg underline decoration-line-strong underline-offset-4 hover:text-accent"
                           >
                             Réalisation : {linked.code ?? linked.title}
-                            <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
                           </Link>
                         ) : (
                           <Pending
@@ -413,11 +396,7 @@ export function BtsPage() {
       <Part
         id="ateliers"
         index={3}
-        title={
-          <>
-            Ateliers <Accent>professionnels</Accent>
-          </>
-        }
+        title="Ateliers professionnels"
         aside={<span className="label-meta">Formation BTS SIO</span>}
       >
         {workshopProjects.length > 0 ? (
@@ -436,15 +415,7 @@ export function BtsPage() {
       </Part>
 
       {/* 04 — Certifications ---------------------------------------------- */}
-      <Part
-        id="certifications"
-        index={4}
-        title={
-          <>
-            Certifications <Accent>— option EF3</Accent>
-          </>
-        }
-      >
+      <Part id="certifications" index={4} title="Certifications" aside={<span className="label-meta">Option EF3</span>}>
         {certifications.length > 0 ? (
           <ul className="grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
             {certifications.map((certification) => (
@@ -457,14 +428,14 @@ export function BtsPage() {
                         ? 'Badge'
                         : 'Certification'}
                   </span>
-                  <span className="font-mono text-[0.62rem] tracking-[0.14em] text-accent uppercase">
+                  <span className="text-[0.8rem] text-accent">
                     {certification.status === 'obtenue' ? 'Obtenue' : 'En préparation'}
                   </span>
                 </div>
                 <p className="mt-5 display text-[1.5rem] text-fg">{certification.name}</p>
                 <p className="mt-1 text-[0.88rem] text-subtle">
                   {certification.issuer}
-                  {certification.date && ` — ${certification.date}`}
+                  {certification.date && `, ${certification.date}`}
                 </p>
                 {certification.credentialUrl && (
                   <div className="mt-auto pt-6">
@@ -504,15 +475,11 @@ export function BtsPage() {
       <Part
         id="veille-bts"
         index={5}
-        title={
-          <>
-            Veille technologique <Accent>& juridique</Accent>
-          </>
-        }
+        title="Veille technologique et juridique"
         aside={
           <span className="inline-flex items-center gap-2 text-muted">
             <Clock aria-hidden="true" className="size-4 text-accent" strokeWidth={1.25} />
-            <span className="label-meta">3 — 4 min</span>
+            <span className="label-meta">3 à 4 min</span>
           </span>
         }
       >
@@ -565,9 +532,7 @@ export function BtsPage() {
         )}
 
         <Reveal className="mt-10 flex justify-end">
-          <Button to="/veille" icon={<ArrowRight strokeWidth={1.25} />}>
-            Consulter la veille
-          </Button>
+          <Button to="/veille">Consulter la veille</Button>
         </Reveal>
       </Part>
     </>

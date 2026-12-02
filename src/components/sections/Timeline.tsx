@@ -43,7 +43,7 @@ export function Timeline({ entries, className }: TimelineProps) {
               />
 
               <div className="md:pr-10 md:text-right">
-                <p className="font-mono text-[0.72rem] tracking-[0.16em] text-accent uppercase">
+                <p className="text-[0.85rem] text-accent">
                   {isFilled(entry.period) ? entry.period : <Pending label="Dates" />}
                 </p>
                 <p className="mt-1.5 label-meta">{kindLabels[entry.kind]}</p>
@@ -58,7 +58,7 @@ export function Timeline({ entries, className }: TimelineProps) {
                 {isFilled(entry.organization) && (
                   <p className="mt-1.5 text-[0.9rem] text-fg/85">
                     {entry.organization}
-                    {isFilled(entry.location) && <span className="text-subtle"> — {entry.location}</span>}
+                    {isFilled(entry.location) && <span className="text-subtle">, {entry.location}</span>}
                   </p>
                 )}
                 {isFilled(entry.description) && (

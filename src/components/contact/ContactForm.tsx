@@ -79,7 +79,7 @@ export function ContactForm({ endpoint }: ContactFormProps) {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="inline-flex h-12 items-center gap-3 bg-wine px-7 text-[0.72rem] font-medium tracking-[0.18em] text-on-wine uppercase transition-colors duration-500 hover:bg-wine-strong disabled:opacity-60"
+          className="inline-flex h-12 items-center gap-3 bg-wine px-7 text-[0.85rem] font-medium text-on-wine transition-colors duration-500 hover:bg-wine-strong disabled:opacity-60"
         >
           {status === 'sending' ? (
             <LoaderCircle aria-hidden="true" className="size-4 animate-spin" strokeWidth={1.5} />

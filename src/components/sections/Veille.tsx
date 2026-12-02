@@ -1,9 +1,8 @@
-import { ArrowRight } from 'lucide-react'
 import { veilleArticles, veilleCategories, veilleFamilyLabels } from '../../data/veille'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { Reveal } from '../ui/Reveal'
-import { Accent, SectionHeader } from '../ui/SectionHeader'
+import { SectionHeader } from '../ui/SectionHeader'
 import { ArticleCard } from '../veille/ArticleCard'
 import { VeilleEmpty } from '../veille/VeilleEmpty'
 
@@ -18,14 +17,8 @@ export function Veille() {
     <section id="veille" aria-labelledby="veille-title" className="border-t border-line py-28 md:py-36">
       <div className="container-luxe">
         <SectionHeader
-          number="06"
-          eyebrow="Veille"
           id="veille-title"
-          title={
-            <>
-              Veille technologique <Accent>& juridique</Accent>
-            </>
-          }
+          title="Veille technologique et juridique"
           intro="Suivre les évolutions techniques et réglementaires qui touchent l'administration des systèmes et des réseaux : sécurité, Cloud, intelligence artificielle, protection des données."
         />
 
@@ -71,7 +64,7 @@ export function Veille() {
         </div>
 
         <Reveal className="mt-12 flex justify-end">
-          <Button to="/veille" variant="outline" icon={<ArrowRight strokeWidth={1.25} />}>
+          <Button to="/veille" variant="outline">
             Toute la veille
           </Button>
         </Reveal>

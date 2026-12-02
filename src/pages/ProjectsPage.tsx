@@ -3,7 +3,6 @@ import { PageHeader } from '../components/layout/PageHeader'
 import { Seo } from '../components/layout/Seo'
 import { ProjectCard } from '../components/project/ProjectCard'
 import { Reveal } from '../components/ui/Reveal'
-import { Accent } from '../components/ui/SectionHeader'
 import { site } from '../data/site'
 import { cn } from '../lib/cn'
 import { professionalProjects, visibleProjects, workshopProjects } from '../lib/projects'
@@ -37,13 +36,8 @@ export function ProjectsPage() {
         description="Fiches de réalisation : déploiement Windows Autopilot et Intune, stratégies de sécurité, Entra ID, Windows LAPS, PowerShell, Linux et Docker."
       />
       <PageHeader
-        eyebrow="Réalisations"
         crumbs={[{ label: 'Réalisations' }]}
-        title={
-          <>
-            Fiches de <Accent>réalisation</Accent>
-          </>
-        }
+        title="Réalisations"
         intro="Réalisations menées en alternance, projets personnels et ateliers professionnels du BTS SIO. Chaque fiche présente la démarche technique, sans aucune donnée confidentielle."
       />
 
@@ -61,7 +55,7 @@ export function ProjectsPage() {
                 onClick={() => setFilter(item.id)}
                 aria-pressed={active}
                 className={cn(
-                  'inline-flex h-10 items-center gap-2 border px-4 text-[0.68rem] tracking-[0.16em] uppercase transition-colors duration-500',
+                  'inline-flex h-10 items-center gap-2 border px-4 text-[0.85rem] transition-colors duration-500',
                   active
                     ? 'border-accent bg-accent/10 text-fg'
                     : 'border-line text-muted hover:border-line-strong hover:text-fg',

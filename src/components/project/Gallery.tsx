@@ -49,9 +49,7 @@ export function Gallery({ images }: GalleryProps) {
             <figure>
               <div className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 border border-dashed border-line-strong bg-accent/[0.03] px-6 text-center">
                 <ImagePlus aria-hidden="true" className="size-6 text-accent" strokeWidth={1} />
-                <span className="font-mono text-[0.62rem] tracking-[0.16em] text-accent uppercase">
-                  Capture à ajouter
-                </span>
+                <span className="text-[0.8rem] text-accent">Capture à ajouter</span>
               </div>
               <figcaption className="mt-3 label-meta">{image.caption}</figcaption>
             </figure>
@@ -114,13 +112,13 @@ function Lightbox({ images, index, onChange, onClose }: LightboxProps) {
         onClick={(event) => event.target === event.currentTarget && onClose()}
       >
         <div className="flex items-center justify-between gap-4 text-ivoire">
-          <p className="font-mono text-[0.66rem] tracking-[0.16em] uppercase">
+          <p className="text-[0.85rem]">
             {index + 1} / {images.length}
           </p>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-10 items-center gap-2 text-[0.7rem] tracking-[0.18em] uppercase"
+            className="inline-flex h-10 items-center gap-2 text-[0.85rem]"
             aria-label="Fermer la visionneuse"
           >
             Fermer

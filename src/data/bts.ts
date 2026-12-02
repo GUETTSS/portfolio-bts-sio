@@ -192,9 +192,9 @@ export const certifications: Certification[] = []
 
 export const certificationSuggestions = [
   'NDG Linux',
-  'CCNA — Cisco NetAcad',
-  'MOOC CNIL — RGPD',
-  'MOOC ANSSI — SecNumacadémie',
+  'CCNA (Cisco NetAcad)',
+  'MOOC CNIL (RGPD)',
+  'MOOC ANSSI (SecNumacadémie)',
   'Microsoft Azure',
   'AWS',
   "Badges d'éditeurs",

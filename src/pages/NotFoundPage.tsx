@@ -1,9 +1,8 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { m } from 'motion/react'
 import { useLocation } from 'react-router'
 import { Seo } from '../components/layout/Seo'
 import { Button } from '../components/ui/Button'
-import { Accent } from '../components/ui/SectionHeader'
 import { easeLuxe } from '../lib/motion'
 
 /** Page 404 : une porte qui ne mène nulle part. */
@@ -54,17 +53,13 @@ export function NotFoundPage() {
             transition={{ duration: 1.4, ease: easeLuxe, delay: 0.15 }}
           >
             <p className="eyebrow">Erreur 404</p>
-            <h1 className="mt-6 display text-[2.6rem] text-fg sm:text-6xl">
-              Cette porte ne mène <Accent>nulle part</Accent>
-            </h1>
+            <h1 className="mt-6 display text-[2.6rem] text-fg sm:text-6xl">Cette porte ne mène nulle part</h1>
             <p className="mt-6 max-w-lg text-[1rem] leading-relaxed text-muted">
               La page demandée n'existe pas ou a été déplacée. Permettez-moi de vous raccompagner.
             </p>
 
             <div className="mt-8 max-w-lg overflow-hidden border border-line bg-surface font-mono text-[0.75rem] leading-relaxed">
-              <p className="border-b border-line px-4 py-2 text-[0.6rem] tracking-[0.16em] text-subtle uppercase">
-                PowerShell
-              </p>
+              <p className="border-b border-line px-4 py-2 text-[0.8rem] text-subtle">PowerShell</p>
               <div className="scroll-x px-4 py-3">
                 <p className="whitespace-nowrap text-muted">
                   <span className="text-accent">PS&gt;</span> Resolve-Page -Path "{pathname}"
@@ -77,7 +72,7 @@ export function NotFoundPage() {
               <Button to="/" leadingIcon={<ArrowLeft strokeWidth={1.5} />}>
                 Retour à l'accueil
               </Button>
-              <Button to="/projets" variant="outline" icon={<ArrowRight strokeWidth={1.25} />}>
+              <Button to="/projets" variant="outline">
                 Les réalisations
               </Button>
             </div>

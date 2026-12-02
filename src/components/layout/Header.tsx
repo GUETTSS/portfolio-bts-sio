@@ -42,9 +42,7 @@ export function Header() {
           <Monogram className="h-9 w-auto transition-transform duration-700 ease-luxe group-hover:-translate-y-0.5" />
           <span className="flex flex-col leading-none">
             <span className="font-serif text-[1.35rem] text-fg">{fullName}</span>
-            <span className="mt-1 hidden font-mono text-[0.58rem] tracking-[0.2em] text-subtle uppercase sm:block">
-              Systèmes & Réseaux
-            </span>
+            <span className="mt-1 hidden text-[0.8rem] text-subtle sm:block">Systèmes & réseaux</span>
           </span>
         </Link>
 
@@ -58,7 +56,7 @@ export function Header() {
                     to={item.to}
                     aria-current={active ? 'true' : undefined}
                     className={cn(
-                      'relative py-2 text-[0.7rem] tracking-[0.16em] uppercase transition-colors duration-500',
+                      'relative py-2 text-[0.85rem] transition-colors duration-500',
                       active ? 'text-fg' : 'text-muted hover:text-fg',
                     )}
                   >
@@ -83,7 +81,7 @@ export function Header() {
             <a
               href={asset(site.cv.href)}
               download={site.cv.fileName}
-              className="ml-2 hidden h-10 items-center gap-2 border border-line-strong px-4 text-[0.68rem] tracking-[0.18em] text-fg uppercase transition-colors duration-500 hover:border-accent hover:text-accent xl:inline-flex"
+              className="ml-2 hidden h-10 items-center gap-2 border border-line-strong px-4 text-[0.85rem] text-fg transition-colors duration-500 hover:border-accent hover:text-accent xl:inline-flex"
             >
               <Download aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
               CV
@@ -97,7 +95,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="menu-mobile"
           >
-            <span className="text-[0.7rem] tracking-[0.18em] uppercase">Menu</span>
+            <span className="text-[0.85rem]">Menu</span>
             <Menu aria-hidden="true" className="size-5" strokeWidth={1.25} />
           </button>
         </div>

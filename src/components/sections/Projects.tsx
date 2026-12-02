@@ -1,24 +1,17 @@
-import { ArrowRight } from 'lucide-react'
 import { site } from '../../data/site'
 import { professionalProjects, workshopProjects } from '../../lib/projects'
 import { ProjectIndex } from '../project/ProjectIndex'
 import { Button } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
-import { Accent, SectionHeader } from '../ui/SectionHeader'
+import { SectionHeader } from '../ui/SectionHeader'
 
 export function Projects() {
   return (
     <section id="realisations" aria-labelledby="realisations-title" className="border-t border-line py-28 md:py-36">
       <div className="container-luxe">
         <SectionHeader
-          number="04"
-          eyebrow="Réalisations"
           id="realisations-title"
-          title={
-            <>
-              Fiches de <Accent>réalisation</Accent>
-            </>
-          }
+          title="Réalisations"
           intro="Chaque fiche détaille le contexte, la problématique, la démarche technique, les difficultés rencontrées et les compétences mobilisées."
         />
 
@@ -42,7 +35,7 @@ export function Projects() {
 
         <Reveal className="mt-12 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <p className="max-w-2xl text-[0.82rem] leading-relaxed text-subtle">{site.confidentiality}</p>
-          <Button to="/projets" variant="outline" icon={<ArrowRight strokeWidth={1.25} />} className="shrink-0">
+          <Button to="/projets" variant="outline" className="shrink-0">
             Vue d'ensemble
           </Button>
         </Reveal>

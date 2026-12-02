@@ -15,8 +15,8 @@ import { site } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { cn } from '../lib/cn'
 import { showPlaceholders } from '../lib/config'
-import { isFilled, pad } from '../lib/content'
-import { findVisibleProject, getSiblings, projectLabel } from '../lib/projects'
+import { isFilled } from '../lib/content'
+import { findVisibleProject, getSiblings } from '../lib/projects'
 import type { Project, ProjectField } from '../types/content'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -59,14 +59,13 @@ function buildSections(project: Project): SheetSection[] {
       title: 'Objectifs',
       field: 'objectives',
       content: isFilled(project.objectives) ? (
-        <ol className="grid gap-px border border-line bg-line sm:grid-cols-2">
-          {project.objectives!.map((objective, index) => (
-            <li key={objective} className="flex gap-4 bg-bg p-5">
-              <span className="font-mono text-[0.66rem] tracking-[0.16em] text-accent">{pad(index + 1)}</span>
-              <span className="text-[0.93rem] leading-relaxed text-fg">{objective}</span>
+        <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
+          {project.objectives!.map((objective) => (
+            <li key={objective} className="bg-bg p-5 text-[0.95rem] leading-relaxed text-fg">
+              {objective}
             </li>
           ))}
-        </ol>
+        </ul>
       ) : null,
     },
     {
@@ -98,7 +97,7 @@ function buildSections(project: Project): SheetSection[] {
           {project.steps!.map((step, index) => (
             <li key={step.title} className="relative">
               <span aria-hidden="true" className="absolute top-1.5 -left-[37px] size-[9px] rotate-45 bg-accent" />
-              <p className="font-mono text-[0.62rem] tracking-[0.16em] text-accent">Étape {pad(index + 1)}</p>
+              <p className="text-[0.85rem] text-accent">Étape {index + 1}</p>
               <p className="mt-1 display text-[1.4rem] text-fg">{step.title}</p>
               {step.detail && <p className="mt-2 text-[0.93rem] leading-relaxed text-muted">{step.detail}</p>}
             </li>
@@ -195,10 +194,9 @@ function buildSections(project: Project): SheetSection[] {
                 </ul>
                 <Link
                   to="/parcours-bts#tableau-synthese"
-                  className="mt-5 inline-flex items-center gap-2 text-[0.68rem] tracking-[0.18em] text-muted uppercase hover:text-fg"
+                  className="mt-5 inline-block text-[0.9rem] text-fg underline decoration-line-strong underline-offset-4 hover:text-accent"
                 >
-                  Tableau de synthèse
-                  <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
+                  Voir le tableau de synthèse
                 </Link>
               </div>
             )}
@@ -254,9 +252,8 @@ export function ProjectPage() {
 
   if (!project) return <NotFoundPage />
 
-  const label = projectLabel(project)
   const { previous, next } = getSiblings(project)
-  const groupLabel = project.code ? 'Atelier professionnel' : 'Réalisation'
+  const kicker = project.code ? `Atelier professionnel ${project.code}` : project.category
 
   return (
     <>
@@ -274,7 +271,7 @@ export function ProjectPage() {
         />
         <div className="container-luxe">
           <nav aria-label="Fil d'Ariane" className="mb-12">
-            <ol className="flex flex-wrap items-center gap-2 font-mono text-[0.66rem] tracking-[0.16em] text-subtle uppercase">
+            <ol className="flex flex-wrap items-center gap-2 text-[0.85rem] text-subtle">
               <li>
                 <Link to="/" className="hover:text-fg">
                   Accueil
@@ -289,7 +286,7 @@ export function ProjectPage() {
               <li className="flex items-center gap-2">
                 <ChevronRight aria-hidden="true" className="size-3" strokeWidth={1.5} />
                 <span aria-current="page" className="text-muted">
-                  {project.code ?? `N° ${label}`}
+                  {project.code ?? project.title}
                 </span>
               </li>
             </ol>
@@ -297,13 +294,7 @@ export function ProjectPage() {
 
           <div className="grid gap-14 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
-              <p className="flex flex-wrap items-center gap-4 eyebrow">
-                <span>
-                  {groupLabel} {project.code ?? `N° ${label}`}
-                </span>
-                <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
-                <span>{project.category}</span>
-              </p>
+              <p className="eyebrow">{kicker}</p>
               <h1 className="mt-6 display text-[2.6rem] text-fg sm:text-[3.4rem] lg:text-[4rem]">{project.title}</h1>
               <p className="mt-3 font-serif text-[1.5rem] text-accent italic sm:text-[1.8rem]">{project.subtitle}</p>
               <p className="mt-8 max-w-xl text-[1.02rem] leading-relaxed text-muted">{project.tagline}</p>
@@ -342,7 +333,7 @@ export function ProjectPage() {
                   )}
                   {isFilled(project.bts) && (
                     <FactRow label="BTS SIO">
-                      <span className="font-mono text-[0.75rem] tracking-[0.08em]">{project.bts.join(' · ')}</span>
+                      <span className="font-mono text-[0.8rem]">{project.bts.join(', ')}</span>
                     </FactRow>
                   )}
                 </dl>
@@ -371,7 +362,7 @@ export function ProjectPage() {
             <nav aria-label="Sommaire de la fiche" className="sticky top-28">
               <p className="eyebrow">Sommaire</p>
               <ol className="mt-6 space-y-1 border-l border-line">
-                {sections.map((section, index) => {
+                {sections.map((section) => {
                   const active = activeSection === section.id
                   return (
                     <li key={section.id}>
@@ -387,13 +378,10 @@ export function ProjectPage() {
                         }}
                         aria-current={active ? 'true' : undefined}
                         className={cn(
-                          '-ml-px flex gap-3 border-l py-1.5 pl-4 text-[0.82rem] transition-colors duration-500',
+                          '-ml-px block border-l py-1.5 pl-4 text-[0.88rem] transition-colors duration-500',
                           active ? 'border-accent text-fg' : 'border-transparent text-subtle hover:text-fg',
                         )}
                       >
-                        <span className="font-mono text-[0.62rem] leading-5 tracking-[0.1em] text-accent">
-                          {pad(index + 1)}
-                        </span>
                         {section.title}
                       </a>
                     </li>
@@ -404,12 +392,14 @@ export function ProjectPage() {
           </aside>
 
           <div className="space-y-20 lg:col-span-8 lg:col-start-5">
-            {sections.map((section, index) => (
+            {sections.map((section) => (
               <Reveal key={section.id}>
                 <section id={section.id} aria-labelledby={`${section.id}-title`}>
-                  <h2 id={`${section.id}-title`} className="flex items-baseline gap-4 border-b border-line pb-4">
-                    <span className="font-mono text-[0.66rem] tracking-[0.16em] text-accent">{pad(index + 1)}</span>
-                    <span className="display text-[1.9rem] text-fg sm:text-[2.2rem]">{section.title}</span>
+                  <h2
+                    id={`${section.id}-title`}
+                    className="border-b border-line pb-4 display text-[1.9rem] text-fg sm:text-[2.2rem]"
+                  >
+                    {section.title}
                   </h2>
                   <div className="mt-8">
                     {section.content}

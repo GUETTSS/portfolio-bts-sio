@@ -65,7 +65,7 @@ export const projects: Project[] = [
     ],
     diagram: {
       title: 'Provisionnement d’un poste avec Windows Autopilot',
-      caption: 'Schéma de principe — flux générique, sans donnée interne.',
+      caption: 'Schéma de principe : flux générique, sans donnée interne.',
       nodes: [
         { label: 'Poste neuf', detail: 'Identifiant matériel enregistré' },
         { label: 'Windows Autopilot', detail: 'Profil de déploiement' },
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     gallery: [
       { alt: '', caption: 'Profil de déploiement Autopilot (anonymisé)' },
       { alt: '', caption: 'Page d’état d’inscription (ESP)' },
-      { alt: '', caption: 'Appareils Autopilot — identifiants masqués' },
+      { alt: '', caption: 'Appareils Autopilot (identifiants masqués)' },
     ],
     skills: [
       'Administration Microsoft Intune',
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     ],
     diagram: {
       title: 'Application des stratégies de sécurité',
-      caption: 'Schéma de principe — flux générique, sans donnée interne.',
+      caption: 'Schéma de principe : flux générique, sans donnée interne.',
       nodes: [
         { label: 'Groupes Entra ID', detail: 'Ciblage appareils & utilisateurs' },
         { label: 'Microsoft Intune', detail: 'Profils & règles de conformité' },
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     challenges: [],
     results: [],
     gallery: [
-      { alt: '', caption: 'Profil de configuration — paramètres anonymisés' },
+      { alt: '', caption: 'Profil de configuration (paramètres anonymisés)' },
       { alt: '', caption: 'Tableau de bord de conformité des appareils' },
     ],
     skills: [
@@ -178,7 +178,7 @@ export const projects: Project[] = [
     ],
     diagram: {
       title: 'Cycle de vie d’une identité',
-      caption: 'Schéma de principe — flux générique, sans donnée interne.',
+      caption: 'Schéma de principe : flux générique, sans donnée interne.',
       nodes: [
         { label: 'Arrivée', detail: 'Création du compte' },
         { label: 'Groupes', detail: 'Droits d’accès par fonction' },
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     challenges: [],
     results: [],
     gallery: [
-      { alt: '', caption: 'Organisation des groupes — noms anonymisés' },
+      { alt: '', caption: 'Organisation des groupes (noms anonymisés)' },
       { alt: '', caption: 'Procédure d’arrivée / de départ (extrait)' },
     ],
     skills: ['Gestion des identités', 'Gestion des habilitations', 'Administration Microsoft 365'],
@@ -233,7 +233,7 @@ export const projects: Project[] = [
     ],
     diagram: {
       title: 'Windows LAPS piloté par Intune',
-      caption: 'Schéma de principe — flux générique, sans donnée interne.',
+      caption: 'Schéma de principe : flux générique, sans donnée interne.',
       nodes: [
         { label: 'Microsoft Intune', detail: 'Stratégie Windows LAPS' },
         { label: 'Poste Windows', detail: 'Compte administrateur local' },
@@ -247,7 +247,7 @@ export const projects: Project[] = [
     results: [],
     gallery: [
       { alt: '', caption: 'Stratégie Windows LAPS dans Intune (anonymisée)' },
-      { alt: '', caption: 'Consultation d’un mot de passe — valeur masquée' },
+      { alt: '', caption: 'Consultation d’un mot de passe (valeur masquée)' },
     ],
     skills: ['Sécurisation des accès privilégiés', 'Stratégies Intune', 'Gestion des habilitations'],
     bts: ['C1', 'C5'],
@@ -285,7 +285,7 @@ export const projects: Project[] = [
     ],
     diagram: {
       title: 'Démarche d’automatisation',
-      caption: 'Démarche générale — à adapter à vos scripts réels.',
+      caption: 'Démarche générale, à adapter à vos scripts réels.',
       nodes: [
         { label: 'Besoin', detail: 'Tâche répétitive identifiée' },
         { label: 'Script', detail: 'PowerShell commenté' },
@@ -297,7 +297,7 @@ export const projects: Project[] = [
     steps: [],
     challenges: [],
     results: [],
-    gallery: [{ alt: '', caption: 'Exécution d’un script — sortie anonymisée' }],
+    gallery: [{ alt: '', caption: 'Exécution d’un script (sortie anonymisée)' }],
     snippet: undefined,
     skills: ['Scripting PowerShell', 'Automatisation', 'Rigueur et tests'],
     bts: ['C2', 'C5'],
@@ -330,13 +330,13 @@ export const projects: Project[] = [
       'Versionner la configuration avec Git',
     ],
     environment: [
-      { label: 'Système', value: 'Linux — distribution à préciser' },
+      { label: 'Système', value: 'Linux (distribution à préciser)' },
       { label: 'Conteneurisation', value: 'Docker & Docker Compose' },
       { label: 'Versionnement', value: 'Git / GitHub' },
     ],
     diagram: {
       title: 'Architecture cible du laboratoire',
-      caption: 'Architecture cible — à mettre à jour selon votre réalisation.',
+      caption: 'Architecture cible, à mettre à jour selon votre réalisation.',
       nodes: [
         { label: 'Hôte Linux', detail: 'Serveur ou machine virtuelle' },
         { label: 'Docker Engine', detail: 'Exécution des conteneurs' },
