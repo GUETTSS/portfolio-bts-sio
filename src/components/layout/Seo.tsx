@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { fullName, site } from '../../data/site'
+import { asset } from '../../lib/assets'
 
 interface SeoProps {
   /** Titre de la page (sans le nom). Absent : titre de l'accueil. */
@@ -10,6 +11,9 @@ interface SeoProps {
   /** Empêche l'indexation (page 404). */
   noIndex?: boolean
 }
+
+/** URL publique : celle de site.ts, sinon celle fournie au déploiement (GitHub Pages). */
+const siteUrl = (site.url || import.meta.env.VITE_SITE_URL || '').replace(/\/$/, '')
 
 const defaultTitle = `${fullName} — ${site.headline.replace(' — ', ' | ')}`
 const defaultDescription = `Portfolio de ${fullName}, ${site.education.toLowerCase()} et technicien informatique en alternance : Microsoft Intune, Windows Autopilot, Entra ID, PowerShell, systèmes et réseaux.`
@@ -34,8 +38,8 @@ export function Seo({ title, description = defaultDescription, path = '/', noInd
       canonical.rel = 'canonical'
       document.head.appendChild(canonical)
     }
-    canonical.href = site.url ? `${site.url}${path}` : new URL(path, window.location.origin).href
-    if (site.url) setMeta('meta[property="og:image"]', `${site.url}/og-image.png`)
+    canonical.href = siteUrl ? `${siteUrl}${path}` : new URL(asset(path), window.location.origin).href
+    setMeta('meta[property="og:image"]', siteUrl ? `${siteUrl}/og-image.png` : asset('/og-image.png'))
   }, [title, description, path, noIndex])
 
   return null

@@ -26,6 +26,7 @@ import { veilleArticles, veilleCategories, veilleFamilyLabels, veilleMethod } fr
 import { showPlaceholders } from '../lib/config'
 import { isFilled, pad } from '../lib/content'
 import { findVisibleProject, workshopProjects } from '../lib/projects'
+import { asset } from '../lib/assets'
 
 /* -------------------------------------------------------------------------- */
 /*  Synoptique : le déroulé de la présentation, en cinq temps                  */
@@ -126,7 +127,7 @@ function DocumentLink({ href, label = 'Consulter' }: { href?: string; label?: st
     )
   return (
     <a
-      href={href}
+      href={asset(href ?? '')}
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center gap-2 text-[0.68rem] tracking-[0.18em] text-fg uppercase transition-colors hover:text-accent"
@@ -222,7 +223,7 @@ export function BtsPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               {isFilled(site.cv.href) && (
                 <Button
-                  href={site.cv.href}
+                  href={asset(site.cv.href)}
                   download={site.cv.fileName}
                   variant="outline"
                   leadingIcon={<Download strokeWidth={1.5} />}

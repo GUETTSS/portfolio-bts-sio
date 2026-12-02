@@ -6,6 +6,7 @@ import { Reveal } from '../ui/Reveal'
 import { Accent, SectionHeader } from '../ui/SectionHeader'
 import { PresentationCards } from './PresentationCards'
 import { Timeline } from './Timeline'
+import { asset } from '../../lib/assets'
 
 /** Portrait dans une arche — ou monogramme si aucune photo n'est fournie. */
 function Portrait() {
@@ -15,7 +16,7 @@ function Portrait() {
         <div className="relative h-full w-full overflow-hidden rounded-t-full bg-raised">
           {isFilled(about.portrait) ? (
             <img
-              src={about.portrait}
+              src={asset(about.portrait ?? '')}
               alt={`Portrait de ${site.firstName}`}
               className="h-full w-full object-cover grayscale-[20%]"
               loading="lazy"

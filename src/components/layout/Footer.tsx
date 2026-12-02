@@ -7,6 +7,7 @@ import { isFilled } from '../../lib/content'
 import { Monogram } from '../ui/Monogram'
 import { Ornament } from '../ui/Ornament'
 import { Pending } from '../ui/Pending'
+import { asset } from '../../lib/assets'
 
 const year = new Date().getFullYear()
 
@@ -21,7 +22,7 @@ export function Footer() {
     { label: 'E-mail', href: isFilled(site.contact.email) ? `mailto:${site.contact.email}` : '' },
     { label: 'LinkedIn', href: site.contact.linkedin },
     { label: 'GitHub', href: site.contact.github },
-    { label: 'CV (PDF)', href: site.cv.href, download: site.cv.fileName },
+    { label: 'CV (PDF)', href: asset(site.cv.href), download: site.cv.fileName },
   ]
 
   return (

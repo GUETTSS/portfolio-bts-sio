@@ -11,6 +11,7 @@ import { Monogram } from '../ui/Monogram'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import { MobileMenu } from './MobileMenu'
 import { isNavItemActive } from './navState'
+import { asset } from '../../lib/assets'
 
 // « accueil » (Hero) est observé pour qu'aucune rubrique ne soit active en haut de page
 const sectionIds = ['accueil', ...navigation.flatMap((item) => (item.sectionId ? [item.sectionId] : []))]
@@ -80,7 +81,7 @@ export function Header() {
           <ThemeToggle />
           {isFilled(site.cv.href) && (
             <a
-              href={site.cv.href}
+              href={asset(site.cv.href)}
               download={site.cv.fileName}
               className="ml-2 hidden h-10 items-center gap-2 border border-line-strong px-4 text-[0.68rem] tracking-[0.18em] text-fg uppercase transition-colors duration-500 hover:border-accent hover:text-accent xl:inline-flex"
             >

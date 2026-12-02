@@ -9,6 +9,7 @@ import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons'
 import { Pending } from '../ui/Pending'
 import { Reveal } from '../ui/Reveal'
 import { Accent, SectionHeader } from '../ui/SectionHeader'
+import { asset } from '../../lib/assets'
 
 interface Channel {
   label: string
@@ -62,7 +63,7 @@ export function Contact() {
     {
       label: 'Curriculum vitæ',
       value: 'PDF',
-      href: site.cv.href,
+      href: asset(site.cv.href),
       icon: <Download aria-hidden="true" className="size-4" strokeWidth={1.25} />,
       download: site.cv.fileName,
     },

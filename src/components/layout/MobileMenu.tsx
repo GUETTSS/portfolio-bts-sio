@@ -12,6 +12,7 @@ import { AvailabilityBadge } from '../ui/AvailabilityBadge'
 import { Monogram } from '../ui/Monogram'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import { isNavItemActive } from './navState'
+import { asset } from '../../lib/assets'
 
 interface MobileMenuProps {
   open: boolean
@@ -101,7 +102,7 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
           <div className="flex flex-wrap items-center justify-between gap-4">
             {isFilled(site.cv.href) && (
               <a
-                href={site.cv.href}
+                href={asset(site.cv.href)}
                 download={site.cv.fileName}
                 className="inline-flex h-11 items-center gap-2 border border-line-strong px-5 text-[0.7rem] tracking-[0.18em] uppercase"
               >

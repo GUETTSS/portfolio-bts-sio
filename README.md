@@ -106,6 +106,7 @@ informations réelles. Les schémas sont des schémas de principe génériques.
 - [ ] `bts.ts` : valider les correspondances du tableau de synthèse avec l'équipe pédagogique
 - [ ] `veille.ts` : outils de veille et articles (réels, sourcés et datés)
 - [ ] Vérifier la version de production : `npm run build && npm run preview`
+- [ ] Remplacer le CV provisoire **avant** de rendre le dépôt et le site publics
 
 ## Images et captures d'écran
 
@@ -131,15 +132,26 @@ Sans configuration, la section Contact propose l'e-mail, LinkedIn, GitHub et le 
 - Image de partage : `public/og-image.png`.
 - `sitemap.xml` généré au build dès que `site.url` est renseigné ; `robots.txt` inclus.
 
-## Déploiement
+## Déploiement — GitHub Pages
 
-Le site est statique (dossier `dist/`).
+Le site est publié automatiquement par GitHub Actions (`.github/workflows/deploy.yml`)
+à chaque `push` sur la branche `main` : installation, lint, build, puis publication.
 
-- **Netlify** : commande `npm run build`, dossier `dist` (le fichier `public/_redirects` est fourni).
-- **Vercel** : détection automatique de Vite (`vercel.json` fourni).
-- **GitHub Pages** : `dist/404.html` est généré pour les routes. Pour une publication dans
-  un sous-dossier (`utilisateur.github.io/depot/`), ajoutez `base: '/depot/'` dans
-  `vite.config.ts` ; un domaine personnalisé évite ce réglage.
+**Activation (une seule fois) :**
+
+1. Le dépôt doit être **public** (GitHub Pages n'est pas disponible sur un dépôt privé avec
+   un compte gratuit) : *Settings* → *General* → *Danger Zone* → *Change visibility*.
+2. *Settings* → *Pages* → *Build and deployment* → *Source* : **GitHub Actions**.
+3. Onglet *Actions* → « Déploiement GitHub Pages » → *Run workflow* (ou faites un `push`).
+
+Adresse du site : **https://guettss.github.io/portfolio-bts-sio/**
+
+Le workflow fournit automatiquement l'adresse de base (`/portfolio-bts-sio/`) et l'URL
+publique (balise canonique, image de partage, sitemap). Les accès directs aux pages
+(ex. `/projets/windows-laps`) fonctionnent grâce au fichier `404.html` généré au build.
+
+Autres hébergeurs (le site est statique, dossier `dist/`) : `public/_redirects` est fourni
+pour Netlify et `vercel.json` pour Vercel.
 
 ## Qualité
 

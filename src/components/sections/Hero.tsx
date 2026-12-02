@@ -8,6 +8,7 @@ import { ArchMotif } from '../ui/ArchMotif'
 import { AvailabilityBadge } from '../ui/AvailabilityBadge'
 import { Button } from '../ui/Button'
 import { Pending } from '../ui/Pending'
+import { asset } from '../../lib/assets'
 
 const container: Variants = {
   hidden: {},
@@ -105,7 +106,7 @@ export function Hero() {
             </Button>
             {isFilled(site.cv.href) && (
               <Button
-                href={site.cv.href}
+                href={asset(site.cv.href)}
                 download={site.cv.fileName}
                 variant="outline"
                 leadingIcon={<Download strokeWidth={1.5} />}

@@ -11,10 +11,13 @@ const dist = new URL('../dist/', import.meta.url)
 
 copyFileSync(new URL('index.html', dist), new URL('404.html', dist))
 
-if (!site.url) {
-  console.log('[postbuild] site.url vide : sitemap non généré (renseignez-le dans src/data/site.ts).')
+// URL publique : site.url, sinon VITE_SITE_URL (fournie par le déploiement GitHub Pages)
+const siteUrl = site.url || process.env.VITE_SITE_URL || ''
+
+if (!siteUrl) {
+  console.log('[postbuild] URL du site inconnue : sitemap non généré (renseignez site.url dans src/data/site.ts).')
 } else {
-  const base = site.url.replace(/\/$/, '')
+  const base = siteUrl.replace(/\/$/, '')
   const routes = ['/', '/projets', '/parcours-bts', '/veille']
   const projectRoutes = projects
     .filter((project) => project.published !== false)

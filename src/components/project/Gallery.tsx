@@ -4,6 +4,7 @@ import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { showPlaceholders } from '../../lib/config'
 import { isFilled } from '../../lib/content'
 import type { GalleryImage } from '../../types/content'
+import { asset } from '../../lib/assets'
 
 interface GalleryProps {
   images: GalleryImage[]
@@ -28,7 +29,7 @@ export function Gallery({ images }: GalleryProps) {
                 aria-label={`Agrandir : ${image.caption}`}
               >
                 <img
-                  src={image.src}
+                  src={asset(image.src ?? '')}
                   alt={image.alt || image.caption}
                   loading="lazy"
                   decoding="async"
@@ -129,7 +130,7 @@ function Lightbox({ images, index, onChange, onClose }: LightboxProps) {
 
         <figure className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 py-4">
           <img
-            src={image.src}
+            src={asset(image.src ?? '')}
             alt={image.alt || image.caption}
             className="max-h-full min-h-0 w-auto max-w-full border border-white/10 object-contain"
           />
