@@ -3,6 +3,9 @@ import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { useScrollManager } from '../../hooks/useScrollManager'
 import { easeLuxe } from '../../lib/motion'
+import { Terminal } from '../terminal/Terminal'
+import { CursorRing } from '../ui/CursorRing'
+import { ScrollProgress } from '../ui/ScrollProgress'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { SkipLink } from './SkipLink'
@@ -26,6 +29,7 @@ export function RootLayout() {
   return (
     <div className="grain relative min-h-dvh overflow-x-clip">
       <SkipLink />
+      <ScrollProgress />
       <Header />
       <main id="contenu" ref={mainRef} tabIndex={-1}>
         <m.div
@@ -38,6 +42,8 @@ export function RootLayout() {
         </m.div>
       </main>
       <Footer />
+      <Terminal />
+      <CursorRing />
     </div>
   )
 }

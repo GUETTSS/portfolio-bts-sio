@@ -16,7 +16,7 @@ export function SectionHeader({ title, intro, id, className, as = 'h2' }: Sectio
   const Heading = as
   return (
     <header className={cn('grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12', className)}>
-      <Reveal className="lg:col-span-7">
+      <Reveal className="lg:col-span-7" variant="mask">
         <Heading
           id={id}
           className={cn(

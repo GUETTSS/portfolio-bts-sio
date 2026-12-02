@@ -4,9 +4,11 @@ import { experiences } from '../../data/experience'
 import { fullName, site } from '../../data/site'
 import { isFilled } from '../../lib/content'
 import { easeLuxe } from '../../lib/motion'
-import { ArchMotif } from '../ui/ArchMotif'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { HeroVisual } from '../three/HeroVisual'
 import { AvailabilityBadge } from '../ui/AvailabilityBadge'
 import { Button } from '../ui/Button'
+import { ScrambleText } from '../ui/ScrambleText'
 import { Pending } from '../ui/Pending'
 import { asset } from '../../lib/assets'
 
@@ -26,6 +28,7 @@ const mask: Variants = {
 }
 
 export function Hero() {
+  const isDesktop = useMediaQuery('(min-width: 64rem)')
   const titleMain = site.headline
   const titleSecond = site.specialty
   const current = experiences[0]
@@ -50,6 +53,10 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[100svh] flex-col pt-24 md:pt-28"
     >
+      {!isDesktop && (
+        <HeroVisual variant="backdrop" className="absolute top-28 -right-[62%] -z-10 h-[72svh] w-[130%] opacity-25" />
+      )}
+
       {/* Lumière d'ambiance, tamisée */}
       <div
         aria-hidden="true"
@@ -64,7 +71,7 @@ export function Hero() {
           >
             <span className="block overflow-hidden pb-2">
               <m.span variants={mask} className="block">
-                {fullName}
+                <ScrambleText text={fullName} delay={500} />
                 {!isFilled(site.lastName) && (
                   <Pending
                     label="Nom"
@@ -110,19 +117,11 @@ export function Hero() {
           </m.div>
         </m.div>
 
-        <div className="relative hidden lg:col-span-5 lg:block">
-          <figure className="mx-auto w-full max-w-[25rem]">
-            <ArchMotif className="h-auto max-h-[64vh] w-full" />
-            <m.figcaption
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1.2, delay: 2.6 }}
-              className="mt-5 text-center font-serif text-[1.05rem] text-muted italic"
-            >
-              L'infrastructure, au service de chacun
-            </m.figcaption>
-          </figure>
-        </div>
+        {isDesktop && (
+          <div className="relative lg:col-span-5">
+            <HeroVisual />
+          </div>
+        )}
       </div>
 
       {/* Bandeau d'informations façon « fiche d'accueil » */}

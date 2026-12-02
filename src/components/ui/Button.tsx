@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import type { PointerEvent, ReactNode } from 'react'
 import { Link } from 'react-router'
+import { useFinePointer } from '../../hooks/useFinePointer'
 import { cn } from '../../lib/cn'
 import { isExternal } from '../../lib/content'
 
@@ -29,7 +30,7 @@ type ButtonAsButton = BaseProps & {
 type ButtonProps = ButtonAsLink | ButtonAsAnchor | ButtonAsButton
 
 const base =
-  'group/btn relative inline-flex items-center justify-center gap-3 whitespace-nowrap select-none text-[0.85rem] font-medium transition-[background-color,border-color,color] duration-500 ease-luxe disabled:pointer-events-none disabled:opacity-50'
+  'group/btn relative inline-flex items-center justify-center gap-3 whitespace-nowrap select-none text-[0.85rem] font-medium transition-[background-color,border-color,color,transform] duration-500 ease-luxe disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
   primary: 'h-12 px-7 bg-wine text-on-wine hover:bg-wine-strong',
@@ -41,6 +42,23 @@ const variants: Record<Variant, string> = {
 export function Button(props: ButtonProps) {
   const { children, variant = 'primary', className, icon, leadingIcon } = props
   const classes = cn(base, variants[variant], className)
+  const fine = useFinePointer()
+  // Effet magnétique : le bouton se laisse légèrement attirer par le pointeur
+  const magnetic =
+    fine && variant !== 'text'
+      ? {
+          onPointerMove: (event: PointerEvent<HTMLElement>) => {
+            const element = event.currentTarget
+            const rect = element.getBoundingClientRect()
+            const dx = event.clientX - (rect.left + rect.width / 2)
+            const dy = event.clientY - (rect.top + rect.height / 2)
+            element.style.transform = `translate(${dx * 0.16}px, ${dy * 0.28}px)`
+          },
+          onPointerLeave: (event: PointerEvent<HTMLElement>) => {
+            event.currentTarget.style.transform = ''
+          },
+        }
+      : {}
 
   const content = (
     <>
@@ -56,7 +74,7 @@ export function Button(props: ButtonProps) {
 
   if ('to' in props && props.to !== undefined) {
     return (
-      <Link to={props.to} className={classes} onClick={props.onClick}>
+      <Link to={props.to} className={classes} onClick={props.onClick} {...magnetic}>
         {content}
       </Link>
     )
@@ -70,6 +88,7 @@ export function Button(props: ButtonProps) {
         className={classes}
         download={props.download}
         onClick={props.onClick}
+        {...magnetic}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         {content}
@@ -84,6 +103,7 @@ export function Button(props: ButtonProps) {
       className={classes}
       onClick={buttonProps.onClick}
       disabled={buttonProps.disabled}
+      {...magnetic}
     >
       {content}
     </button>

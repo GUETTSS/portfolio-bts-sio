@@ -4,8 +4,8 @@ Portfolio professionnel de technicien informatique (administration systèmes & r
 conçu pour l'épreuve E5 du BTS SIO, les candidatures en alternance et en Bachelor.
 
 Identité visuelle inspirée des codes de l'hôtellerie de luxe parisienne : palette brun noir,
-bordeaux, bronze et ivoire, typographie éditoriale et motif d'arche architecturale
-abritant un schéma d'infrastructure. Il s'agit d'une **inspiration esthétique** : ni logo,
+bordeaux, bronze et ivoire, typographie éditoriale. Expérience immersive : arche bronze en 3D
+abritant un réseau interactif, terminal PowerShell, micro-interactions. Il s'agit d'une **inspiration esthétique** : ni logo,
 ni charte, ni contenu de l'entreprise d'accueil ne sont repris.
 
 ---
@@ -32,8 +32,18 @@ npm run preview   # prévisualise la version de production → http://localhost:
 
 ## Stack
 
-React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Lucide · React Router —
-polices auto-hébergées (Cormorant Garamond, Manrope, JetBrains Mono).
+React 19, TypeScript, Vite, Tailwind CSS 4, Motion, three.js (React Three Fiber), Lucide,
+React Router. Polices auto-hébergées (Cormorant Garamond, Manrope, JetBrains Mono).
+
+## Interactions
+
+- **Arche 3D** (accueil, ordinateur) : survolez les nœuds du réseau, cliquez pour ouvrir la
+  réalisation correspondante ; la scène suit la souris et se traverse au défilement.
+- **Terminal** : bouton en bas à droite, `Ctrl+K` ou touche `²`. Essayez `help`, `whoami`,
+  `Get-Projets`, `Open-Projet 1`, `Get-Competences cloud`, `Set-Theme clair`, `Open-CV`.
+- Cartes inclinables, boutons magnétiques, thème en révélation circulaire.
+- Tout est désactivé ou simplifié si l'appareil le demande (écran tactile, « réduire les
+  animations », WebGL indisponible).
 
 ## Structure
 
@@ -48,6 +58,8 @@ src/
 │   ├── bts/         Tableau de synthèse
 │   ├── veille/      Cartes d'articles
 │   ├── contact/     Formulaire (optionnel)
+│   ├── three/       Scène 3D « le Seuil » (chargée à la demande)
+│   ├── terminal/    Terminal interactif
 │   └── ui/          Composants réutilisables (bouton, arche, repères…)
 ├── pages/           Accueil, réalisations, fiche projet, BTS, veille, 404
 ├── hooks/           Thème, défilement, section active…
@@ -159,8 +171,9 @@ pour Netlify et `vercel.json` pour Vercel.
 - Accessibilité : navigation au clavier, lien d'évitement, menu et visionneuse en
   `<dialog>` natif (focus piégé, touche Échap), contrastes WCAG AA dans les deux thèmes,
   respect de la préférence « réduire les animations ». Audit axe-core sans violation.
-- Lighthouse (production) : 100 en accessibilité, bonnes pratiques et SEO ;
-  performance 100 sur ordinateur, 81 à 92 sur mobile simulé.
+- Lighthouse (production, avec la 3D) : 100 en accessibilité, bonnes pratiques et SEO ;
+  performance 95 sur ordinateur, 86 sur mobile simulé. La scène 3D (~250 Ko compressés)
+  n'est jamais chargée au premier affichage.
 - Responsive vérifié de 360 px à 1440 px, sans débordement horizontal.
 
 ---

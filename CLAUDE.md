@@ -51,8 +51,29 @@ https://guettss.github.io/portfolio-bts-sio/
 
 Palette imposée : brun noir `#211817`, bordeaux `#5B2029`, bronze `#B69A70`, ivoire
 `#E9DFCF`, noir profond `#12100F` (bordeaux et bronze avec parcimonie). Serif éditoriale
-(Cormorant Garamond) pour les titres, Manrope pour le texte. Élément signature : l'arche
-tracée au trait abritant un schéma d'infrastructure — c'est le seul élément « audacieux ».
-Suivre la skill `frontend-design` : pas de numérotation sur ce qui n'est pas une séquence,
-pas de mot isolé en italique dans les titres, pas de sur-titres en capitales sur chaque
-section, pas d'effet de survol sur un élément non cliquable, animations sobres.
+(Cormorant Garamond) pour les titres, Manrope pour le texte.
+
+Direction choisie par l'utilisateur : **immersive et interactive** (3D, effets, interactions),
+tout en restant professionnelle et lisible pour un jury.
+
+- Élément signature : « le Seuil », arche bronze en 3D (`src/components/three/`) abritant un
+  réseau dont les nœuds mènent aux réalisations ; paquets de données du Cloud vers les
+  utilisateurs ; traversée de l'arche au défilement.
+- Terminal PowerShell interactif (`src/components/terminal/`, Ctrl+K ou touche ²) : ses
+  réponses proviennent exclusivement des données réelles.
+- Micro-interactions : anneau de curseur, cartes inclinables avec reflet, boutons
+  magnétiques, titres dévoilés, progression de lecture, thème en révélation circulaire.
+- Typographie (skill `frontend-design`) : pas de numérotation sur ce qui n'est pas une
+  séquence, pas de mot isolé en italique dans les titres, pas de sur-titres en capitales,
+  pas d'effet de survol sur un élément non cliquable.
+
+## Performance et accessibilité des effets (à préserver)
+
+- La 3D est chargée à la demande, jamais au premier affichage. Sur mobile, uniquement sur
+  appareil puissant **et** après une première interaction ; sinon arche SVG statique.
+- Repli SVG automatique : WebGL indisponible ou préférence « réduire les animations ».
+- Rendu suspendu hors écran ; effets pointeur désactivés sur écran tactile.
+- Objectifs Lighthouse : mobile ≥ 85, ordinateur ≥ 95, accessibilité / SEO / bonnes
+  pratiques à 100. Mesurer après toute modification des effets.
+- Lint : la règle `react/immutability` est désactivée pour `src/components/three/` seulement,
+  car la boucle de rendu de React Three Fiber modifie les objets three.js par conception.

@@ -9,6 +9,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     target: 'es2022',
+    // La scène 3D (three.js) forme un fichier séparé d'environ 250 Ko compressés,
+    // téléchargé à la demande après l'affichage de la page : avertissement relevé en conséquence.
+    chunkSizeWarningLimit: 1000,
     rolldownOptions: {
       output: {
         // Bibliothèques stables isolées : meilleure mise en cache côté navigateur

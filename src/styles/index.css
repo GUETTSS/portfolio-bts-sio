@@ -350,3 +350,106 @@
 @utility glow {
   background: radial-gradient(closest-side, var(--c-glow), transparent);
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Interactions                                                               */
+/* -------------------------------------------------------------------------- */
+
+/* Titres dévoilés de bas en haut (Reveal variant « mask ») */
+.reveal-mask {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 0.35em, 0);
+  transition:
+    clip-path 1.3s var(--ease-luxe) var(--reveal-delay, 0s),
+    transform 1.3s var(--ease-luxe) var(--reveal-delay, 0s);
+}
+
+.reveal-mask[data-revealed] {
+  clip-path: inset(-0.1em 0 -0.25em 0);
+  transform: none;
+}
+
+/* Cartes inclinables et reflet de lumière qui suit le pointeur */
+.tilt-card {
+  position: relative;
+  transition: transform 450ms var(--ease-luxe);
+}
+
+.tilt-card.is-tilt {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+.tilt-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-luxe);
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--c-accent) 13%, transparent),
+    transparent 62%
+  );
+}
+
+.tilt-card:hover .tilt-spot {
+  opacity: 1;
+}
+
+/* Anneau accompagnant le curseur */
+.cursor-ring > span {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 70%, transparent);
+  border-radius: 9999px;
+  transition:
+    width 350ms var(--ease-luxe),
+    height 350ms var(--ease-luxe),
+    margin 350ms var(--ease-luxe),
+    background-color 350ms var(--ease-luxe);
+}
+
+.cursor-ring[data-active='true'] > span {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  background-color: color-mix(in srgb, var(--c-accent) 9%, transparent);
+}
+
+.cursor-ring[data-pressed='true'] > span {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+}
+
+/* Changement de thème : révélation circulaire (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 750ms var(--ease-luxe);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-mask {
+    clip-path: none;
+    transform: none;
+  }
+
+  .tilt-card.is-tilt {
+    transform: none;
+  }
+}

@@ -9,6 +9,8 @@ interface RevealProps {
   /** Décalage vertical initial, en pixels (0 : simple fondu). */
   y?: number
   as?: 'div' | 'li' | 'section' | 'article' | 'header' | 'span'
+  /** « fade » : fondu ; « mask » : dévoilement de bas en haut (titres). */
+  variant?: 'fade' | 'mask'
 }
 
 /*
@@ -41,7 +43,11 @@ function observe(element: HTMLElement | null) {
 }
 
 /** Apparition douce lorsque l'élément entre dans l'écran (une seule fois). */
-export function Reveal({ children, className, delay = 0, y = 0, as = 'div' }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 0, as = 'div', variant = 'fade' }: RevealProps) {
   const style = { '--reveal-delay': `${delay}s`, '--reveal-y': `${y}px` } as CSSProperties
-  return createElement(as, { ref: observe, className: cn('reveal', className), style }, children)
+  return createElement(
+    as,
+    { ref: observe, className: cn(variant === 'mask' ? 'reveal-mask' : 'reveal', className), style },
+    children,
+  )
 }

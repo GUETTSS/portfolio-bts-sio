@@ -15,7 +15,8 @@ export function ThemeToggle({ className, withLabel = false }: ThemeToggleProps) 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      // Clic souris : le cercle part du pointeur ; clavier (detail = 0) : position par défaut
+      onClick={(event) => toggleTheme(event.detail > 0 ? { x: event.clientX, y: event.clientY } : undefined)}
       className={cn(
         'group inline-flex h-10 items-center justify-center gap-3 text-muted transition-colors duration-500 hover:text-fg',
         withLabel ? 'px-0' : 'w-10',
