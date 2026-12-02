@@ -1,29 +1,30 @@
-# Publication automatique du portfolio sur GitHub Pages à chaque push sur « main ».
+# Qualité puis publication du portfolio sur GitHub Pages.
+# - Chaque push sur « main » : vérifications complètes, puis déploiement si tout est vert.
+# - Chaque pull request : vérifications seules (aucune publication).
 # Prérequis (une seule fois) : Settings → Pages → Build and deployment → Source : « GitHub Actions ».
-name: Déploiement GitHub Pages
+name: Qualité et déploiement
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build
+  qualite:
+    name: Qualité
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -31,10 +32,35 @@ jobs:
       - name: Installation
         run: npm ci
 
-      - name: Vérifications
+      - name: Lint et formatage
         run: |
           npm run lint
           npm run format:check
+
+      - name: Build de production
+        run: npm run build
+
+      - name: Navigateur de test
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests de bout en bout (fonctionnels, terminal, mobile, 3D, accessibilité)
+        run: npm run test:e2e
+
+  build:
+    name: Build GitHub Pages
+    needs: qualite
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation
+        run: npm ci
 
       - name: Adresse de publication
         run: |
@@ -46,7 +72,7 @@ jobs:
       - name: Build de production
         run: npm run build
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -54,9 +80,12 @@ jobs:
     name: Publication
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
