@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { fullName, site } from '../../data/site'
+import { fullName, ofName, site } from '../../data/site'
 import { asset } from '../../lib/assets'
 
 interface SeoProps {
@@ -16,7 +16,7 @@ interface SeoProps {
 const siteUrl = (site.url || import.meta.env.VITE_SITE_URL || '').replace(/\/$/, '')
 
 const defaultTitle = `${fullName} — ${site.headline} | ${site.specialty}`
-const defaultDescription = `Portfolio de ${fullName}, ${site.education.toLowerCase()} et technicien informatique en alternance : Microsoft Intune, Windows Autopilot, Entra ID, PowerShell, systèmes et réseaux.`
+const defaultDescription = `Portfolio ${ofName(fullName)}, ${site.education.toLowerCase()} et technicien informatique en alternance : Microsoft Intune, Windows Autopilot, Entra ID, PowerShell, systèmes et réseaux.`
 
 function setMeta(selector: string, value: string) {
   document.head.querySelector(selector)?.setAttribute('content', value)

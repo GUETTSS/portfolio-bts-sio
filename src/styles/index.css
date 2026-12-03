@@ -455,48 +455,30 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Impression du mode présentation (support de secours / PDF)                */
+/*  Visite guidée de l'oral                                                    */
 /* -------------------------------------------------------------------------- */
-@media print {
-  @page {
-    size: A4 landscape;
-    margin: 9mm 10mm;
-  }
 
-  /* Couleurs claires à l'impression, quel que soit le thème affiché */
-  html[data-theme] {
-    --c-bg: #ffffff;
-    --c-surface: #f6f2ec;
-    --c-raised: #ffffff;
-    --c-fg: #211817;
-    --c-muted: #4f443e;
-    --c-subtle: #6b5e55;
-    --c-accent: #7a5c38;
-    --c-line: rgb(33 24 23 / 0.14);
-    --c-line-strong: rgb(122 92 56 / 0.5);
-    --c-glow: rgb(182 154 112 / 0.16);
-    background: #ffffff;
-  }
+/* Marge basse : la barre de guidage ne masque pas la fin des pages */
+html.tour-active body {
+  padding-bottom: 5.5rem;
+}
 
-  .print-slide {
-    /* Contenu légèrement réduit : chaque diapositive tient sur une page */
-    zoom: 0.9;
-    position: relative;
-    min-height: 100vh;
-    padding-bottom: 8mm;
-    break-after: page;
-    break-inside: avoid;
-  }
+/* Zone présentée : brève mise en évidence pour guider le regard du jury */
+.tour-focus {
+  animation: tour-focus 2.6s var(--ease-luxe) both;
+  border-radius: 2px;
+}
 
-  .print-slide:last-child {
-    break-after: auto;
+@keyframes tour-focus {
+  0%,
+  40% {
+    box-shadow:
+      0 0 0 1px var(--c-accent),
+      0 0 0 10px color-mix(in srgb, var(--c-accent) 16%, transparent);
   }
-
-  .print-folio {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    font-size: 0.75rem;
-    color: var(--c-subtle);
+  100% {
+    box-shadow:
+      0 0 0 1px transparent,
+      0 0 0 10px transparent;
   }
 }

@@ -9,7 +9,6 @@ const routes = [
   '/parcours-bts',
   '/veille',
   '/presentation',
-  '/presentation/7',
   '/page-inconnue',
 ]
 

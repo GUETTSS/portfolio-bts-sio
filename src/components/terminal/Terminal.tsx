@@ -1,9 +1,10 @@
 import { SquareTerminal, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { fullName } from '../../data/site'
+import { fullName, ofName } from '../../data/site'
 import { setTheme } from '../../hooks/useTheme'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
+import { useTour } from '../tour/context'
 import { cn } from '../../lib/cn'
 import { completeCommand, runCommand, type LineTone, type OutputLine } from './commands'
 
@@ -26,7 +27,7 @@ const promptLabel = `PS C:\\Users\\${fullName.split(' ')[0].toLowerCase()}>`
 const welcome: Entry = {
   id: 0,
   lines: [
-    { text: `Portfolio de ${fullName} — console interactive`, tone: 'accent' },
+    { text: `Portfolio ${ofName(fullName)} — console interactive`, tone: 'accent' },
     { text: 'Tapez help pour la liste des commandes, ou essayez : whoami, Get-Projets, Open-CV', tone: 'muted' },
     { text: '' },
   ],
@@ -47,6 +48,7 @@ export function Terminal() {
   const logRef = useRef<HTMLDivElement>(null)
   const nextId = useRef(1)
   const navigate = useNavigate()
+  const tour = useTour()
   useLockBodyScroll(open)
 
   const close = useCallback(() => setOpen(false), [])
@@ -155,20 +157,22 @@ export function Terminal() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="group fixed right-5 bottom-5 z-40 inline-flex h-12 items-center gap-2.5 border border-line-strong bg-bg/85 px-4 text-[0.88rem] text-fg shadow-[0_10px_40px_rgb(0_0_0/0.25)] backdrop-blur-md transition-colors duration-500 hover:border-accent hover:text-accent sm:right-8 sm:bottom-8"
-        aria-haspopup="dialog"
-        aria-controls="terminal"
-        aria-label="Ouvrir le terminal interactif (Ctrl+K)"
-      >
-        <SquareTerminal aria-hidden="true" className="size-[18px]" strokeWidth={1.25} />
-        <span className="hidden sm:inline">Terminal</span>
-        <kbd className="hidden rounded-sm border border-line px-1.5 py-0.5 font-mono text-[0.68rem] text-subtle md:inline">
-          Ctrl K
-        </kbd>
-      </button>
+      {!tour.active && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="group fixed right-5 bottom-5 z-40 inline-flex h-12 items-center gap-2.5 border border-line-strong bg-bg/85 px-4 text-[0.88rem] text-fg shadow-[0_10px_40px_rgb(0_0_0/0.25)] backdrop-blur-md transition-colors duration-500 hover:border-accent hover:text-accent sm:right-8 sm:bottom-8"
+          aria-haspopup="dialog"
+          aria-controls="terminal"
+          aria-label="Ouvrir le terminal interactif (Ctrl+K)"
+        >
+          <SquareTerminal aria-hidden="true" className="size-[18px]" strokeWidth={1.25} />
+          <span className="hidden sm:inline">Terminal</span>
+          <kbd className="hidden rounded-sm border border-line px-1.5 py-0.5 font-mono text-[0.68rem] text-subtle md:inline">
+            Ctrl K
+          </kbd>
+        </button>
+      )}
 
       <dialog
         ref={dialogRef}

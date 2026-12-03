@@ -1,5 +1,5 @@
 import { about } from '../../data/about'
-import { initials, site } from '../../data/site'
+import { initials, ofName, site } from '../../data/site'
 import { isFilled } from '../../lib/content'
 import { Pending } from '../ui/Pending'
 import { Reveal } from '../ui/Reveal'
@@ -17,7 +17,7 @@ function Portrait() {
           {isFilled(about.portrait) ? (
             <img
               src={asset(about.portrait ?? '')}
-              alt={`Portrait de ${site.firstName}`}
+              alt={`Portrait ${ofName(site.firstName)}`}
               className="h-full w-full object-cover grayscale-[20%]"
               loading="lazy"
               decoding="async"
@@ -98,7 +98,7 @@ export function About() {
           </div>
         </div>
 
-        <div className="mt-28">
+        <div id="formation" className="mt-28">
           <Reveal>
             <h3 className="display text-[2rem] text-fg sm:text-[2.5rem]">Le diplôme, l'entreprise, l'école</h3>
           </Reveal>

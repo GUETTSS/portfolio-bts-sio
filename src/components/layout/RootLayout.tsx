@@ -4,6 +4,8 @@ import { Outlet, useLocation } from 'react-router'
 import { useScrollManager } from '../../hooks/useScrollManager'
 import { easeLuxe } from '../../lib/motion'
 import { Terminal } from '../terminal/Terminal'
+import { TourBar } from '../tour/TourBar'
+import { TourProvider } from '../tour/TourProvider'
 import { CursorRing } from '../ui/CursorRing'
 import { ScrollProgress } from '../ui/ScrollProgress'
 import { Footer } from './Footer'
@@ -27,23 +29,26 @@ export function RootLayout() {
   }, [pathname, hash])
 
   return (
-    <div className="grain relative min-h-dvh overflow-x-clip">
-      <SkipLink />
-      <ScrollProgress />
-      <Header />
-      <main id="contenu" ref={mainRef} tabIndex={-1}>
-        <m.div
-          key={pathname}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, ease: easeLuxe }}
-        >
-          <Outlet />
-        </m.div>
-      </main>
-      <Footer />
-      <Terminal />
-      <CursorRing />
-    </div>
+    <TourProvider>
+      <div className="grain relative min-h-dvh overflow-x-clip">
+        <SkipLink />
+        <ScrollProgress />
+        <Header />
+        <main id="contenu" ref={mainRef} tabIndex={-1}>
+          <m.div
+            key={pathname}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, ease: easeLuxe }}
+          >
+            <Outlet />
+          </m.div>
+        </main>
+        <Footer />
+        <Terminal />
+        <TourBar />
+        <CursorRing />
+      </div>
+    </TourProvider>
   )
 }

@@ -60,6 +60,11 @@ export const site: SiteConfig = {
 /** Nom complet affichable (le nom de famille n'apparaît que s'il est renseigné). */
 export const fullName = [site.firstName, site.lastName].filter(Boolean).join(' ')
 
+/** « de » + nom, avec élision devant une voyelle : « d'Imad », « de Marc ». */
+export function ofName(name: string): string {
+  return /^[aeiouyàâäéèêëîïôöùûü]/i.test(name) ? `d'${name}` : `de ${name}`
+}
+
 /** Titre complet en une phrase (pied de page, contact). */
 export const headlineSentence = `${site.headline}, ${site.specialty.toLowerCase()}`
 

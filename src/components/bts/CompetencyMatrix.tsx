@@ -17,20 +17,18 @@ const groups: { kind: Realisation['kind']; label: string }[] = [
  * Interactif : un clic sur un code (C1 à C6) met en évidence la compétence et les
  * réalisations qui la mobilisent — pratique pour la commenter à l'oral.
  */
-export function CompetencyMatrix({ dense = false }: { dense?: boolean }) {
+export function CompetencyMatrix() {
   const [selected, setSelected] = useState<BtsCompetencyId | null>(null)
-  const cell = dense ? 'py-1 leading-snug' : 'py-3.5'
-  const head = dense ? 'py-2' : 'py-4'
+  const cell = 'py-3.5'
+  const head = 'py-4'
   const columns = btsCompetencies.length + 2
   const selectedCompetency = btsCompetencies.find((competency) => competency.id === selected)
 
   return (
     <div className="space-y-3">
-      {!dense && (
-        <p className="text-[0.88rem] text-muted">
-          Sélectionnez une compétence (C1 à C6) pour mettre en évidence les réalisations qui la mobilisent.
-        </p>
-      )}
+      <p className="text-[0.88rem] text-muted">
+        Sélectionnez une compétence (C1 à C6) pour mettre en évidence les réalisations qui la mobilisent.
+      </p>
       <div className="scroll-x border border-line">
         <table className="w-full min-w-[46rem] border-collapse text-left">
           <caption className="sr-only">
@@ -76,7 +74,7 @@ export function CompetencyMatrix({ dense = false }: { dense?: boolean }) {
                   <th
                     colSpan={columns}
                     scope="colgroup"
-                    className={`border-b border-line bg-bg px-5 pb-2 text-left ${dense ? 'pt-2' : 'pt-6'}`}
+                    className={`border-b border-line bg-bg px-5 pt-6 pb-2 text-left`}
                   >
                     <span className="eyebrow">{group.label}</span>
                   </th>

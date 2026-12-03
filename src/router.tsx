@@ -4,6 +4,7 @@ import { RootLayout } from './components/layout/RootLayout'
 import { RouteError } from './components/layout/RouteError'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { TourStartPage } from './pages/TourStartPage'
 
 /** Adresse de base sans barre finale (« /portfolio-bts-sio » sur GitHub Pages, vide sinon). */
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined
@@ -34,15 +35,10 @@ export const router = createBrowserRouter(
           path: 'veille',
           lazy: async () => ({ Component: (await import('./pages/VeillePage')).VeillePage }),
         },
+        // Visite guidée de l'oral : parcours du vrai site, étape par étape
+        { path: 'presentation', Component: TourStartPage },
         { path: '*', Component: NotFoundPage },
       ],
-    },
-    {
-      // Mode présentation (oral) : plein écran, sans en-tête, pied de page ni terminal
-      path: '/presentation/:slide?',
-      HydrateFallback: PageLoader,
-      ErrorBoundary: RouteError,
-      lazy: async () => ({ Component: (await import('./pages/PresentationPage')).PresentationPage }),
     },
   ],
   { basename },

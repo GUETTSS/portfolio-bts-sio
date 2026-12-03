@@ -11,6 +11,7 @@ import { Button } from '../components/ui/Button'
 import { Pending } from '../components/ui/Pending'
 import { Reveal } from '../components/ui/Reveal'
 import { Tag } from '../components/ui/Tag'
+import { useTour } from '../components/tour/context'
 import {
   btsCompetencies,
   btsDocuments,
@@ -136,6 +137,8 @@ function DocumentLink({ href, label = 'Consulter' }: { href?: string; label?: st
 }
 
 export function BtsPage() {
+  // Pendant la visite guidée, le bouton de lancement n'a plus lieu d'être affiché au jury
+  const { active: touring } = useTour()
   const experience = experiences[0]
   const visibleDocuments = btsDocuments.filter((document) => isFilled(document.href) || showPlaceholders)
   const families = (['technologique', 'juridique'] as const).map((family) => ({
@@ -161,14 +164,16 @@ export function BtsPage() {
             <Clock aria-hidden="true" className="size-4 text-accent" strokeWidth={1.25} />
             <p className="text-[0.85rem]">Présentation : environ 10 minutes, dont 3 à 4 minutes de veille.</p>
           </div>
-          <div className="mb-8 flex flex-wrap items-center gap-4">
-            <Button to="/presentation" leadingIcon={<Presentation strokeWidth={1.5} />}>
-              Lancer le mode présentation
-            </Button>
-            <p className="text-[0.85rem] text-muted">
-              Le déroulé de l'oral, diapositive par diapositive (flèches du clavier, plein écran, chronomètre).
-            </p>
-          </div>
+          {!touring && (
+            <div className="mb-8 flex flex-wrap items-center gap-4">
+              <Button to="/presentation" leadingIcon={<Presentation strokeWidth={1.5} />}>
+                Lancer la visite guidée (oral)
+              </Button>
+              <p className="text-[0.85rem] text-muted">
+                Le site, page après page, dans l'ordre du synoptique : flèches du clavier ou télécommande, chronomètre.
+              </p>
+            </div>
+          )}
           <nav aria-label="Synoptique de la présentation">
             <ol className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
               {synoptique.map((block, index) => (
@@ -326,7 +331,9 @@ export function BtsPage() {
         </div>
 
         <div className="mt-24">
-          <SubHeading meta="Épreuve E6 : administration des systèmes et des réseaux">Fiches de situation</SubHeading>
+          <SubHeading id="fiches-situation" meta="Épreuve E6 : administration des systèmes et des réseaux">
+            Fiches de situation
+          </SubHeading>
           <div className="grid gap-6 md:grid-cols-2">
             {e6Situations.map((situation, index) => {
               const linked = findVisibleProject(situation.project)

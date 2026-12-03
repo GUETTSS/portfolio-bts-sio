@@ -36,46 +36,51 @@ npm run preview   # prévisualise la version de production → http://localhost:
 React 19, TypeScript, Vite, Tailwind CSS 4, Motion, three.js (React Three Fiber), Lucide,
 React Router. Polices auto-hébergées (Cormorant Garamond, Manrope, JetBrains Mono).
 
-## Mode présentation (oral)
+## Visite guidée (oral)
 
-Ouvrez **`/presentation`** (bouton « Lancer le mode présentation » sur la page Parcours BTS SIO,
-ou commande `Start-Presentation` dans le terminal) : le déroulé de l'oral, diapositive par
-diapositive, dans l'ordre du synoptique (Accueil, Épreuves, Ateliers, Certifications, Veille,
-Questions).
+Pour l'oral, le jury voit **le vrai site**, pas un diaporama. Ouvrez **`/presentation`**
+(bouton « Lancer la visite guidée (oral) » sur la page Parcours BTS SIO, ou commande
+`Start-Presentation` dans le terminal) : une barre discrète apparaît en bas de l'écran et
+fait défiler les pages et sections du site dans l'ordre du synoptique (Accueil, Épreuves E5 /
+E6, Ateliers, Certifications, Veille, Questions). La zone présentée est brièvement soulignée.
 
-| Touche              | Action                              |
-| ------------------- | ----------------------------------- |
-| → / Espace          | Diapositive suivante                |
-| ←                   | Diapositive précédente              |
-| Début / Fin         | Première / dernière diapositive     |
-| F                   | Plein écran                         |
-| T                   | Démarrer / mettre en pause le chronomètre (objectif 10 min) |
-| P                   | Imprimer ou enregistrer en PDF (une diapositive par page)   |
-| Échap               | Quitter                             |
+| Touche                          | Action                                                     |
+| ------------------------------- | ---------------------------------------------------------- |
+| → ou Page suivante              | Étape suivante (fonctionne avec une télécommande de présentation) |
+| ← ou Page précédente            | Étape précédente                                           |
+| T                               | Démarrer / mettre en pause le chronomètre (objectif 10 min) |
+| Échap                           | Fermer la liste des étapes, puis quitter la visite         |
+| F11                             | Plein écran (navigateur)                                   |
 
-Les diapositives sont générées à partir de `src/data/` : complétez vos données, la présentation
-se met à jour. Les rubriques vides n'apparaissent pas. Sur chaque réalisation, le lien
-« Fiche complète » ouvre la fiche détaillée dans un nouvel onglet (pratique pour les questions).
+Le titre de l'étape, dans la barre, ouvre la liste de toutes les étapes pour sauter
+directement à une partie. Pendant la visite, le site reste entièrement utilisable : cliquez
+sur une réalisation, sur C1 à C6 dans le tableau de synthèse, puis revenez avec **→**.
+L'étape et le chronomètre sont conservés en cas de rechargement de la page.
+
+Les étapes sont construites à partir de `src/data/` (`src/components/tour/steps.ts`) : une
+réalisation publiée devient une étape, une rubrique vide (ateliers, certifications)
+n'apparaît pas.
 
 ### Le jour de l'oral
 
 **La veille**
 
 1. Vérifiez que le site en ligne est à jour : https://guettss.github.io/portfolio-bts-sio/
-2. Ouvrez le mode présentation, appuyez sur **P** (ou le bouton imprimante) et choisissez
-   « Enregistrer au format PDF » : une diapositive par page A4 paysage, en couleurs claires.
-   Gardez ce PDF sur une clé USB (et imprimez-le si possible) : c'est votre **plan B**.
+2. Sur l'ordinateur de l'oral, ouvrez le site une première fois avec une connexion : il est
+   alors enregistré pour fonctionner **hors ligne** (voir ci-dessous).
 3. Faites une répétition chronométrée (touche **T**, objectif 10 minutes dont 3 à 4 de veille).
 
 **Pendant l'oral**
 
-1. Ouvrez `/presentation`, puis **F** pour le plein écran.
-2. Avancez avec **→** ou **Espace** ; les onglets en haut permettent de sauter à une partie.
+1. Ouvrez `/presentation`, puis **F11** pour le plein écran.
+2. Avancez avec **→** (ou la télécommande) ; le titre de l'étape ouvre la liste des parties.
 3. Sur le tableau de synthèse, cliquez sur **C1 à C6** pour montrer les réalisations associées.
-4. Pour une question précise, « Fiche complète » ouvre la réalisation dans un nouvel onglet.
+4. Pour une question précise, ouvrez la réalisation concernée, puis reprenez avec **→**.
 
-**Sans réseau** : présentez le PDF de secours, ou lancez le site en local
-(`npm install`, `npm run build`, `npm run preview`, puis http://localhost:4173/presentation).
+**Sans réseau** : après une première visite, le site (pages, visite guidée, CV) fonctionne
+sans connexion grâce à son service worker. Il peut aussi être installé comme une application
+(bouton « Installer » du navigateur). En dernier recours, lancez-le en local (`npm install`,
+`npm run build`, `npm run preview`, puis http://localhost:4173/presentation).
 
 ## Interactions
 

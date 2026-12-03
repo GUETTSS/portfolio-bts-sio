@@ -37,7 +37,7 @@ npm run build          # TypeScript + build + sitemap + 404.html
 npm run lint           # oxlint
 npm run format         # Prettier (format:check en CI)
 npm test               # build + tests Playwright (tests/e2e : fonctionnels, mobile, 3D, terminal,
-                       # présentation, interactions, accessibilité axe dans les deux thèmes)
+                       # visite guidée, hors ligne, interactions, accessibilité axe dans les deux thèmes)
 ```
 
 Avant chaque commit : `npm run lint`, `npm run format:check`, puis `npm test` (tous verts).
@@ -49,14 +49,18 @@ Ajouter un test dans `tests/e2e/` pour toute nouvelle fonctionnalité. En CI, le
 Le portfolio sert de support à l'oral : il doit rester propre, structuré, facile à expliquer
 et simple à naviguer.
 
-- Mode présentation `/presentation` (`src/components/presentation/`, `src/pages/PresentationPage.tsx`) :
-  diapositives générées depuis `src/data/`, dans l'ordre du synoptique de l'enseignant
-  (Accueil, Épreuves E5 / E6, Ateliers, Certifications, Veille 3 à 4 min, Questions).
-  Rubrique vide = diapositive omise. Clavier ← →, F plein écran, T chronomètre (10 min), Échap.
-- Règle : **chaque diapositive tient à l'écran en 1440 × 900** sans défilement (test automatisé).
+- L'utilisateur veut **l'univers d'un site web, pas un diaporama** : pas de diapositives.
+- Visite guidée `/presentation` (`src/components/tour/`, `src/pages/TourStartPage.tsx`) : une
+  barre flottante parcourt les vraies pages et sections du site dans l'ordre du synoptique de
+  l'enseignant (Accueil, Épreuves E5 / E6, Ateliers, Certifications, Veille 3 à 4 min,
+  Questions). Étapes générées depuis `src/data/` (`steps.ts`) ; rubrique vide = étape omise.
+  Clavier → / ← (et Page suivante / précédente des télécommandes), T chronomètre (10 min),
+  Échap. État conservé dans `sessionStorage` (rechargement sans perte).
+- Toute ancre ciblée par une étape doit exister (test automatisé `visite.spec.ts`).
 - Le tableau de synthèse est interactif (clic sur C1 à C6) : utile pour le commenter à l'oral.
-- Version imprimable (touche P) : une diapositive par page A4 paysage, couleurs claires — c'est
-  le PDF de secours de l'oral (test automatisé : une page par diapositive).
+- Hors ligne : service worker généré au build (`scripts/sw-template.js` → `dist/sw.js` par
+  `scripts/postbuild.ts`, version = empreinte du contenu) et manifeste d'application. C'est le
+  plan B de l'oral sans réseau (test automatisé `hors-ligne.spec.ts`).
 
 ## Déploiement
 

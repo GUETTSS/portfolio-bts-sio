@@ -248,9 +248,9 @@ export const commands: Command[] = [
   {
     name: 'Start-Presentation',
     aliases: ['presentation', 'oral'],
-    description: 'Lance le mode présentation de l’oral',
+    description: 'Lance la visite guidée de l’oral',
     run: () => ({
-      lines: [line('Ouverture du mode présentation…', 'success')],
+      lines: [line('Visite guidée : → pour avancer, Échap pour quitter.', 'success')],
       action: { type: 'navigate', to: '/presentation' },
     }),
   },

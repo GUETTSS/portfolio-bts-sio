@@ -1,10 +1,12 @@
 import { btsCompetencies } from '../../data/bts'
 import { competencyCoverage } from '../../lib/bts'
+import { useTour } from '../tour/context'
 import { Button } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeader } from '../ui/SectionHeader'
 
 export function BtsOverview() {
+  const { active: touring } = useTour()
   return (
     <section id="bts-sio" aria-labelledby="bts-title" className="border-t border-line py-28 md:py-36">
       <div className="container-luxe">
@@ -44,9 +46,11 @@ export function BtsOverview() {
           </p>
           <div className="flex shrink-0 flex-wrap gap-3">
             <Button to="/parcours-bts">Tableau de synthèse</Button>
-            <Button to="/presentation" variant="outline">
-              Mode présentation
-            </Button>
+            {!touring && (
+              <Button to="/presentation" variant="outline">
+                Visite guidée
+              </Button>
+            )}
           </div>
         </Reveal>
       </div>

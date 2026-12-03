@@ -2,3 +2,4 @@ dist
 node_modules
 public
 *.md
+scripts/sw-template.js
