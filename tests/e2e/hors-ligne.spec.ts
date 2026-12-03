@@ -17,6 +17,9 @@ test.describe('Hors ligne (oral sans réseau)', () => {
     await expect(page.getByRole('region', { name: "Visite guidée de l'oral" })).toBeVisible()
     await page.keyboard.press('ArrowRight')
     await expect(page.locator('main h1')).toContainText('Parcours BTS SIO')
+    // Un fichier en cache ouvert directement (document, image) est servi tel quel, pas la page 404
+    const file = await page.goto('/favicon.svg')
+    expect(file?.headers()['content-type']).toContain('image/svg+xml')
     await context.setOffline(false)
   })
 

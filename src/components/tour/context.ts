@@ -6,6 +6,8 @@ export interface TourApi {
   active: boolean
   index: number
   step: TourStep
+  /** Page affichée hors de l'étape courante (lien suivi pendant la visite) : ← y ramène. */
+  offStep: boolean
   start: (index?: number) => void
   stop: () => void
   go: (index: number) => void

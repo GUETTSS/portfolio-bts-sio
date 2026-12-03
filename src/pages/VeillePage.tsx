@@ -38,7 +38,11 @@ export function VeillePage() {
       <PageHeader
         crumbs={[{ label: 'Veille' }]}
         title="Veille technologique et juridique"
-        intro="Une sélection d'articles réels, datés et sourcés, accompagnés de mon analyse : ce que chaque évolution change pour l'administration des systèmes et des réseaux."
+        intro={
+          veilleArticles.length > 0
+            ? "Une sélection d'articles réels, datés et sourcés, accompagnés de mon analyse : ce que chaque évolution change pour l'administration des systèmes et des réseaux."
+            : 'Les thèmes suivis en veille technologique et juridique. Les articles sélectionnés seront publiés ici, datés et sourcés, avec mon analyse.'
+        }
       />
 
       <div className="container-luxe py-16 md:py-20">
@@ -112,35 +116,43 @@ export function VeillePage() {
             <h2 id="articles-title" className="display text-[2rem] text-fg sm:text-[2.4rem]">
               Articles
             </h2>
-            <span className="label-meta">{veilleArticles.length} au total</span>
+            {veilleArticles.length > 0 && <span className="label-meta">{veilleArticles.length} au total</span>}
           </div>
 
-          <div role="group" aria-label="Filtrer par thème" className="mt-8 flex flex-wrap gap-2">
-            {([{ id: 'tout', label: 'Tous les thèmes' }, ...veilleCategories] as { id: Filter; label: string }[]).map(
-              (item) => {
-                const active = filter === item.id
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setFilter(item.id)}
-                    aria-pressed={active}
-                    className={cn(
-                      'inline-flex h-10 items-center gap-2 border px-4 text-[0.85rem] transition-colors duration-500',
-                      active
-                        ? 'border-accent bg-accent/10 text-fg'
-                        : 'border-line text-muted hover:border-line-strong hover:text-fg',
-                    )}
-                  >
-                    {item.label}
-                    <span className="font-mono text-[0.75rem] text-muted">{countFor(item.id)}</span>
-                  </button>
-                )
-              },
-            )}
-          </div>
+          {/* Filtres seulement s'il y a des articles (pas de compteurs à zéro devant le jury) */}
+          {veilleArticles.length > 0 && (
+            <>
+              <div role="group" aria-label="Filtrer par thème" className="mt-8 flex flex-wrap gap-2">
+                {(
+                  [{ id: 'tout', label: 'Tous les thèmes' }, ...veilleCategories] as { id: Filter; label: string }[]
+                ).map((item) => {
+                  const active = filter === item.id
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setFilter(item.id)}
+                      aria-pressed={active}
+                      className={cn(
+                        'inline-flex h-10 items-center gap-2 border px-4 text-[0.85rem] transition-colors duration-500',
+                        active
+                          ? 'border-accent bg-accent/10 text-fg'
+                          : 'border-line text-muted hover:border-line-strong hover:text-fg',
+                      )}
+                    >
+                      {item.label}
+                      <span className="font-mono text-[0.75rem] text-muted">{countFor(item.id)}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              <p role="status" className="sr-only">
+                {articles.length} article{articles.length > 1 ? 's' : ''}
+              </p>
+            </>
+          )}
 
-          <div className="mt-10" aria-live="polite">
+          <div className="mt-10">
             {articles.length > 0 ? (
               <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {articles.map((article, index) => (

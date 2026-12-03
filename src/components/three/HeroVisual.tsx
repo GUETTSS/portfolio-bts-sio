@@ -154,6 +154,7 @@ export function HeroVisual({ variant = 'portal', className }: HeroVisualProps) {
         {/* Arche SVG légère par défaut ; la 3D la remplace en fondu si elle est activée */}
         <ArchMotif
           animate={false}
+          showLabels={false}
           className={cn(
             'absolute inset-0 m-auto h-full w-auto transition-opacity duration-[1500ms]',
             ready ? 'opacity-0' : 'opacity-100',
@@ -206,7 +207,7 @@ export function HeroVisual({ variant = 'portal', className }: HeroVisualProps) {
       </div>
 
       <figcaption className="mt-5 text-center">
-        <span className="font-serif text-[1.05rem] text-muted italic">L'infrastructure, au service de chacun</span>
+        <span className="font-serif text-[1.05rem] text-muted italic">L’infrastructure, au service de chacun</span>
         {ready && (
           <span className="mt-1 block text-[0.78rem] text-subtle">Survolez les nœuds, cliquez pour explorer</span>
         )}

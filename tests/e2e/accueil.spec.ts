@@ -15,13 +15,25 @@ test.describe('Accueil', () => {
     expect(errors).toEqual([])
   })
 
-  test('le CV est téléchargeable', async ({ page, request }) => {
+  test('sans CV renseigné, aucun bouton de téléchargement', async ({ page }) => {
     await page.goto('/')
-    const link = page.locator('header > div a[download]')
-    await expect(link).toHaveAttribute('href', '/documents/CV-Imad.pdf')
-    const response = await request.get('/documents/CV-Imad.pdf')
-    expect(response.status()).toBe(200)
-    expect(response.headers()['content-type']).toBe('application/pdf')
+    await expect(page.getByRole('banner')).toBeVisible()
+    await expect(page.locator('a[download]')).toHaveCount(0)
+  })
+
+  test('le bouton « Haut de page » n’est recouvert par aucun élément flottant', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/projets/windows-laps', { waitUntil: 'networkidle' })
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    const button = page.getByRole('button', { name: /Haut de page/ })
+    await expect(button).toBeInViewport()
+    const box = await button.boundingBox()
+    expect(box).not.toBeNull()
+    const onTop = await page.evaluate(
+      ({ x, y }) => document.elementFromPoint(x, y)?.closest('button')?.textContent ?? '',
+      { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 },
+    )
+    expect(onTop).toContain('Haut de page')
   })
 
   test('le menu mène aux sections et signale la rubrique active', async ({ page }) => {

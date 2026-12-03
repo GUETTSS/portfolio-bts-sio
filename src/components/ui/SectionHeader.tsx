@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
+import { fr } from '../../lib/content'
 import { Reveal } from './Reveal'
 
 interface SectionHeaderProps {
@@ -29,7 +30,9 @@ export function SectionHeader({ title, intro, id, className, as = 'h2' }: Sectio
       </Reveal>
       {intro && (
         <Reveal className="lg:col-span-5 lg:pb-2" delay={0.12}>
-          <div className="max-w-md text-[0.97rem] leading-relaxed text-muted">{intro}</div>
+          <div className="max-w-md text-[0.97rem] leading-relaxed text-muted">
+            {typeof intro === 'string' ? fr(intro) : intro}
+          </div>
         </Reveal>
       )}
     </header>

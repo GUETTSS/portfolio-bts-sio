@@ -6,8 +6,12 @@ import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { TourStartPage } from './pages/TourStartPage'
 
-/** Adresse de base sans barre finale (« /portfolio-bts-sio » sur GitHub Pages, vide sinon). */
-const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined
+/**
+ * Adresse de base (« /portfolio-bts-sio/ » sur GitHub Pages, aucune sinon). La barre finale est
+ * conservée : l'accueil reste « /portfolio-bts-sio/#… », dans la portée du service worker, et
+ * fonctionne donc aussi hors ligne après un rechargement.
+ */
+const basename = import.meta.env.BASE_URL === '/' ? undefined : import.meta.env.BASE_URL
 
 /** Les pages secondaires sont chargées à la demande (meilleures performances initiales). */
 export const router = createBrowserRouter(

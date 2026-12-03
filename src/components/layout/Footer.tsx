@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { navigation } from '../../data/navigation'
 import { fullName, headlineSentence, site } from '../../data/site'
 import { showPlaceholders } from '../../lib/config'
-import { isFilled } from '../../lib/content'
+import { fr, isFilled } from '../../lib/content'
 import { Monogram } from '../ui/Monogram'
 import { Ornament } from '../ui/Ornament'
 import { Pending } from '../ui/Pending'
@@ -23,7 +23,7 @@ export function Footer() {
     { label: 'LinkedIn', href: site.contact.linkedin },
     { label: 'GitHub', href: site.contact.github },
     { label: 'CV (PDF)', href: asset(site.cv.href), download: site.cv.fileName },
-  ]
+  ].filter((link) => isFilled(link.href) || showPlaceholders)
 
   return (
     <footer className="relative mt-24 border-t border-line">
@@ -56,12 +56,12 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="md:col-span-4">
-            <p className="label-meta">Contact</p>
-            <ul className="mt-5 space-y-2.5">
-              {contactLinks
-                .filter((link) => isFilled(link.href) || showPlaceholders)
-                .map((link) =>
+          {/* Colonne masquée tant qu'aucune coordonnée n'est renseignée */}
+          {contactLinks.length > 0 && (
+            <div className="md:col-span-4">
+              <p className="label-meta">Contact</p>
+              <ul className="mt-5 space-y-2.5">
+                {contactLinks.map((link) =>
                   isFilled(link.href) ? (
                     <li key={link.label}>
                       <a
@@ -79,13 +79,14 @@ export function Footer() {
                     </li>
                   ),
                 )}
-            </ul>
-          </div>
+              </ul>
+            </div>
+          )}
         </div>
 
         <div className="mt-16 grid gap-6 border-t border-line pt-8 text-[0.78rem] leading-relaxed text-subtle md:grid-cols-12">
           <p className="md:col-span-8">
-            {site.confidentiality} {site.disclaimer}
+            {fr(site.confidentiality)} {fr(site.disclaimer)}
           </p>
           <div className="flex items-start justify-between gap-6 md:col-span-4 md:flex-col md:items-end">
             <p>
@@ -94,7 +95,7 @@ export function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-2 text-muted hover:text-fg"
+              className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-muted hover:text-fg"
             >
               Haut de page
               <ArrowUp

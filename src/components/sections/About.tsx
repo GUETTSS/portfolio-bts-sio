@@ -100,7 +100,7 @@ export function About() {
 
         <div id="formation" className="mt-28">
           <Reveal>
-            <h3 className="display text-[2rem] text-fg sm:text-[2.5rem]">Le diplôme, l'entreprise, l'école</h3>
+            <h3 className="display text-[2rem] text-fg sm:text-[2.5rem]">Le diplôme, l’entreprise, l’école</h3>
           </Reveal>
           <PresentationCards className="mt-12" />
         </div>

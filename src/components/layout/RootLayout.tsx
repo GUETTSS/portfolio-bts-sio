@@ -25,7 +25,8 @@ export function RootLayout() {
       firstRender.current = false
       return
     }
-    if (!hash) mainRef.current?.focus({ preventScroll: true })
+    // Pendant la visite, le focus reste sur la barre de guidage (Entrée enchaîne les étapes)
+    if (!hash && !document.activeElement?.closest('[data-tour-bar]')) mainRef.current?.focus({ preventScroll: true })
   }, [pathname, hash])
 
   return (

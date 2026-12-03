@@ -67,7 +67,7 @@ export const experiences: Experience[] = [
         items: ['Gestion des comptes utilisateurs', "Gestion des droits d'accès"],
       },
       {
-        title: "Projets d'infrastructure",
+        title: 'Projets d’infrastructure',
         icon: 'workflow',
         items: [
           "Participation aux projets d'amélioration de l'infrastructure informatique",

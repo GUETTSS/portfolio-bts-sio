@@ -79,13 +79,16 @@ tout en restant professionnelle et lisible pour un jury.
 - Élément signature : « le Seuil », arche bronze en 3D (`src/components/three/`) abritant un
   réseau dont les nœuds mènent aux réalisations ; paquets de données du Cloud vers les
   utilisateurs ; traversée de l'arche au défilement.
-- Terminal PowerShell interactif (`src/components/terminal/`, Ctrl+K ou touche ²) : ses
-  réponses proviennent exclusivement des données réelles.
+- Terminal PowerShell interactif (`src/components/terminal/`, icône de l'en-tête, Ctrl+K ou
+  touche ²) : ses réponses proviennent exclusivement des données réelles. Aucun bouton flottant
+  (il masquait le pied de page) ; l'en-tête l'ouvre via l'événement `terminal:open`.
 - Micro-interactions : anneau de curseur, cartes inclinables avec reflet, boutons
   magnétiques, titres dévoilés, progression de lecture, thème en révélation circulaire.
 - Typographie (skill `frontend-design`) : pas de numérotation sur ce qui n'est pas une
   séquence, pas de mot isolé en italique dans les titres, pas de sur-titres en capitales,
   pas d'effet de survol sur un élément non cliquable.
+- Typographie française : les textes issus des données passent par `fr()` (`src/lib/content.ts` :
+  espaces insécables avant `: ; ? ! »`, apostrophe typographique) ; « d’Imad » via `ofName()`.
 
 ## Performance et accessibilité des effets (à préserver)
 

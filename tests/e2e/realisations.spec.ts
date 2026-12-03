@@ -6,6 +6,9 @@ test.describe('Réalisations', () => {
     await expect(page.locator('main article')).toHaveCount(6)
     await page.locator('button[aria-pressed]', { hasText: 'Projets personnels' }).click()
     await expect(page.locator('main article')).toHaveCount(1)
+    // Annonce courte pour les lecteurs d'écran, plutôt que la lecture des cartes
+    await expect(page.locator('main [role="status"]')).toHaveText(/^\d+ réalisations? affichées?$/)
+    await expect(page.locator('main ul[aria-live]')).toHaveCount(0)
   })
 
   test('une fiche affiche ses sections renseignées et masque les vides', async ({ page }) => {

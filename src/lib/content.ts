@@ -23,3 +23,14 @@ export function pad(index: number): string {
 export function isExternal(href: string): boolean {
   return /^https?:\/\//.test(href)
 }
+
+/**
+ * Typographie française pour les textes longs : espace insécable avant « : ; ? ! » »
+ * et après « « » (pas de signe isolé en début de ligne), apostrophe typographique.
+ */
+export function fr(text: string): string {
+  return text
+    .replace(/ ([:;?!»])/g, ' $1')
+    .replace(/« /g, '« ')
+    .replace(/(\p{L})'(\p{L})/gu, '$1’$2')
+}

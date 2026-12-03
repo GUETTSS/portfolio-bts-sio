@@ -73,6 +73,12 @@ export function Skills() {
             )
           })}
         </div>
+        {/* Résultat du filtre annoncé aux lecteurs d'écran (vide au chargement) */}
+        <p role="status" className="sr-only">
+          {filter === 'tous'
+            ? ''
+            : `${visibleSkills.filter((skill) => skill.contexts.includes(filter)).length} compétences sur ${visibleSkills.length} en contexte ${skillContextLabels[filter]}`}
+        </p>
 
         <div className="mt-8 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {skillCategories.map((category, categoryIndex) => {
@@ -110,7 +116,7 @@ export function Skills() {
                             {skill.contexts.map((context) => skillContextLabels[context]).join(', ')}
                           </p>
                         </div>
-                        <LevelMeter level={skill.level} className="shrink-0" />
+                        <LevelMeter level={skill.level} stacked className="shrink-0" />
                       </li>
                     ))}
                   </ul>

@@ -285,7 +285,7 @@ export const projects: Project[] = [
     ],
     diagram: {
       title: 'Démarche d’automatisation',
-      caption: 'Démarche générale, à adapter à vos scripts réels.',
+      caption: 'Schéma de principe : démarche générique, sans donnée interne.',
       nodes: [
         { label: 'Besoin', detail: 'Tâche répétitive identifiée' },
         { label: 'Script', detail: 'PowerShell commenté' },
@@ -330,13 +330,14 @@ export const projects: Project[] = [
       'Versionner la configuration avec Git',
     ],
     environment: [
-      { label: 'Système', value: 'Linux (distribution à préciser)' },
+      // À compléter : précisez la distribution réellement utilisée.
+      { label: 'Système', value: 'Linux' },
       { label: 'Conteneurisation', value: 'Docker & Docker Compose' },
       { label: 'Versionnement', value: 'Git / GitHub' },
     ],
     diagram: {
       title: 'Architecture cible du laboratoire',
-      caption: 'Architecture cible, à mettre à jour selon votre réalisation.',
+      caption: 'Schéma de principe : architecture générique, sans donnée interne.',
       nodes: [
         { label: 'Hôte Linux', detail: 'Serveur ou machine virtuelle' },
         { label: 'Docker Engine', detail: 'Exécution des conteneurs' },

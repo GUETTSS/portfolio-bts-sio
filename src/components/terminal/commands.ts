@@ -193,7 +193,7 @@ export const commands: Command[] = [
         lines:
           entries.length > 0
             ? entries.map(([label, value]) => line(`  ${label.padEnd(12)}${value}`))
-            : [line('Les coordonnées sont disponibles dans la section Contact et sur le CV.', 'muted')],
+            : [line('Coordonnées non renseignées pour le moment.', 'muted')],
       }
     },
   },

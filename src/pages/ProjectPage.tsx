@@ -15,7 +15,7 @@ import { site } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { cn } from '../lib/cn'
 import { showPlaceholders } from '../lib/config'
-import { isFilled } from '../lib/content'
+import { fr, isFilled } from '../lib/content'
 import { findVisibleProject, getSiblings } from '../lib/projects'
 import type { Project, ProjectField } from '../types/content'
 import { NotFoundPage } from './NotFoundPage'
@@ -39,7 +39,7 @@ function buildSections(project: Project): SheetSection[] {
       title: 'Contexte',
       field: 'context',
       content: isFilled(project.context) ? (
-        <p className="text-[1.02rem] leading-[1.85] text-muted">{project.context}</p>
+        <p className="text-[1.02rem] leading-[1.85] text-muted">{fr(project.context ?? '')}</p>
       ) : null,
     },
     {
@@ -49,7 +49,9 @@ function buildSections(project: Project): SheetSection[] {
       content: isFilled(project.problem) ? (
         <blockquote className="border-l border-accent pl-6 sm:pl-8">
           <p className="display text-[1.6rem] leading-snug font-light text-fg italic sm:text-[2rem]">
-            « {project.problem} »
+            {'«\u00A0'}
+            {fr(project.problem ?? '')}
+            {'\u00A0»'}
           </p>
         </blockquote>
       ) : null,
@@ -62,7 +64,7 @@ function buildSections(project: Project): SheetSection[] {
         <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
           {project.objectives!.map((objective) => (
             <li key={objective} className="bg-bg p-5 text-[0.95rem] leading-relaxed text-fg">
-              {objective}
+              {fr(objective)}
             </li>
           ))}
         </ul>
@@ -419,7 +421,7 @@ export function ProjectPage() {
                 <LockKeyhole aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.25} />
                 <div>
                   <p className="eyebrow">Confidentialité</p>
-                  <p className="mt-2 text-[0.88rem] leading-relaxed text-muted">{site.confidentiality}</p>
+                  <p className="mt-2 text-[0.88rem] leading-relaxed text-muted">{fr(site.confidentiality)}</p>
                 </div>
               </div>
             </Reveal>

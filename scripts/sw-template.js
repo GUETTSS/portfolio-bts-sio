@@ -20,10 +20,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE)
-      // Fichier par fichier : un échec isolé n'empêche pas l'installation
-      await Promise.all(
-        PRECACHE.map((path) => cache.add(new Request(new URL(path, scope), { cache: 'reload' })).catch(() => undefined)),
-      )
+      // Tout ou rien : en cas d'échec, l'ancienne version (et son cache complet) reste active,
+      // et le navigateur retente l'installation au chargement suivant
+      await cache.addAll(PRECACHE.map((path) => new Request(new URL(path, scope), { cache: 'reload' })))
       await self.skipWaiting()
     })(),
   )
@@ -45,7 +44,8 @@ async function networkFirst(request, fallback) {
     if (response.ok && request.mode !== 'navigate') (await caches.open(CACHE)).put(request, response.clone())
     return response
   } catch {
-    return (await caches.match(fallback ?? request, match)) ?? Response.error()
+    // Le fichier demandé lui-même s'il est en cache (document ouvert dans un onglet), sinon l'application
+    return (await caches.match(request, match)) ?? (fallback ? await caches.match(fallback, match) : undefined) ?? Response.error()
   }
 }
 

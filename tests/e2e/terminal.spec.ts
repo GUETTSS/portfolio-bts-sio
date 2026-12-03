@@ -9,7 +9,7 @@ async function run(page: Page, command: string): Promise<string> {
 test.describe('Terminal interactif', () => {
   test('commandes, complétion, historique et navigation', async ({ page }) => {
     await page.goto('/')
-    // Le raccourci est actif une fois l'interface montée (bouton du terminal visible)
+    // Le raccourci est actif une fois l'interface montée (bouton du terminal visible dans l'en-tête)
     await expect(page.locator('button[aria-controls="terminal"]')).toBeVisible()
     await page.keyboard.press('Control+k')
     await expect(page.locator('dialog#terminal[open]')).toHaveCount(1)

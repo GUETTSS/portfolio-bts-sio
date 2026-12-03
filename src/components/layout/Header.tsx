@@ -1,4 +1,4 @@
-import { Download, Menu } from 'lucide-react'
+import { Download, Menu, SquareTerminal } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { navigation } from '../../data/navigation'
@@ -7,6 +7,8 @@ import { useActiveSection } from '../../hooks/useActiveSection'
 import { useScrolled } from '../../hooks/useScrolled'
 import { cn } from '../../lib/cn'
 import { isFilled } from '../../lib/content'
+import { openTerminal } from '../terminal/events'
+import { useTour } from '../tour/context'
 import { Monogram } from '../ui/Monogram'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import { MobileMenu } from './MobileMenu'
@@ -24,6 +26,7 @@ export function Header() {
   // toute navigation (lien, retour arrière) le referme automatiquement.
   const [menuKey, setMenuKey] = useState<string | null>(null)
   const menuOpen = menuKey === key
+  const tour = useTour()
 
   return (
     <header
@@ -76,6 +79,20 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Lanceur du terminal dans l'en-tête : un bouton flottant masquait du contenu */}
+          {!tour.active && (
+            <button
+              type="button"
+              onClick={openTerminal}
+              className="inline-flex size-10 items-center justify-center text-muted transition-colors duration-500 hover:text-fg"
+              aria-haspopup="dialog"
+              aria-controls="terminal"
+              aria-label="Ouvrir le terminal interactif (Ctrl+K)"
+              title="Terminal interactif (Ctrl+K)"
+            >
+              <SquareTerminal aria-hidden="true" className="size-[18px]" strokeWidth={1.25} />
+            </button>
+          )}
           <ThemeToggle />
           {isFilled(site.cv.href) && (
             <a

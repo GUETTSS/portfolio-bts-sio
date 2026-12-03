@@ -68,6 +68,7 @@ export function Contact() {
       download: site.cv.fileName,
     },
   ]
+  const visibleChannels = channels.filter((channel) => isFilled(channel.href) || showPlaceholders)
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-28 md:py-36">
@@ -106,11 +107,10 @@ export function Contact() {
               </Reveal>
             )}
 
-            <Reveal>
-              <ul className="border-t border-line">
-                {channels
-                  .filter((channel) => isFilled(channel.href) || showPlaceholders)
-                  .map((channel) =>
+            {visibleChannels.length > 0 && (
+              <Reveal>
+                <ul className="border-t border-line">
+                  {visibleChannels.map((channel) =>
                     isFilled(channel.href) ? (
                       <li key={channel.label} className="border-b border-line">
                         <a
@@ -149,8 +149,9 @@ export function Contact() {
                       </li>
                     ),
                   )}
-              </ul>
-            </Reveal>
+                </ul>
+              </Reveal>
+            )}
           </div>
 
           <Reveal className={formEnabled ? 'lg:col-span-6' : 'lg:col-span-4 lg:col-start-9'} delay={0.1}>

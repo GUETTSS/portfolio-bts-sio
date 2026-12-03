@@ -59,8 +59,11 @@ export function useScrollManager(): void {
         if (target) {
           target.scrollIntoView({ behavior, block: 'start' })
           // Accessibilité : place le focus sur la section atteinte, sans nouveau défilement
-          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
-          target.focus({ preventScroll: true })
+          // (sauf pendant la visite guidée, où il reste sur la barre de guidage)
+          if (!document.activeElement?.closest('[data-tour-bar]')) {
+            if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+            target.focus({ preventScroll: true })
+          }
         } else if (attempts++ < 20) {
           frame = requestAnimationFrame(tryScroll)
         }

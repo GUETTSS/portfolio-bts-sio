@@ -29,14 +29,18 @@ export function CompetencyMatrix() {
       <p className="text-[0.88rem] text-muted">
         Sélectionnez une compétence (C1 à C6) pour mettre en évidence les réalisations qui la mobilisent.
       </p>
-      <div className="scroll-x border border-line">
+      {/* Vue étroite : largeur réservée à la colonne collante, pour que le focus reste visible */}
+      <div className="scroll-x border border-line max-md:scroll-pl-44">
         <table className="w-full min-w-[46rem] border-collapse text-left">
           <caption className="sr-only">
             Tableau de synthèse : réalisations et compétences du BTS SIO mobilisées (C1 à C6)
           </caption>
           <thead>
             <tr className="border-b border-line-strong bg-surface">
-              <th scope="col" className={`sticky left-0 z-10 bg-surface px-5 align-bottom ${head}`}>
+              <th
+                scope="col"
+                className={`sticky left-0 z-10 bg-surface px-5 align-bottom max-md:w-44 max-md:min-w-44 ${head}`}
+              >
                 <span className="label-meta">Réalisation</span>
               </th>
               <th scope="col" className={`px-3 align-bottom ${head}`}>
@@ -85,13 +89,14 @@ export function CompetencyMatrix() {
                     <tr
                       key={row.id}
                       className={cn(
-                        'group border-b border-line transition-[background-color,opacity] duration-500 hover:bg-surface',
-                        dimmed && 'opacity-30',
+                        'border-b border-line transition-opacity duration-500',
+                        // Une ligne estompée retrouve sa pleine opacité quand son lien a le focus
+                        dimmed && 'opacity-30 focus-within:opacity-100',
                       )}
                     >
                       <th
                         scope="row"
-                        className={`sticky left-0 z-10 bg-bg px-5 ${cell} font-normal transition-colors duration-500 group-hover:bg-surface`}
+                        className={`sticky left-0 z-10 bg-bg px-5 max-md:w-44 max-md:min-w-44 ${cell} font-normal`}
                       >
                         {row.href ? (
                           <Link to={row.href} className="link-underline text-[0.9rem] text-fg hover:text-accent">

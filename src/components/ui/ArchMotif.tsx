@@ -52,9 +52,11 @@ interface ArchMotifProps {
   className?: string
   /** Animation de tracé à l'apparition. */
   animate?: boolean
+  /** Légendes des nœuds (masquées quand l'arche passe en arrière-plan du texte). */
+  showLabels?: boolean
 }
 
-export function ArchMotif({ className, animate = true }: ArchMotifProps) {
+export function ArchMotif({ className, animate = true, showLabels = true }: ArchMotifProps) {
   const reduce = useReducedMotion()
   const uid = useId().replace(/:/g, '')
   const draw = animate && !reduce
@@ -152,19 +154,21 @@ export function ArchMotif({ className, animate = true }: ArchMotifProps) {
       ))}
 
       {/* Légendes */}
-      <m.g
-        className="fill-subtle"
-        style={{ fontFamily: 'var(--font-serif)', fontSize: 14, fontStyle: 'italic' }}
-        {...(draw
-          ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 1.4, delay: 2.3 } }
-          : {})}
-      >
-        {labels.map((label) => (
-          <text key={label.text} x={label.x} y={label.y} textAnchor={label.anchor}>
-            {label.text}
-          </text>
-        ))}
-      </m.g>
+      {showLabels && (
+        <m.g
+          className="fill-subtle"
+          style={{ fontFamily: 'var(--font-serif)', fontSize: 14, fontStyle: 'italic' }}
+          {...(draw
+            ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 1.4, delay: 2.3 } }
+            : {})}
+        >
+          {labels.map((label) => (
+            <text key={label.text} x={label.x} y={label.y} textAnchor={label.anchor}>
+              {label.text}
+            </text>
+          ))}
+        </m.g>
+      )}
     </svg>
   )
 }

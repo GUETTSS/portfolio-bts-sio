@@ -32,6 +32,13 @@ import { asset } from '../lib/assets'
 /*  Synoptique : le déroulé de la présentation, en cinq temps                  */
 /* -------------------------------------------------------------------------- */
 
+/** Fiches E6 renseignées (les fiches vides ne sont montrées qu'en développement). */
+const visibleE6 = e6Situations.filter((situation) => isFilled(situation.title) || showPlaceholders)
+
+/**
+ * Plan de l'enseignant, alimenté par les données : rien n'est annoncé qui n'existe pas
+ * (en développement, les pistes du synoptique restent visibles comme aide-mémoire).
+ */
 const synoptique = [
   {
     id: 'accueil-e5',
@@ -41,7 +48,7 @@ const synoptique = [
       'Présentation du candidat',
       'Présentation du BTS SIO',
       "Rôle dans l'entreprise",
-      'CV à jour',
+      ...(isFilled(site.cv.href) || showPlaceholders ? ['CV à jour'] : []),
       'Entreprise',
       'École',
     ],
@@ -49,26 +56,36 @@ const synoptique = [
   {
     id: 'epreuves',
     label: 'Épreuves',
-    tag: 'E5 et E6',
-    items: ['E5 : tableau de synthèse', 'E6 : fiche de situation Réseau', 'E6 : fiche de situation Système'],
+    tag: visibleE6.length > 0 ? 'E5 et E6' : 'E5',
+    items: ['E5 : tableau de synthèse', ...visibleE6.map((situation) => `E6 : fiche de situation ${situation.domain}`)],
   },
   {
     id: 'ateliers',
     label: 'Ateliers pro',
     tag: 'A1 à A4',
-    items: ['A1 : projet AD', 'A2 : projet GLPI', 'A3 : projet Cyber', 'A4 : projet Cisco'],
+    items: showPlaceholders
+      ? ['A1 : projet AD', 'A2 : projet GLPI', 'A3 : projet Cyber', 'A4 : projet Cisco']
+      : workshopProjects.map((project) => `${project.code} : ${project.title}`),
   },
   {
     id: 'certifications',
     label: 'Certifications',
     tag: 'Option EF3',
-    items: ['NDG Linux, CCNA', 'CNIL, ANSSI', 'Azure, AWS', 'Badges de sociétés certifiantes'],
+    items: showPlaceholders
+      ? ['NDG Linux, CCNA', 'CNIL, ANSSI', 'Azure, AWS', 'Badges de sociétés certifiantes']
+      : certifications.map((certification) => certification.name),
   },
   {
     id: 'veille-bts',
     label: 'Veille tech & juridique',
     tag: '3 à 4 min',
-    items: ['5G et IA', 'RGPD et CNIL', 'Cryptographie', 'Cybersécurité', 'Outils de veille'],
+    items: [
+      '5G et IA',
+      'RGPD et CNIL',
+      'Cryptographie',
+      'Cybersécurité',
+      ...(isFilled(veilleMethod.tools) || showPlaceholders ? ['Outils de veille'] : []),
+    ],
   },
 ]
 
@@ -174,10 +191,10 @@ export function BtsPage() {
               </p>
             </div>
           )}
-          <nav aria-label="Synoptique de la présentation">
+          <nav id="synoptique" aria-label="Synoptique de la présentation">
             <ol className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
               {synoptique.map((block, index) => (
-                <li key={block.id} className="bg-bg">
+                <li key={block.id} className="bg-bg sm:max-lg:last:col-span-2">
                   <Link
                     to={`#${block.id}`}
                     className="group flex h-full flex-col p-6 transition-colors duration-700 ease-luxe hover:bg-surface"
@@ -189,13 +206,15 @@ export function BtsPage() {
                     <span className="mt-5 display text-[1.45rem] leading-tight text-fg transition-colors group-hover:text-accent">
                       {block.label}
                     </span>
-                    <ul className="mt-4 space-y-1.5 border-t border-line pt-4">
-                      {block.items.map((item) => (
-                        <li key={item} className="text-[0.8rem] leading-snug text-muted">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                    {block.items.length > 0 && (
+                      <ul className="mt-4 space-y-1.5 border-t border-line pt-4">
+                        {block.items.map((item) => (
+                          <li key={item} className="text-[0.8rem] leading-snug text-muted">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </Link>
                 </li>
               ))}
@@ -218,14 +237,20 @@ export function BtsPage() {
             <AvailabilityBadge className="mt-6" />
             <div className="mt-8 flex flex-wrap gap-3">
               {isFilled(site.cv.href) && (
-                <Button
-                  href={asset(site.cv.href)}
-                  download={site.cv.fileName}
-                  variant="outline"
-                  leadingIcon={<Download strokeWidth={1.5} />}
-                >
-                  CV à jour
-                </Button>
+                <>
+                  <Button
+                    href={asset(site.cv.href)}
+                    download={site.cv.fileName}
+                    variant="outline"
+                    leadingIcon={<Download strokeWidth={1.5} />}
+                  >
+                    CV à jour
+                  </Button>
+                  {/* Ouverture dans un onglet : pour le montrer au jury sans le télécharger */}
+                  <span className="inline-flex h-12 items-center">
+                    <DocumentLink href={site.cv.href} label="Consulter le CV" />
+                  </span>
+                </>
               )}
               <Button
                 to="/#a-propos"
@@ -334,54 +359,60 @@ export function BtsPage() {
           <SubHeading id="fiches-situation" meta="Épreuve E6 : administration des systèmes et des réseaux">
             Fiches de situation
           </SubHeading>
-          <div className="grid gap-6 md:grid-cols-2">
-            {e6Situations.map((situation, index) => {
-              const linked = findVisibleProject(situation.project)
-              return (
-                <Reveal
-                  key={situation.id}
-                  delay={index * 0.08}
-                  className="flex flex-col border border-line p-8 sm:p-10"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[0.66rem] tracking-[0.16em] text-accent">
-                      Situation {index + 1}
-                    </span>
-                    <span className="eyebrow">{situation.domain}</span>
-                  </div>
-                  <p className="mt-6 display text-[1.8rem] text-fg">
-                    {isFilled(situation.title) ? situation.title : `Situation ${situation.domain.toLowerCase()}`}
-                  </p>
-                  {isFilled(situation.description) && (
-                    <p className="mt-4 text-[0.92rem] leading-relaxed text-muted">{situation.description}</p>
-                  )}
-                  {(!isFilled(situation.title) || !isFilled(situation.description)) && (
-                    <Pending block className="mt-5" label="À définir" hint={situation.hint} />
-                  )}
-                  {(linked || isFilled(situation.ficheHref) || showPlaceholders) && (
-                    <div className="mt-auto pt-8">
-                      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-                        {linked ? (
-                          <Link
-                            to={`/projets/${linked.slug}`}
-                            className="text-[0.9rem] text-fg underline decoration-line-strong underline-offset-4 hover:text-accent"
-                          >
-                            Réalisation : {linked.code ?? linked.title}
-                          </Link>
-                        ) : (
-                          <Pending
-                            label="Réalisation support"
-                            hint="Indiquez le slug de la réalisation liée (champ « project »)."
-                          />
-                        )}
-                        <DocumentLink href={situation.ficheHref} label="Fiche de situation" />
-                      </div>
+          {visibleE6.length > 0 ? (
+            <div className="grid gap-6 md:grid-cols-2">
+              {visibleE6.map((situation, index) => {
+                const linked = findVisibleProject(situation.project)
+                return (
+                  <Reveal
+                    key={situation.id}
+                    delay={index * 0.08}
+                    className="flex flex-col border border-line p-8 sm:p-10"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[0.66rem] tracking-[0.16em] text-accent">
+                        Situation {index + 1}
+                      </span>
+                      <span className="eyebrow">{situation.domain}</span>
                     </div>
-                  )}
-                </Reveal>
-              )
-            })}
-          </div>
+                    <p className="mt-6 display text-[1.8rem] text-fg">
+                      {isFilled(situation.title) ? situation.title : `Situation ${situation.domain.toLowerCase()}`}
+                    </p>
+                    {isFilled(situation.description) && (
+                      <p className="mt-4 text-[0.92rem] leading-relaxed text-muted">{situation.description}</p>
+                    )}
+                    {(!isFilled(situation.title) || !isFilled(situation.description)) && (
+                      <Pending block className="mt-5" label="À définir" hint={situation.hint} />
+                    )}
+                    {(linked || isFilled(situation.ficheHref) || showPlaceholders) && (
+                      <div className="mt-auto pt-8">
+                        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+                          {linked ? (
+                            <Link
+                              to={`/projets/${linked.slug}`}
+                              className="text-[0.9rem] text-fg underline decoration-line-strong underline-offset-4 hover:text-accent"
+                            >
+                              Réalisation : {linked.code ?? linked.title}
+                            </Link>
+                          ) : (
+                            <Pending
+                              label="Réalisation support"
+                              hint="Indiquez le slug de la réalisation liée (champ « project »)."
+                            />
+                          )}
+                          <DocumentLink href={situation.ficheHref} label="Fiche de situation" />
+                        </div>
+                      </div>
+                    )}
+                  </Reveal>
+                )
+              })}
+            </div>
+          ) : (
+            <p className="border border-dashed border-line px-6 py-12 text-center text-[0.95rem] text-muted">
+              Les fiches de situation de l'épreuve E6 seront publiées prochainement.
+            </p>
+          )}
         </div>
 
         {visibleDocuments.length > 0 && (
@@ -511,9 +542,11 @@ export function BtsPage() {
                   return (
                     <li key={category.id} className="flex items-baseline justify-between gap-4 py-3.5">
                       <span className="text-[0.95rem] text-fg">{category.label}</span>
-                      <span className="label-meta">
-                        {count} article{count > 1 ? 's' : ''}
-                      </span>
+                      {(count > 0 || showPlaceholders) && (
+                        <span className="label-meta">
+                          {count} article{count > 1 ? 's' : ''}
+                        </span>
+                      )}
                     </li>
                   )
                 })}

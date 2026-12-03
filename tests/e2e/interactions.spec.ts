@@ -17,7 +17,7 @@ test.describe('Interactions', () => {
     const table = page.locator('table')
     await table.getByRole('button', { name: /^C3/ }).click()
     await expect(table.getByRole('button', { name: /^C3/ })).toHaveAttribute('aria-pressed', 'true')
-    await expect(table.locator('tfoot')).toContainText("C3 : Développer la présence en ligne de l'organisation")
+    await expect(table.locator('tfoot')).toContainText('C3 : Développer la présence en ligne de l’organisation')
     // Seule la conception du portfolio mobilise C3 : les autres lignes sont estompées
     await expect(table.locator('tbody tr.opacity-30')).toHaveCount(9)
     await table.getByRole('button', { name: /^C3/ }).click()

@@ -77,7 +77,7 @@ n'apparaît pas.
 3. Sur le tableau de synthèse, cliquez sur **C1 à C6** pour montrer les réalisations associées.
 4. Pour une question précise, ouvrez la réalisation concernée, puis reprenez avec **→**.
 
-**Sans réseau** : après une première visite, le site (pages, visite guidée, CV) fonctionne
+**Sans réseau** : après une première visite, le site (pages, visite guidée, documents) fonctionne
 sans connexion grâce à son service worker. Il peut aussi être installé comme une application
 (bouton « Installer » du navigateur). En dernier recours, lancez-le en local (`npm install`,
 `npm run build`, `npm run preview`, puis http://localhost:4173/presentation).
@@ -86,8 +86,9 @@ sans connexion grâce à son service worker. Il peut aussi être installé comme
 
 - **Arche 3D** (accueil, ordinateur) : survolez les nœuds du réseau, cliquez pour ouvrir la
   réalisation correspondante ; la scène suit la souris et se traverse au défilement.
-- **Terminal** : bouton en bas à droite, `Ctrl+K` ou touche `²`. Essayez `help`, `whoami`,
-  `Get-Projets`, `Open-Projet 1`, `Get-Competences cloud`, `Set-Theme clair`, `Open-CV`.
+- **Terminal** : icône dans l'en-tête, `Ctrl+K` ou touche `²`. Essayez `help`, `whoami`,
+  `Get-Projets`, `Open-Projet 1`, `Get-Competences cloud`, `Set-Theme clair`
+  (et `Open-CV` une fois le CV déposé).
 - Tableau de synthèse : cliquez sur C1 à C6 pour mettre en évidence les réalisations associées.
 - Compétences : filtre par contexte (alternance, formation, personnel).
 - Cartes inclinables, boutons magnétiques, thème en révélation circulaire.
@@ -155,7 +156,8 @@ informations réelles. Les schémas sont des schémas de principe génériques.
 ## Liste de contrôle avant l'épreuve
 
 - [ ] `site.ts` : nom de famille, e-mail, LinkedIn, GitHub, URL du site
-- [ ] `public/documents/CV-Imad.pdf` : remplacer le fichier provisoire par votre CV
+- [ ] CV : déposer le PDF dans `public/documents/`, puis renseigner `cv.href` dans `site.ts`
+  (tant qu'il est vide, les boutons CV et l'étape « CV à jour » de la visite sont masqués)
 - [ ] `experience.ts` : date de début de l'alternance
 - [ ] `presentation.ts` : nom, ville et promotion de l'école ; présentation du service informatique
 - [ ] `about.ts` : baccalauréat, établissement, dates ; votre histoire (`story`) ; portrait (optionnel)
@@ -167,7 +169,6 @@ informations réelles. Les schémas sont des schémas de principe génériques.
 - [ ] `bts.ts` : valider les correspondances du tableau de synthèse avec l'équipe pédagogique
 - [ ] `veille.ts` : outils de veille et articles (réels, sourcés et datés)
 - [ ] Vérifier la version de production : `npm run build && npm run preview`
-- [ ] Remplacer le CV provisoire **avant** de rendre le dépôt et le site publics
 
 ## Images et captures d'écran
 
@@ -185,7 +186,8 @@ Exemple avec [Formspree](https://formspree.io) : créez un formulaire, puis dans
 contactForm: { enabled: true, endpoint: 'https://formspree.io/f/votre-identifiant' },
 ```
 
-Sans configuration, la section Contact propose l'e-mail, LinkedIn, GitHub et le CV.
+Sans configuration, la section Contact propose l'e-mail, LinkedIn, GitHub et le CV (seuls les
+canaux renseignés dans `site.ts` sont affichés).
 
 ## SEO
 

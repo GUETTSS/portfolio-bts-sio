@@ -16,7 +16,7 @@ export const site: SiteConfig = {
   intro:
     "Étudiant en BTS SIO option SISR et alternant au sein du service informatique d'un hôtel haut de gamme parisien, j'administre un environnement Microsoft moderne — Intune, Autopilot, Entra ID — avec l'exigence de qualité et de discrétion propre à l'hôtellerie de luxe.",
 
-  motto: "L'art du service, appliqué à l'infrastructure.",
+  motto: 'L’art du service, appliqué à l’infrastructure.',
 
   location: 'Paris, France',
 
@@ -31,8 +31,9 @@ export const site: SiteConfig = {
   },
 
   cv: {
-    // Remplacez le fichier public/documents/CV-Imad.pdf par votre CV (même nom, ou modifiez ce chemin).
-    href: '/documents/CV-Imad.pdf',
+    // À compléter : déposez votre CV dans public/documents/ puis indiquez son chemin
+    // (ex. '/documents/CV-Imad.pdf'). Vide = boutons CV masqués et étape « CV à jour » omise.
+    href: '',
     fileName: 'CV-Imad-Technicien-informatique.pdf',
   },
 
@@ -51,7 +52,7 @@ export const site: SiteConfig = {
   },
 
   confidentiality:
-    "Les réalisations présentées ont été menées dans un cadre professionnel, dans le respect de la confidentialité de l'entreprise : aucune donnée interne, nominative ou sensible n'est divulguée.",
+    "Les réalisations menées en entreprise sont présentées dans le respect de la confidentialité de l'établissement : aucune donnée interne, nominative ou sensible n'est divulguée.",
 
   disclaimer:
     "Portfolio personnel réalisé dans le cadre du BTS SIO. Il ne constitue pas une communication officielle de l'entreprise d'accueil et n'y est pas affilié.",

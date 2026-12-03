@@ -53,7 +53,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <div className="mt-auto pt-8">
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
               <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="label-meta">{project.setting}</span>
+                {/* Cadre déjà indiqué en tête de carte, sauf pour les ateliers (« Atelier A1 ») */}
+                {project.code && <span className="label-meta">{project.setting}</span>}
                 <ProjectStatus project={project} />
                 {project.published === false && <Pending label="Brouillon" />}
               </span>

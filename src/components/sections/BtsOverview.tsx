@@ -41,8 +41,8 @@ export function BtsOverview() {
 
         <Reveal className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-[0.9rem] leading-relaxed text-muted">
-            Tableau de synthèse, situations professionnelles, fiches descriptives, preuves et certifications sont
-            regroupés sur une page dédiée.
+            Le tableau de synthèse, les situations professionnelles et le déroulé des épreuves sont regroupés sur une
+            page dédiée.
           </p>
           <div className="flex shrink-0 flex-wrap gap-3">
             <Button to="/parcours-bts">Tableau de synthèse</Button>

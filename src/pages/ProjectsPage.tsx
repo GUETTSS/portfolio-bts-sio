@@ -5,6 +5,7 @@ import { ProjectCard } from '../components/project/ProjectCard'
 import { Reveal } from '../components/ui/Reveal'
 import { site } from '../data/site'
 import { cn } from '../lib/cn'
+import { fr } from '../lib/content'
 import { professionalProjects, visibleProjects, workshopProjects } from '../lib/projects'
 
 type Filter = 'tous' | 'alternance' | 'personnel' | 'ateliers'
@@ -38,7 +39,11 @@ export function ProjectsPage() {
       <PageHeader
         crumbs={[{ label: 'Réalisations' }]}
         title="Réalisations"
-        intro="Réalisations menées en alternance, projets personnels et ateliers professionnels du BTS SIO. Chaque fiche présente la démarche technique, sans aucune donnée confidentielle."
+        intro={
+          workshopProjects.length > 0
+            ? 'Réalisations menées en alternance, projets personnels et ateliers professionnels du BTS SIO, sans aucune donnée confidentielle.'
+            : 'Réalisations menées en alternance et projets personnels, sans aucune donnée confidentielle.'
+        }
       />
 
       <div className="container-luxe py-16 md:py-20">
@@ -67,8 +72,12 @@ export function ProjectsPage() {
             )
           })}
         </div>
+        {/* Nombre de réalisations annoncé aux lecteurs d'écran (plutôt que les cartes entières) */}
+        <p role="status" className="sr-only">
+          {shown.length} réalisation{shown.length > 1 ? 's' : ''} affichée{shown.length > 1 ? 's' : ''}
+        </p>
 
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+        <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {shown.map((project, index) => (
             <Reveal as="li" key={project.slug} delay={(index % 3) * 0.06}>
               <ProjectCard project={project} />
@@ -76,7 +85,7 @@ export function ProjectsPage() {
           ))}
         </ul>
 
-        <p className="mt-16 max-w-3xl text-[0.82rem] leading-relaxed text-subtle">{site.confidentiality}</p>
+        <p className="mt-16 max-w-3xl text-[0.82rem] leading-relaxed text-subtle">{fr(site.confidentiality)}</p>
       </div>
     </>
   )

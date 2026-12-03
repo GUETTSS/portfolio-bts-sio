@@ -463,6 +463,11 @@ html.tour-active body {
   padding-bottom: 5.5rem;
 }
 
+/* Le focus clavier ne passe pas sous la barre de guidage */
+html.tour-active {
+  scroll-padding-bottom: 6rem;
+}
+
 /* Zone présentée : brève mise en évidence pour guider le regard du jury */
 .tour-focus {
   animation: tour-focus 2.6s var(--ease-luxe) both;
