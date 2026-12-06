@@ -1,3 +1,5 @@
+import { missionPath, paths, projectPath } from '../../lib/routes'
+
 /**
  * Topologie du réseau affiché dans l'arche 3D.
  * Chaque nœud mène à une rubrique ou à une réalisation réelle du portfolio.
@@ -30,7 +32,7 @@ export const networkNodes: NetworkNode[] = [
     size: 0.075,
     label: 'Identités',
     detail: 'Microsoft Entra ID',
-    to: '/projets/identites-entra-id',
+    to: projectPath('identites-entra-id'),
   },
   {
     id: 'postes',
@@ -38,7 +40,7 @@ export const networkNodes: NetworkNode[] = [
     size: 0.075,
     label: 'Postes',
     detail: 'Intune et Windows Autopilot',
-    to: '/projets/deploiement-autopilot-intune',
+    to: projectPath('deploiement-autopilot-intune'),
   },
   {
     id: 'laps',
@@ -46,7 +48,7 @@ export const networkNodes: NetworkNode[] = [
     size: 0.06,
     label: 'Accès administrateur',
     detail: 'Windows LAPS',
-    to: '/projets/windows-laps',
+    to: projectPath('windows-laps'),
   },
   {
     id: 'securite',
@@ -54,7 +56,7 @@ export const networkNodes: NetworkNode[] = [
     size: 0.07,
     label: 'Sécurité',
     detail: 'Stratégies Intune',
-    to: '/projets/strategies-securite-intune',
+    to: projectPath('strategies-securite-intune'),
   },
   {
     id: 'automatisation',
@@ -62,7 +64,7 @@ export const networkNodes: NetworkNode[] = [
     size: 0.06,
     label: 'Automatisation',
     detail: 'PowerShell',
-    to: '/projets/automatisation-powershell',
+    to: projectPath('automatisation-powershell'),
   },
   {
     id: 'infrastructure',
@@ -70,7 +72,7 @@ export const networkNodes: NetworkNode[] = [
     size: 0.06,
     label: 'Infrastructure',
     detail: 'Linux et Docker',
-    to: '/projets/infrastructure-linux-docker',
+    to: projectPath('infrastructure-linux-docker'),
   },
   {
     id: 'bts',
@@ -78,7 +80,7 @@ export const networkNodes: NetworkNode[] = [
     size: 0.06,
     label: 'BTS SIO',
     detail: 'Référentiel et tableau de synthèse',
-    to: '/parcours-bts',
+    to: paths.e5,
   },
   {
     id: 'utilisateurs',
@@ -86,7 +88,7 @@ export const networkNodes: NetworkNode[] = [
     size: 0.085,
     label: 'Utilisateurs',
     detail: 'Support et accompagnement',
-    to: '/#experience',
+    to: missionPath('support-informatique'),
   },
 ]
 

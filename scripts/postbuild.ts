@@ -9,8 +9,8 @@ import { createHash } from 'node:crypto'
 import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { projects } from '../src/data/projects.ts'
 import { fullName, ofName, site } from '../src/data/site.ts'
+import { sitemapPaths } from '../src/lib/routes.ts'
 
 const dist = new URL('../dist/', import.meta.url)
 
@@ -23,13 +23,11 @@ if (!siteUrl) {
   console.log('[postbuild] URL du site inconnue : sitemap non généré (renseignez site.url dans src/data/site.ts).')
 } else {
   const base = siteUrl.replace(/\/$/, '')
-  const routes = ['/', '/projets', '/parcours-bts', '/veille']
-  const projectRoutes = projects
-    .filter((project) => project.published !== false)
-    .map((project) => `/projets/${project.slug}`)
+  // Pages du synoptique et fiches publiées (les fiches encore vides ne sont pas listées)
+  const routes = sitemapPaths()
   const today = new Date().toISOString().slice(0, 10)
 
-  const urls = [...routes, ...projectRoutes]
+  const urls = routes
     .map((path) => `  <url>\n    <loc>${base}${path}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`)
     .join('\n')
 
@@ -42,7 +40,7 @@ if (!siteUrl) {
   const robots = readFileSync(robotsUrl, 'utf8')
   if (!robots.includes('Sitemap:')) writeFileSync(robotsUrl, `${robots.trimEnd()}\nSitemap: ${base}/sitemap.xml\n`)
 
-  console.log(`[postbuild] sitemap.xml généré (${routes.length + projectRoutes.length} URL).`)
+  console.log(`[postbuild] sitemap.xml généré (${routes.length} URL).`)
 }
 console.log('[postbuild] 404.html créé.')
 

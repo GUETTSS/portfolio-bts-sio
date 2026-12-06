@@ -4,6 +4,7 @@ import { experiences } from '../../data/experience'
 import { fullName, site } from '../../data/site'
 import { isFilled } from '../../lib/content'
 import { easeLuxe } from '../../lib/motion'
+import { paths } from '../../lib/routes'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { HeroVisual } from '../three/HeroVisual'
 import { AvailabilityBadge } from '../ui/AvailabilityBadge'
@@ -103,7 +104,10 @@ export function Hero() {
           </m.div>
 
           <m.div variants={item} className="mt-10 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
-            <Button to="/#a-propos">Découvrir mon parcours</Button>
+            <Button to="/#candidat">Découvrir mon parcours</Button>
+            <Button to={paths.synoptique} variant="outline">
+              Plan du portfolio
+            </Button>
             {isFilled(site.cv.href) && (
               <Button
                 href={asset(site.cv.href)}

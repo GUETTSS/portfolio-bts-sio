@@ -1,21 +1,20 @@
 import { Newspaper } from 'lucide-react'
-import { Pending } from '../ui/Pending'
+import { EmptyState } from '../ui/EmptyState'
 
-/** État vide : aucun article publié (aucune fausse actualité n'est affichée). */
-export function VeilleEmpty({
-  message = "Aucun article n'est encore publié dans cette rubrique.",
-}: {
+interface VeilleEmptyProps {
   message?: string
-}) {
+}
+
+/** État vide : aucun article publié (aucune fausse actualité, aucune source inventée). */
+export function VeilleEmpty({
+  message = "Aucun article n'est encore publié dans cette rubrique. Chaque sujet aura sa fiche : date, sources, contexte, résumé, analyse et enjeux.",
+}: VeilleEmptyProps) {
   return (
-    <div className="flex flex-col items-center border border-dashed border-line px-6 py-16 text-center">
-      <Newspaper aria-hidden="true" className="size-7 text-subtle" strokeWidth={1} />
-      <p className="mt-5 max-w-md text-[0.95rem] text-muted">{message}</p>
-      <Pending
-        className="mt-5"
-        label="Ajouter un article"
-        hint="Ajoutez vos articles (réels, avec leur lien) dans src/data/veille.ts → veilleArticles."
-      />
-    </div>
+    <EmptyState
+      icon={<Newspaper aria-hidden="true" strokeWidth={1} />}
+      message={message}
+      hintLabel="Ajouter un article"
+      hint="Ajoutez vos articles (réels, datés, avec le lien de chaque source) dans src/data/veille.ts → veilleArticles. Le modèle figure dans le fichier."
+    />
   )
 }

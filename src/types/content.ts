@@ -1,9 +1,12 @@
 /**
  * Types des contenus du portfolio.
  *
- * Règle d'or : un champ facultatif laissé vide (undefined, chaîne vide, tableau vide)
- * n'est JAMAIS affiché en production. En développement, il apparaît sous forme de
- * repère « À compléter » pour guider la rédaction (voir src/lib/config.ts).
+ * Règle d'or : rien n'est inventé. Un champ facultatif laissé vide (undefined, chaîne vide,
+ * tableau vide) n'est JAMAIS affiché en production. En développement, il apparaît sous forme
+ * de repère « À compléter » pour guider la rédaction (voir src/lib/config.ts).
+ *
+ * Les rubriques du synoptique (épreuves, ateliers, veille, certifications, expérience) existent
+ * toujours : tant que leur contenu manque, la page l'annonce sobrement et affiche son plan.
  */
 
 /** Clés d'icônes disponibles (correspondance dans src/components/ui/Icon.tsx). */
@@ -32,6 +35,12 @@ export type IconKey =
   | 'newspaper'
   | 'file'
   | 'compass'
+  | 'radio'
+  | 'scale'
+  | 'coins'
+  | 'badge'
+  | 'route'
+  | 'building'
 
 /* ------------------------------------------------------------------ Site -- */
 
@@ -219,8 +228,6 @@ export type ProjectField =
 
 export interface Project {
   slug: string
-  /** Code court affiché à la place du numéro (ex. « A1 » pour un atelier professionnel). */
-  code?: string
   /**
    * false : fiche en brouillon — visible en développement, masquée en production.
    * À passer à true (ou supprimer) une fois la fiche complétée avec des informations réelles.
@@ -273,24 +280,12 @@ export interface ProfessionalSituation {
   period?: string
   description: string
   competencies: BtsCompetencyId[]
-  /** Slug d'un projet détaillé lié. */
+  /** Slug d'une fiche de réalisation liée (src/data/projects.ts). */
   project?: string
+  /** Page du portfolio qui détaille la situation (adresse interne). */
+  to?: string
   /** Lien vers la fiche descriptive (PDF dans /public/documents). */
   ficheHref?: string
-}
-
-/** Fiche de situation de l'épreuve E6 (option SISR) : une « Réseau », une « Système ». */
-export interface E6Situation {
-  id: string
-  domain: 'Réseau' | 'Système'
-  /** Intitulé de la situation — vide tant qu'il n'est pas défini. */
-  title: string
-  description?: string
-  /** Slug d'une réalisation détaillée support de la situation. */
-  project?: string
-  /** Fiche de situation (PDF dans /public/documents). */
-  ficheHref?: string
-  hint?: string
 }
 
 /** Bloc de présentation (BTS SIO, entreprise, école). */
@@ -305,57 +300,263 @@ export interface PresentationBlock {
   hint?: string
 }
 
-export interface BtsDocument {
+/* ---------------------------------------------------- Documents et fiches -- */
+
+/** Document consultable : PDF déposé dans /public/documents, ou lien externe. */
+export interface DocumentLink {
   title: string
-  type: string
+  /** Nature du document : « Fiche de situation », « Procédure », « Attestation »… */
+  type?: string
   description?: string
-  /** Chemin du fichier dans /public. Vide = document à ajouter. */
+  /** Chemin dans /public (ex. /documents/fiche.pdf) ou adresse https. Vide = document à ajouter. */
   href?: string
 }
 
-export type CertificationCategory = 'certification' | 'mooc' | 'badge'
+export type BtsDocument = DocumentLink
+
+/** Tableau simple (plan d'adressage, VLAN, utilisateurs et groupes…). */
+export interface SheetTable {
+  caption?: string
+  columns: string[]
+  rows: string[][]
+}
+
+/**
+ * Section d'une fiche (atelier, situation E6, mission). Chaque bloc est facultatif :
+ * une section sans aucun bloc renseigné est « à venir » (annoncée dans le plan de la fiche,
+ * jamais remplie artificiellement). Les blocs sont rendus dans l'ordre ci-dessous.
+ */
+export interface SheetSection {
+  /** Ancre de la section (minuscules, sans espace). */
+  id: string
+  title: string
+  /** Section « si applicable » (ex. VLAN, routage) : annoncée comme telle tant qu'elle est vide. */
+  optional?: boolean
+  /** Annexe facultative (pièces jointes) : absente du plan tant qu'elle est vide. */
+  annex?: boolean
+  /** Aide à la rédaction, affichée uniquement en développement. */
+  hint?: string
+  /** Phrase mise en exergue (problématique). */
+  quote?: string
+  /** Paragraphes de texte. */
+  text?: string[]
+  /** Liste à puces. */
+  items?: string[]
+  /** Présentation des « items » : liste (par défaut) ou grille de cases (objectifs). */
+  layout?: 'list' | 'grid'
+  /** Couples libellé / valeur (environnement technique, équipements…). */
+  facts?: { label: string; value: string }[]
+  table?: SheetTable
+  /** Étapes dans l'ordre chronologique. */
+  steps?: ProjectStep[]
+  /** Difficultés et solutions associées. */
+  pairs?: ProjectChallenge[]
+  /** Schéma de principe. */
+  diagram?: FlowDiagram
+  /** Extrait de configuration ou de script (anonymisé). */
+  code?: CodeSample
+  /** Captures d'écran et schémas (images anonymisées). */
+  images?: GalleryImage[]
+  /** Compétences techniques et transversales. */
+  skills?: string[]
+  /** Compétences du référentiel (bloc 1). */
+  competencies?: BtsCompetencyId[]
+  /** PDF et pièces justificatives. */
+  documents?: DocumentLink[]
+  links?: { label: string; href: string }[]
+}
+
+/** Atelier professionnel de la formation (A1 à A4). */
+export interface Atelier {
+  /** Fin de l'adresse : /ateliers/<slug>. */
+  slug: string
+  code: 'A1' | 'A2' | 'A3' | 'A4'
+  /** Intitulé court du menu (« Active Directory »). */
+  label: string
+  title: string
+  /** Phrase de présentation. Vide tant que le sujet n'est pas précisé. */
+  tagline?: string
+  category: string
+  icon: IconKey
+  status?: ProjectStatus
+  period?: string
+  /** Votre rôle : seul, en binôme, en groupe… */
+  role?: string
+  technologies: string[]
+  /** Compétences du référentiel (bloc 1) mobilisées. */
+  bts: BtsCompetencyId[]
+  sections: SheetSection[]
+  hints?: Partial<Record<'tagline' | 'status' | 'period' | 'role', string>>
+}
+
+/** Fiche de situation professionnelle de l'épreuve E6 : une « Réseau », une « Système ». */
+export interface E6Situation {
+  /** Fin de l'adresse : /epreuves/e6/<slug>. */
+  slug: 'reseau' | 'systeme'
+  number: 1 | 2
+  domain: 'Réseau' | 'Système'
+  icon: IconKey
+  /** Intitulé de la situation — vide tant qu'il n'est pas défini. */
+  title: string
+  /** Résumé en une phrase. */
+  tagline?: string
+  setting?: ProjectSetting
+  period?: string
+  technologies: string[]
+  /** Fiche de situation officielle (PDF dans /public/documents). */
+  ficheHref?: string
+  /** Fiche détaillée du portfolio qui sert de support (adresse interne). */
+  related?: { label: string; to: string }
+  sections: SheetSection[]
+  hint?: string
+}
+
+/** Tableau de synthèse (épreuve E5) : le document officiel fait référence. */
+export interface SynthesisTable {
+  /** Chemin du PDF officiel dans /public/documents. Vide = document à ajouter. */
+  href: string
+  /** Nom du fichier proposé au téléchargement. */
+  fileName: string
+  /** Date de mise à jour du document (AAAA-MM-JJ), si connue. */
+  updated?: string
+}
+
+/* ---------------------------------------------------------- Certifications -- */
+
+export type CertificationStatus = 'obtenue' | 'en-cours' | 'a-preparer'
+
+export type CertificationTrackId = 'ndg-linux' | 'ccna' | 'cnil' | 'anssi' | 'azure' | 'aws' | 'autres'
+
+/** Catégorie de certification prévue par le synoptique (option EF3). */
+export interface CertificationTrack {
+  id: CertificationTrackId
+  label: string
+  /** Organisme qui délivre la certification ou l'attestation. */
+  issuer: string
+  /** Présentation factuelle du programme (ce qu'il couvre). */
+  description: string
+  icon: IconKey
+  /** Site officiel du programme. */
+  url?: string
+}
+
+/** Groupe du menu « Certifications » (une ou plusieurs catégories). */
+export interface CertificationGroup {
+  /** Ancre de la page : /certifications#<id>. */
+  id: string
+  label: string
+  tracks: CertificationTrackId[]
+}
 
 export interface Certification {
+  track: CertificationTrackId
   name: string
   issuer: string
-  category: CertificationCategory
-  status: 'obtenue' | 'en-preparation'
+  /** N'indiquez « obtenue » que si vous disposez du justificatif. */
+  status: CertificationStatus
+  /** Date d'obtention (AAAA-MM ou AAAA-MM-JJ), si disponible. */
   date?: string
-  credentialUrl?: string
+  description?: string
+  /** Compétences développées. */
+  skills?: string[]
+  /** Image du badge (chemin dans /public/images/certifications). */
+  badge?: string
+  /** Justificatif : PDF dans /public/documents ou lien de vérification. */
+  proof?: string
 }
 
 /* ----------------------------------------------------------------- Veille -- */
 
-export type VeilleCategoryId = 'cybersecurite' | 'cryptographie' | 'ia' | 'reseaux-5g' | 'cloud' | 'azure' | 'rgpd'
-
-export type VeilleFamily = 'technologique' | 'juridique'
+export type VeilleCategoryId = '5g-ia' | 'rgpd-cnil' | 'cryptomonnaies' | 'cybersecurite'
 
 export interface VeilleCategory {
+  /** Fin de l'adresse : /veille/<id>. */
   id: VeilleCategoryId
-  family: VeilleFamily
+  /** Intitulé court du menu (« 5G / IA »). */
   label: string
+  title: string
   description: string
   icon: IconKey
 }
 
-export interface VeilleArticle {
-  title: string
-  source: string
-  /** Format AAAA-MM-JJ */
-  date: string
-  summary: string
+export interface VeilleSource {
+  /** Nom du média ou de l'organisme, éventuellement suivi du titre de l'article. */
+  label: string
+  /** Adresse réelle de la publication. */
   url: string
+}
+
+/** Fiche de veille : un sujet réel, daté et sourcé. Aucun champ ne doit être inventé. */
+export interface VeilleArticle {
+  /** Fin de l'adresse : /veille/<catégorie>/<slug>. */
+  slug: string
   category: VeilleCategoryId
-  /** Votre analyse personnelle : en quoi cela concerne votre métier. */
-  takeaway?: string
+  /** 1. Sujet. */
+  title: string
+  /** 2. Date de publication, au format AAAA-MM-JJ. */
+  date: string
+  /** 3. Sources (au moins une, avec son lien d'origine). */
+  sources: VeilleSource[]
+  /** 4. Contexte. */
+  context: string
+  /** 5. Résumé. */
+  summary: string
+  /** 6. Informations importantes. */
+  keyPoints: string[]
+  /** 7. Analyse personnelle. */
+  analysis: string
+  /** 8. Enjeux techniques ou juridiques. */
+  stakes: string[]
+  /** 9. Conclusion. */
+  conclusion: string
+}
+
+/* ------------------------------------------------------------ Expérience -- */
+
+/** Mission menée en entreprise, présentée dans la rubrique « Expérience professionnelle ». */
+export interface Mission {
+  /** Fin de l'adresse : /experience/<id>. */
+  id: string
+  /** Intitulé court du menu (« Autopilot »). */
+  label: string
+  title: string
+  subtitle?: string
+  icon: IconKey
+  /** Présentation en une ou deux phrases. Vide = mission à décrire. */
+  summary?: string
+  /** Activités déclarées dans la fiche d'expérience. */
+  activities: string[]
+  technologies: string[]
+  /** Compétences du référentiel (bloc 1) mobilisées. */
+  bts: BtsCompetencyId[]
+  /** Fiches de réalisation détaillées (slugs de src/data/projects.ts). */
+  projects: string[]
+  /** Sections de la fiche de mission (utilisées lorsqu'aucune fiche de réalisation ne la détaille). */
+  sections: SheetSection[]
+  hint?: string
 }
 
 /* ----------------------------------------------------------- Navigation -- */
 
-export interface NavItem {
+export interface NavLink {
   label: string
-  /** Route ou ancre (« /#competences », « /veille »…). */
+  /** Route ou ancre (« /#bts-sio », « /epreuves/e5 »…). */
   to: string
-  /** Identifiant de section pour l'indicateur de section active sur l'accueil. */
-  sectionId?: string
+  /** Sous-niveau (ex. les deux situations de l'épreuve E6). */
+  children?: NavLink[]
+}
+
+/** Rubrique principale du synoptique. */
+export interface NavGroup {
+  id: 'accueil' | 'epreuves' | 'ateliers' | 'veille' | 'certifications' | 'experience'
+  /** Intitulé complet de la rubrique. */
+  label: string
+  /** Intitulé court pour la barre de navigation, si l'intitulé complet est long. */
+  short?: string
+  to: string
+  /** Repère du synoptique (« E5 et E6 », « A1 à A4 », « Option EF3 »…). */
+  tag?: string
+  /** Phrase de présentation (plan du portfolio). */
+  description: string
+  children: NavLink[]
 }

@@ -1,61 +1,37 @@
 import type { VeilleArticle, VeilleCategory } from '../types/content'
 
+/** Les quatre catégories de veille du synoptique. */
 export const veilleCategories: VeilleCategory[] = [
   {
+    id: '5g-ia',
+    label: '5G / IA',
+    title: '5G et intelligence artificielle',
+    description:
+      'Évolution des réseaux mobiles de cinquième génération et usages de l’intelligence artificielle dans les métiers de l’infrastructure.',
+    icon: 'radio',
+  },
+  {
+    id: 'rgpd-cnil',
+    label: 'RGPD / CNIL',
+    title: 'RGPD et CNIL',
+    description: 'Protection des données personnelles : obligations du RGPD, recommandations et décisions de la CNIL.',
+    icon: 'scale',
+  },
+  {
+    id: 'cryptomonnaies',
+    label: 'Cryptomonnaies',
+    title: 'Cryptomonnaies',
+    description: 'Fonctionnement des cryptomonnaies et de la blockchain, sécurité et cadre réglementaire.',
+    icon: 'coins',
+  },
+  {
     id: 'cybersecurite',
-    family: 'technologique',
     label: 'Cybersécurité',
+    title: 'Cybersécurité',
     description: 'Menaces, vulnérabilités, incidents et recommandations de sécurité.',
     icon: 'shield',
   },
-  {
-    id: 'cryptographie',
-    family: 'technologique',
-    label: 'Cryptographie',
-    description: 'Chiffrement, certificats, authentification et cryptographie post-quantique.',
-    icon: 'key',
-  },
-  {
-    id: 'ia',
-    family: 'technologique',
-    label: 'Intelligence artificielle',
-    description: 'Usages de l’IA dans les métiers de l’infrastructure et de la sécurité.',
-    icon: 'compass',
-  },
-  {
-    id: 'reseaux-5g',
-    family: 'technologique',
-    label: 'Réseaux & 5G',
-    description: 'Infrastructures réseau, 5G, virtualisation et supervision.',
-    icon: 'network',
-  },
-  {
-    id: 'cloud',
-    family: 'technologique',
-    label: 'Cloud Computing',
-    description: 'Évolutions des services Cloud et des modèles d’hébergement.',
-    icon: 'cloud',
-  },
-  {
-    id: 'azure',
-    family: 'technologique',
-    label: 'Microsoft Azure',
-    description: 'Nouveautés de l’écosystème Microsoft : Azure, Intune, Entra ID, Microsoft 365.',
-    icon: 'layers',
-  },
-  {
-    id: 'rgpd',
-    family: 'juridique',
-    label: 'RGPD & CNIL',
-    description: 'Protection des données personnelles, obligations et recommandations de la CNIL.',
-    icon: 'book',
-  },
 ]
-
-export const veilleFamilyLabels = {
-  technologique: 'Veille technologique',
-  juridique: 'Veille juridique',
-} as const
 
 /**
  * Méthode et outils de veille : outils et sources réellement utilisés.
@@ -67,18 +43,24 @@ export const veilleMethod: { tools: string[]; sources: string[] } = {
 }
 
 /**
- * Articles de veille — ajoutés manuellement, du plus récent au plus ancien.
- * N'ajoutez que des articles réels, avec leur lien d'origine.
+ * Fiches de veille : une fiche par sujet, avec sa page dédiée (/veille/<catégorie>/<slug>).
+ * N'ajoutez que des sujets réels, datés, avec le lien d'origine de chaque source.
+ * Aucune source ni publication ne doit être inventée. L'ordre n'a pas d'importance :
+ * le site classe les fiches par catégorie et par date.
  *
  * Modèle :
  * {
- *   title: "Titre de l'article",
- *   source: 'Nom du média ou de l’organisme',
- *   date: '2026-11-15',
- *   summary: 'Résumé en deux ou trois phrases.',
- *   url: 'https://…',
- *   category: 'cybersecurite', // cybersecurite | cryptographie | ia | reseaux-5g | cloud | azure | rgpd
- *   takeaway: 'Ce que cela change pour mon métier.',
+ *   slug: 'titre-court-en-minuscules',     // fin de l'adresse, sans espace ni accent
+ *   category: 'cybersecurite',             // 5g-ia | rgpd-cnil | cryptomonnaies | cybersecurite
+ *   title: 'Sujet de la veille',
+ *   date: '2026-11-15',                    // date de publication de la source (AAAA-MM-JJ)
+ *   sources: [{ label: 'Nom du média ou de l’organisme', url: 'https://…' }],
+ *   context: 'Dans quel contexte ce sujet apparaît.',
+ *   summary: 'Résumé de l’information, avec vos mots.',
+ *   keyPoints: ['Information importante 1', 'Information importante 2'],
+ *   analysis: 'Votre analyse personnelle : ce que vous en retenez pour votre métier.',
+ *   stakes: ['Enjeu technique ou juridique 1', 'Enjeu 2'],
+ *   conclusion: 'Ce qu’il faut retenir.',
  * },
  */
 export const veilleArticles: VeilleArticle[] = []

@@ -1,9 +1,10 @@
 import { ArrowUp } from 'lucide-react'
 import { Link } from 'react-router'
-import { navigation } from '../../data/navigation'
+import { navigation, secondaryLinks } from '../../data/navigation'
 import { fullName, headlineSentence, site } from '../../data/site'
 import { showPlaceholders } from '../../lib/config'
 import { fr, isFilled } from '../../lib/content'
+import type { NavGroup, NavLink } from '../../types/content'
 import { Monogram } from '../ui/Monogram'
 import { Ornament } from '../ui/Ornament'
 import { Pending } from '../ui/Pending'
@@ -15,6 +16,26 @@ function scrollToTop() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' })
   document.getElementById('contenu')?.focus({ preventScroll: true })
+}
+
+function SitemapLinks({ links, group, nested = false }: { links: NavLink[]; group: NavGroup; nested?: boolean }) {
+  return (
+    <ul className={nested ? 'mt-2 space-y-2 border-l border-line pl-3' : 'mt-4 space-y-2'}>
+      {links.map((link) => (
+        <li key={link.label}>
+          {/* Un intitulé qui renvoie à la page de la rubrique elle-même sert de titre de groupe */}
+          {link.children && link.to === group.to ? (
+            <span className="text-[0.82rem] text-subtle">{link.label}</span>
+          ) : (
+            <Link to={link.to} className="link-underline text-[0.82rem] text-muted hover:text-fg">
+              {link.label}
+            </Link>
+          )}
+          {link.children && <SitemapLinks links={link.children} group={group} nested />}
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 export function Footer() {
@@ -43,18 +64,18 @@ export function Footer() {
             <p className="mt-1 text-sm text-subtle">{site.education}</p>
           </div>
 
-          <nav aria-label="Plan du site" className="md:col-span-3">
-            <p className="label-meta">Rubriques</p>
+          <div className="md:col-span-3">
+            <p className="label-meta">Sur l’accueil</p>
             <ul className="mt-5 space-y-2.5">
-              {navigation.map((item) => (
-                <li key={item.to}>
-                  <Link to={item.to} className="link-underline text-sm text-muted hover:text-fg">
-                    {item.label}
+              {secondaryLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="link-underline text-sm text-muted hover:text-fg">
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </nav>
+          </div>
 
           {/* Colonne masquée tant qu'aucune coordonnée n'est renseignée */}
           {contactLinks.length > 0 && (
@@ -83,6 +104,20 @@ export function Footer() {
             </div>
           )}
         </div>
+
+        {/* Plan du site : chaque rubrique du synoptique et ses éléments, en accès direct */}
+        <nav aria-label="Plan du site" className="mt-14 border-t border-line pt-10">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-10 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+            {navigation.map((group) => (
+              <li key={group.id}>
+                <Link to={group.to} className="link-underline text-[0.9rem] text-fg hover:text-accent">
+                  {group.label}
+                </Link>
+                <SitemapLinks links={group.children} group={group} />
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="mt-16 grid gap-6 border-t border-line pt-8 text-[0.78rem] leading-relaxed text-subtle md:grid-cols-12">
           <p className="md:col-span-8">

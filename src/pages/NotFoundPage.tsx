@@ -4,6 +4,7 @@ import { useLocation } from 'react-router'
 import { Seo } from '../components/layout/Seo'
 import { Button } from '../components/ui/Button'
 import { easeLuxe } from '../lib/motion'
+import { paths } from '../lib/routes'
 
 /** Page 404 : une porte qui ne mène nulle part. */
 export function NotFoundPage() {
@@ -72,8 +73,8 @@ export function NotFoundPage() {
               <Button to="/" leadingIcon={<ArrowLeft strokeWidth={1.5} />}>
                 Retour à l'accueil
               </Button>
-              <Button to="/projets" variant="outline">
-                Les réalisations
+              <Button to={paths.synoptique} variant="outline">
+                Plan du portfolio
               </Button>
             </div>
           </m.div>

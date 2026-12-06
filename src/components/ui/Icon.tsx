@@ -1,9 +1,12 @@
 import {
   Award,
+  BadgeCheck,
   BookOpen,
   Boxes,
   Briefcase,
+  Building2,
   Cloud,
+  Coins,
   Compass,
   Container,
   FileText,
@@ -16,6 +19,9 @@ import {
   MonitorCog,
   Network,
   Newspaper,
+  RadioTower,
+  Route,
+  Scale,
   Server,
   ShieldCheck,
   SquareTerminal,
@@ -52,6 +58,12 @@ const icons: Record<IconKey, LucideIcon> = {
   newspaper: Newspaper,
   file: FileText,
   compass: Compass,
+  radio: RadioTower,
+  scale: Scale,
+  coins: Coins,
+  badge: BadgeCheck,
+  route: Route,
+  building: Building2,
 }
 
 interface IconProps {

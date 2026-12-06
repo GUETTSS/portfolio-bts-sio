@@ -1,20 +1,27 @@
 import { projectStatusLabels } from '../../data/projects'
 import { cn } from '../../lib/cn'
-import type { Project } from '../../types/content'
+import type { ProjectStatus as Status } from '../../types/content'
 import { Pending } from '../ui/Pending'
 
+interface ProjectStatusProps {
+  status?: Status
+  /** Aide à la rédaction (développement) lorsque le statut n'est pas confirmé. */
+  hint?: string
+  className?: string
+}
+
 /** Statut d'une réalisation. Sans statut confirmé : rien en production, repère en développement. */
-export function ProjectStatus({ project, className }: { project: Project; className?: string }) {
-  if (!project.status) {
-    return <Pending label="Statut à préciser" hint={project.hints?.status} className={className} />
+export function ProjectStatus({ status, hint, className }: ProjectStatusProps) {
+  if (!status) {
+    return <Pending label="Statut à préciser" hint={hint} className={className} />
   }
   return (
     <span className={cn('inline-flex items-center gap-2 text-[0.8rem] text-muted', className)}>
       <span
         aria-hidden="true"
-        className={cn('size-1.5 rotate-45', project.status === 'realise' ? 'bg-accent' : 'border border-accent')}
+        className={cn('size-1.5 rotate-45', status === 'realise' ? 'bg-accent' : 'border border-accent')}
       />
-      {projectStatusLabels[project.status]}
+      {projectStatusLabels[status]}
     </span>
   )
 }

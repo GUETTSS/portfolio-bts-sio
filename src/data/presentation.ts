@@ -1,8 +1,10 @@
 import type { PresentationBlock } from '../types/content'
 
 /**
- * Blocs « Accueil » du synoptique E5 : présentation du BTS SIO, de l'entreprise et de l'école.
- * Les champs vides ne sont pas affichés en production.
+ * Rubrique « Accueil » du synoptique : présentation du BTS SIO, de l'entreprise et de l'école
+ * (sections #bts-sio, #entreprise et #ecole de la page d'accueil).
+ * Les champs vides ne sont pas affichés en production : rien n'est inventé à leur place.
+ * Entreprise : n'indiquez que des informations publiques ou validées par votre tuteur.
  */
 export const presentation: PresentationBlock[] = [
   {
@@ -56,3 +58,8 @@ export const presentation: PresentationBlock[] = [
     hint: "Indiquez le nom de l'établissement, sa ville, votre promotion et, si vous le souhaitez, une courte présentation de l'école.",
   },
 ]
+
+export function getPresentation(id: PresentationBlock['id']): PresentationBlock {
+  // Les trois blocs existent toujours : la recherche ne peut pas échouer
+  return presentation.find((block) => block.id === id) ?? presentation[0]
+}

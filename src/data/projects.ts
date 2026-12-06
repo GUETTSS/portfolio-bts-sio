@@ -1,7 +1,9 @@
 import type { Project } from '../types/content'
 
 /**
- * Fiches de réalisation.
+ * Fiches de réalisation : missions menées en entreprise et projet personnel.
+ * Elles sont présentées dans la rubrique « Expérience professionnelle » (voir « missions » dans
+ * src/data/experience.ts). Les projets d'atelier de la formation sont dans src/data/ateliers.ts.
  *
  * Ce qui est déjà rédigé s'appuie uniquement sur vos missions déclarées.
  * Les étapes, difficultés, solutions, résultats et captures sont VOLONTAIREMENT vides :
@@ -22,14 +24,6 @@ const commonHints = {
   gallery: 'Ajoutez des captures anonymisées : masquez noms, adresses, numéros de série et identifiants.',
   role: 'Précisez votre rôle exact : réalisé seul, en binôme, sous la supervision de la DSI…',
   period: 'Précisez la période de réalisation (ex. « Janvier — Mars 2025 »).',
-}
-
-const atelierHints = {
-  ...commonHints,
-  status: 'Indiquez si l’atelier est réalisé, en cours ou à venir.',
-  problem: 'Formulez la problématique à laquelle répond l’atelier.',
-  objectives: 'Listez les objectifs fixés par le cahier des charges.',
-  environment: 'Décrivez l’environnement technique : systèmes, logiciels, matériel, virtualisation.',
 }
 
 export const projects: Project[] = [
@@ -362,116 +356,6 @@ export const projects: Project[] = [
       steps:
         'Ex. : choix de la distribution, installation, sécurisation SSH, installation de Docker, déploiement des services.',
       links: 'Ajoutez le lien vers le dépôt GitHub du projet.',
-    },
-  },
-
-  /* ------------------------------------------------------------------ */
-  /*  Ateliers professionnels (formation BTS SIO) — fiches en brouillon   */
-  /*  Passez « published » à true une fois la fiche complétée.            */
-  /* ------------------------------------------------------------------ */
-  {
-    slug: 'atelier-active-directory',
-    code: 'A1',
-    published: false,
-    title: 'Projet Active Directory',
-    subtitle: 'Atelier professionnel A1',
-    tagline: 'Mise en place et administration d’un annuaire Active Directory sous Windows Server.',
-    category: 'Systèmes',
-    icon: 'server',
-    setting: 'Formation',
-    status: undefined,
-    period: '',
-    role: '',
-    technologies: ['Windows Server', 'Active Directory'],
-    steps: [],
-    challenges: [],
-    results: [],
-    gallery: [],
-    skills: [],
-    bts: [],
-    hints: {
-      ...atelierHints,
-      context: 'Décrivez le contexte de l’atelier (organisation fictive, cahier des charges).',
-      steps:
-        'Ex. : installation du rôle AD DS, création de la forêt, unités d’organisation, utilisateurs et groupes, stratégies de groupe (GPO), DNS.',
-    },
-  },
-  {
-    slug: 'atelier-glpi',
-    code: 'A2',
-    published: false,
-    title: 'Projet GLPI',
-    subtitle: 'Atelier professionnel A2',
-    tagline: 'Gestion du parc informatique et des demandes d’assistance avec GLPI.',
-    category: 'Parc & assistance',
-    icon: 'boxes',
-    setting: 'Formation',
-    status: undefined,
-    period: '',
-    role: '',
-    technologies: ['GLPI'],
-    steps: [],
-    challenges: [],
-    results: [],
-    gallery: [],
-    skills: [],
-    bts: [],
-    hints: {
-      ...atelierHints,
-      context: 'Décrivez le contexte de l’atelier et le besoin de l’organisation.',
-      steps:
-        'Ex. : installation du serveur, base de données, configuration de GLPI, inventaire du parc, gestion des tickets.',
-    },
-  },
-  {
-    slug: 'atelier-cybersecurite',
-    code: 'A3',
-    published: false,
-    title: 'Projet Cybersécurité',
-    subtitle: 'Atelier professionnel A3',
-    tagline: 'Sujet à préciser.',
-    category: 'Cybersécurité',
-    icon: 'shield',
-    setting: 'Formation',
-    status: undefined,
-    period: '',
-    role: '',
-    technologies: [],
-    steps: [],
-    challenges: [],
-    results: [],
-    gallery: [],
-    skills: [],
-    bts: [],
-    hints: {
-      ...atelierHints,
-      context: 'Précisez le sujet de l’atelier, son contexte et les outils utilisés.',
-    },
-  },
-  {
-    slug: 'atelier-cisco',
-    code: 'A4',
-    published: false,
-    title: 'Projet Cisco',
-    subtitle: 'Atelier professionnel A4',
-    tagline: 'Configuration d’équipements réseau Cisco : commutation, VLAN et routage.',
-    category: 'Réseaux',
-    icon: 'network',
-    setting: 'Formation',
-    status: undefined,
-    period: '',
-    role: '',
-    technologies: ['Cisco IOS'],
-    steps: [],
-    challenges: [],
-    results: [],
-    gallery: [],
-    skills: [],
-    bts: [],
-    hints: {
-      ...atelierHints,
-      context: 'Décrivez la topologie demandée et le contexte de l’atelier.',
-      steps: 'Ex. : plan d’adressage, configuration des VLAN, trunks, routage inter-VLAN, tests de connectivité.',
     },
   },
 ]

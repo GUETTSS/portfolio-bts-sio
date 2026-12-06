@@ -4,7 +4,6 @@ import { isFilled } from '../../lib/content'
 import { Pending } from '../ui/Pending'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeader } from '../ui/SectionHeader'
-import { PresentationCards } from './PresentationCards'
 import { Timeline } from './Timeline'
 import { asset } from '../../lib/assets'
 
@@ -41,11 +40,12 @@ function Portrait() {
   )
 }
 
-export function About() {
+/** Présentation du candidat : portrait, parcours personnel, objectifs et frise chronologique. */
+export function Candidate() {
   return (
-    <section id="a-propos" aria-labelledby="a-propos-title" className="py-28 md:py-36">
+    <section id="candidat" aria-labelledby="candidat-title" className="border-t border-line py-28 md:py-36">
       <div className="container-luxe">
-        <SectionHeader id="a-propos-title" title="À propos" intro={about.lead} />
+        <SectionHeader id="candidat-title" title="Présentation du candidat" intro={about.lead} />
 
         <div className="mt-20 grid gap-16 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-4">
@@ -96,13 +96,6 @@ export function About() {
               </ul>
             </Reveal>
           </div>
-        </div>
-
-        <div id="formation" className="mt-28">
-          <Reveal>
-            <h3 className="display text-[2rem] text-fg sm:text-[2.5rem]">Le diplôme, l’entreprise, l’école</h3>
-          </Reveal>
-          <PresentationCards className="mt-12" />
         </div>
 
         <div className="mt-28">

@@ -1,4 +1,4 @@
-import type { BtsCompetency, BtsDocument, Certification, E6Situation, ProfessionalSituation } from '../types/content'
+import type { BtsCompetency, BtsDocument, ProfessionalSituation } from '../types/content'
 
 /**
  * Référentiel BTS SIO — Bloc 1 « Support et mise à disposition de services informatiques ».
@@ -72,9 +72,10 @@ export const btsCompetencies: BtsCompetency[] = [
 ]
 
 /**
- * Situations professionnelles complémentaires aux fiches projets.
- * Les projets (src/data/projects.ts) apparaissent automatiquement dans le tableau de synthèse.
- * Correspondances indicatives : validez-les avec votre équipe pédagogique.
+ * Situations professionnelles complémentaires aux fiches de réalisation.
+ * Les fiches (src/data/projects.ts) apparaissent automatiquement dans la vue interactive du
+ * tableau de synthèse. Correspondances indicatives : alignez-les sur votre tableau officiel.
+ * « to » : page du portfolio qui détaille la situation (facultatif).
  */
 export const situations: ProfessionalSituation[] = [
   {
@@ -85,6 +86,7 @@ export const situations: ProfessionalSituation[] = [
     description:
       "Prise en charge des demandes et incidents des utilisateurs : diagnostic, résolution, assistance à distance et suivi jusqu'à la clôture.",
     competencies: ['C2', 'C5'],
+    to: '/experience/support-informatique',
     ficheHref: '',
   },
   {
@@ -95,6 +97,7 @@ export const situations: ProfessionalSituation[] = [
     description:
       'Administration et maintenance du parc informatique, gestion des postes utilisateurs Windows, des équipements et des périphériques.',
     competencies: ['C1', 'C2'],
+    to: '/experience/gestion-du-parc',
     ficheHref: '',
   },
   {
@@ -113,48 +116,19 @@ export const situations: ProfessionalSituation[] = [
     setting: 'Formation',
     period: '',
     description:
-      'Veille sur la cybersécurité, la cryptographie, l’intelligence artificielle, les réseaux, le Cloud et le cadre juridique (RGPD, CNIL).',
+      'Veille sur la 5G et l’intelligence artificielle, le RGPD et la CNIL, les cryptomonnaies et la cybersécurité.',
     competencies: ['C6'],
+    to: '/veille',
     ficheHref: '',
   },
 ]
 
 /**
- * Épreuve E6 (option SISR) : deux fiches de situation, l'une « Réseau », l'autre « Système ».
- * Renseignez l'intitulé, la description, la réalisation support et la fiche PDF.
- */
-export const e6Situations: E6Situation[] = [
-  {
-    id: 'e6-reseau',
-    domain: 'Réseau',
-    title: '',
-    description: '',
-    project: undefined,
-    ficheHref: '',
-    hint: "Choisissez une situation réseau réellement menée (ex. : l'atelier Cisco A4, ou une intervention réseau en entreprise).",
-  },
-  {
-    id: 'e6-systeme',
-    domain: 'Système',
-    title: '',
-    description: '',
-    project: undefined,
-    ficheHref: '',
-    hint: "Choisissez une situation système réellement menée (ex. : déploiement Autopilot / Intune, Windows LAPS, ou l'atelier Active Directory A1).",
-  },
-]
-
-/**
- * Documents et preuves. Déposez les fichiers dans public/documents/ puis renseignez « href ».
- * Un document sans « href » n'est pas affiché en production.
+ * Documents justificatifs de l'épreuve E5. Déposez les fichiers dans public/documents/ puis
+ * renseignez « href ». Un document sans « href » n'est pas affiché en production.
+ * (Le tableau de synthèse officiel se renseigne dans src/data/epreuves.ts.)
  */
 export const btsDocuments: BtsDocument[] = [
-  {
-    title: 'Tableau de synthèse des réalisations professionnelles',
-    type: 'Tableau de synthèse',
-    description: 'Version officielle remise pour l’épreuve.',
-    href: '',
-  },
   {
     title: 'Fiches descriptives des réalisations',
     type: 'Fiches descriptives',
@@ -171,31 +145,4 @@ export const btsDocuments: BtsDocument[] = [
     type: 'Preuve',
     href: '',
   },
-]
-
-/**
- * Certifications, MOOC et badges (option EF3) : n'ajoutez que ce qui est réellement obtenu
- * ou en cours de préparation. Pistes du synoptique : NDG Linux, CCNA (Cisco NetAcad),
- * MOOC CNIL (atelier RGPD), MOOC ANSSI (SecNumacadémie), Azure, AWS, badges d'éditeurs.
- *
- * Exemple :
- * {
- *   name: 'SecNumacadémie',
- *   issuer: 'ANSSI',
- *   category: 'mooc',            // 'certification' | 'mooc' | 'badge'
- *   status: 'obtenue',           // 'obtenue' | 'en-preparation'
- *   date: '2026-03',
- *   credentialUrl: '/documents/attestation-secnumacademie.pdf',
- * },
- */
-export const certifications: Certification[] = []
-
-export const certificationSuggestions = [
-  'NDG Linux',
-  'CCNA (Cisco NetAcad)',
-  'MOOC CNIL (RGPD)',
-  'MOOC ANSSI (SecNumacadémie)',
-  'Microsoft Azure',
-  'AWS',
-  "Badges d'éditeurs",
 ]

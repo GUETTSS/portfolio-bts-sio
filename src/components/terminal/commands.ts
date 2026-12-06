@@ -1,4 +1,7 @@
-import { experiences } from '../../data/experience'
+import { ateliers } from '../../data/ateliers'
+import { certifications, certificationStatusLabels, certificationTracks } from '../../data/certifications'
+import { experiences, missions } from '../../data/experience'
+import { navigation } from '../../data/navigation'
 import { projectStatusLabels } from '../../data/projects'
 import { fullName, headlineSentence, site } from '../../data/site'
 import { skillCategories, skillLevels } from '../../data/skills'
@@ -7,6 +10,7 @@ import { asset } from '../../lib/assets'
 import { showPlaceholders } from '../../lib/config'
 import { isFilled } from '../../lib/content'
 import { visibleProjects } from '../../lib/projects'
+import { atelierPath, paths, projectPath } from '../../lib/routes'
 
 /**
  * Commandes du terminal interactif. Toutes les réponses proviennent des fichiers
@@ -40,21 +44,35 @@ interface Command {
   run: (args: string[], context: { history: string[] }) => CommandResult
 }
 
+/** Pages du site : les rubriques du synoptique et les deux épreuves. */
 const routes = [
-  { path: '/', label: 'Accueil' },
-  { path: '/projets', label: 'Réalisations' },
-  { path: '/parcours-bts', label: 'Parcours BTS SIO' },
-  { path: '/veille', label: 'Veille technologique et juridique' },
-]
+  ...navigation.map((group) => ({ path: group.to, label: group.label })),
+  { path: paths.e5, label: 'E5 — Tableau de synthèse' },
+  { path: paths.e6, label: 'E6 — Situations professionnelles' },
+].sort((a, b) => a.path.localeCompare(b.path))
+
+/** Raccourcis de « cd » : codes d'épreuve et anciennes adresses. */
+const routeAliases: Record<string, string> = {
+  e5: paths.e5,
+  e6: paths.e6,
+  projets: paths.experience,
+  realisations: paths.experience,
+  'parcours-bts': paths.epreuves,
+}
 
 const line = (text: string, tone: LineTone = 'default'): OutputLine => ({ text, tone })
 
-function findProject(query: string) {
+/** Fiche désignée par son numéro (Get-Projets), son code d'atelier (A1 à A4) ou son identifiant. */
+function findSheet(query: string): { title: string; to: string } | undefined {
   const q = query.toLowerCase()
-  const professional = visibleProjects.filter((project) => !project.code)
+  const atelier = ateliers.find((item) => item.code.toLowerCase() === q || item.slug === q)
+  if (atelier) return { title: atelier.title, to: atelierPath(atelier.slug) }
   const index = Number.parseInt(q, 10)
-  if (!Number.isNaN(index) && String(index) === q) return professional[index - 1]
-  return visibleProjects.find((project) => project.slug === q || project.code?.toLowerCase() === q)
+  const project =
+    !Number.isNaN(index) && String(index) === q
+      ? visibleProjects[index - 1]
+      : visibleProjects.find((item) => item.slug === q)
+  return project && { title: project.title, to: projectPath(project.slug) }
 }
 
 export const commands: Command[] = [
@@ -117,35 +135,50 @@ export const commands: Command[] = [
   {
     name: 'Get-Projets',
     aliases: ['projets', 'ls-projets'],
-    description: 'Liste des réalisations',
-    run: () => {
-      let index = 0
-      return {
-        lines: [
-          line('Réf.  Réalisation'.padEnd(64) + 'Cadre', 'accent'),
-          ...visibleProjects.map((project) => {
-            const ref = project.code ?? String(++index)
-            const status = project.status ? ` (${projectStatusLabels[project.status].toLowerCase()})` : ''
-            return line(`${ref.padEnd(6)}${project.title.padEnd(58)}${project.setting}${status}`)
-          }),
-          line(''),
-          line('Ouvrir une fiche : Open-Projet <réf.>   (ex. Open-Projet 1)', 'muted'),
-        ],
-      }
-    },
+    description: 'Réalisations en entreprise et personnelles',
+    run: () => ({
+      lines: [
+        line('Réf.  Réalisation'.padEnd(64) + 'Cadre', 'accent'),
+        ...visibleProjects.map((project, index) => {
+          const status = project.status ? ` (${projectStatusLabels[project.status].toLowerCase()})` : ''
+          return line(`${String(index + 1).padEnd(6)}${project.title.padEnd(58)}${project.setting}${status}`)
+        }),
+        line(''),
+        line('Ouvrir une fiche : Open-Projet <réf.>   (ex. Open-Projet 1)', 'muted'),
+        line('Projets d’atelier de la formation : Get-Ateliers', 'muted'),
+      ],
+    }),
+  },
+  {
+    name: 'Get-Ateliers',
+    aliases: ['ateliers'],
+    description: 'Projets d’atelier professionnel (A1 à A4)',
+    run: () => ({
+      lines: [
+        line('Réf.  Atelier professionnel', 'accent'),
+        ...ateliers.map((atelier) => {
+          const status = atelier.status ? `   (${projectStatusLabels[atelier.status].toLowerCase()})` : ''
+          return line(`${atelier.code.padEnd(6)}${atelier.title}${status}`)
+        }),
+        line(''),
+        line('Ouvrir une fiche : Open-Projet <réf.>   (ex. Open-Projet A1)', 'muted'),
+      ],
+    }),
   },
   {
     name: 'Open-Projet',
     aliases: ['open'],
     usage: 'Open-Projet <réf.>',
-    description: 'Ouvre la fiche d’une réalisation',
+    description: 'Ouvre une fiche (réalisation ou atelier)',
     run: (args) => {
-      if (!args[0]) return { lines: [line('Précisez la référence : Open-Projet 1', 'error')] }
-      const project = findProject(args[0])
-      if (!project) return { lines: [line(`Réalisation « ${args[0]} » introuvable. Tapez Get-Projets.`, 'error')] }
+      if (!args[0]) return { lines: [line('Précisez la référence : Open-Projet 1   ou   Open-Projet A1', 'error')] }
+      const sheet = findSheet(args[0])
+      if (!sheet) {
+        return { lines: [line(`Fiche « ${args[0]} » introuvable. Tapez Get-Projets ou Get-Ateliers.`, 'error')] }
+      }
       return {
-        lines: [line(`Ouverture de « ${project.title} »…`, 'success')],
-        action: { type: 'navigate', to: `/projets/${project.slug}` },
+        lines: [line(`Ouverture de « ${sheet.title} »…`, 'success')],
+        action: { type: 'navigate', to: sheet.to },
       }
     },
   },
@@ -162,20 +195,44 @@ export const commands: Command[] = [
           line(domain.title, 'muted'),
           ...domain.items.map((item) => line(`  - ${item}`)),
         ]),
+        line(''),
+        line(`Missions présentées : ${missions.map((mission) => mission.label).join(', ')}.`, 'muted'),
+        line('Ouvrir la rubrique : cd experience', 'muted'),
       ]),
     }),
   },
   {
     name: 'Get-Veille',
     aliases: ['veille'],
-    description: 'Thèmes de veille et articles publiés',
+    description: 'Catégories de veille et articles publiés',
     run: () => ({
       lines: [
         ...veilleCategories.map((category) => {
           const count = veilleArticles.filter((article) => article.category === category.id).length
-          return line(`  ${category.label.padEnd(30)}${count} article${count > 1 ? 's' : ''}`)
+          return line(`  ${category.title.padEnd(36)}${count} article${count > 1 ? 's' : ''}`)
         }),
         ...(veilleArticles.length === 0 ? [line(''), line('Aucun article publié pour le moment.', 'muted')] : []),
+      ],
+    }),
+  },
+  {
+    name: 'Get-Certifications',
+    aliases: ['certifications'],
+    description: 'Certifications et formations (option EF3)',
+    run: () => ({
+      lines: [
+        ...certificationTracks.flatMap((track) => {
+          const mine = certifications.filter((certification) => certification.track === track.id)
+          return [
+            line(track.label, mine.length > 0 ? 'accent' : 'muted'),
+            ...mine.map((certification) =>
+              line(`  ${certification.name.padEnd(44)}${certificationStatusLabels[certification.status]}`),
+            ),
+          ]
+        }),
+        ...(certifications.length === 0
+          ? [line(''), line('Aucune certification déclarée pour le moment.', 'muted')]
+          : []),
       ],
     }),
   },
@@ -234,13 +291,14 @@ export const commands: Command[] = [
     name: 'cd',
     aliases: ['set-location'],
     usage: 'cd <page>',
-    description: 'Ouvre une page (ex. cd projets)',
+    description: 'Ouvre une page (ex. cd epreuves/e5)',
     run: (args) => {
       const target = (args[0] ?? '/')
         .replace(/^\.?\//, '')
         .replace(/\/$/, '')
         .toLowerCase()
-      const route = routes.find((r) => r.path.slice(1) === target || (target === '~' && r.path === '/'))
+      const path = routeAliases[target] ?? (target === '~' ? '/' : `/${target}`)
+      const route = routes.find((r) => r.path === path)
       if (!route) return { lines: [line(`Chemin « ${args[0]} » introuvable. Tapez ls.`, 'error')] }
       return { lines: [line(`→ ${route.label}`, 'success')], action: { type: 'navigate', to: route.path } }
     },

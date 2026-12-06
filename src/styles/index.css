@@ -92,6 +92,9 @@
     color: var(--c-fg);
     font-family: var(--font-sans);
     font-feature-settings: 'ss01', 'cv11';
+    /* Chiffres alignés : en chiffres elzéviriens, le « 1 » de la serif se lit comme un « I »
+       (A1, E5, bloc 1, Situation 1 : les repères du synoptique doivent rester sans équivoque) */
+    font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;

@@ -14,6 +14,15 @@ export function formatDate(iso: string): string {
   return Number.isNaN(date.getTime()) ? iso : dateFormatter.format(date)
 }
 
+const monthFormatter = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' })
+
+/** Formate une date complète (AAAA-MM-JJ) ou réduite au mois (AAAA-MM → « mars 2026 »). */
+export function formatFlexibleDate(value: string): string {
+  if (!/^\d{4}-\d{2}$/.test(value)) return formatDate(value)
+  const date = new Date(`${value}-01T12:00:00`)
+  return Number.isNaN(date.getTime()) ? value : monthFormatter.format(date)
+}
+
 /** Numéro éditorial sur deux chiffres : 1 → « 01 ». */
 export function pad(index: number): string {
   return String(index).padStart(2, '0')

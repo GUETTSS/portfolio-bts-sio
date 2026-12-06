@@ -1,7 +1,6 @@
 import { Download, Menu, SquareTerminal } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
-import { navigation } from '../../data/navigation'
 import { fullName, site } from '../../data/site'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useScrolled } from '../../hooks/useScrolled'
@@ -12,16 +11,14 @@ import { useTour } from '../tour/context'
 import { Monogram } from '../ui/Monogram'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import { MobileMenu } from './MobileMenu'
-import { isNavItemActive } from './navState'
+import { NavMenu } from './NavMenu'
+import { homeSectionIds } from './navState'
 import { asset } from '../../lib/assets'
-
-// « accueil » (Hero) est observé pour qu'aucune rubrique ne soit active en haut de page
-const sectionIds = ['accueil', ...navigation.flatMap((item) => (item.sectionId ? [item.sectionId] : []))]
 
 export function Header() {
   const { pathname, key } = useLocation()
   const scrolled = useScrolled(24)
-  const activeSection = useActiveSection(sectionIds, pathname === '/')
+  const activeSection = useActiveSection(homeSectionIds, pathname === '/')
   // Le menu est associé à la page sur laquelle il a été ouvert :
   // toute navigation (lien, retour arrière) le referme automatiquement.
   const [menuKey, setMenuKey] = useState<string | null>(null)
@@ -45,38 +42,11 @@ export function Header() {
           <Monogram className="h-9 w-auto transition-transform duration-700 ease-luxe group-hover:-translate-y-0.5" />
           <span className="flex flex-col leading-none">
             <span className="font-serif text-[1.35rem] text-fg">{fullName}</span>
-            <span className="mt-1 hidden text-[0.8rem] text-subtle sm:block">Systèmes & réseaux</span>
+            <span className="mt-1 hidden text-[0.8rem] whitespace-nowrap text-subtle sm:block">Systèmes & réseaux</span>
           </span>
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
-          <ul className="flex items-center gap-6 xl:gap-8">
-            {navigation.map((item) => {
-              const active = isNavItemActive(item, pathname, activeSection)
-              return (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    aria-current={active ? 'true' : undefined}
-                    className={cn(
-                      'relative py-2 text-[0.85rem] transition-colors duration-500',
-                      active ? 'text-fg' : 'text-muted hover:text-fg',
-                    )}
-                  >
-                    {item.label}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'absolute inset-x-0 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-700 ease-luxe',
-                        active ? 'scale-x-100' : 'scale-x-0',
-                      )}
-                    />
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
+        <NavMenu activeSection={activeSection} />
 
         <div className="flex items-center gap-2">
           {/* Lanceur du terminal dans l'en-tête : un bouton flottant masquait du contenu */}
@@ -98,7 +68,7 @@ export function Header() {
             <a
               href={asset(site.cv.href)}
               download={site.cv.fileName}
-              className="ml-2 hidden h-10 items-center gap-2 border border-line-strong px-4 text-[0.85rem] text-fg transition-colors duration-500 hover:border-accent hover:text-accent xl:inline-flex"
+              className="ml-2 hidden h-10 items-center gap-2 border border-line-strong px-4 text-[0.85rem] text-fg transition-colors duration-500 hover:border-accent hover:text-accent 2xl:inline-flex"
             >
               <Download aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
               CV
@@ -107,7 +77,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMenuKey(key)}
-            className="inline-flex h-10 items-center gap-3 pl-2 text-fg lg:hidden"
+            className="inline-flex h-10 items-center gap-3 pl-2 text-fg xl:hidden"
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
             aria-controls="menu-mobile"
