@@ -2,7 +2,7 @@
  * Classement des fiches de veille : par catégorie et par date. Fonctions pures (testées
  * directement dans tests/e2e/veille.spec.ts), d'où l'absence de dépendance à Vite.
  */
-import type { VeilleArticle, VeilleCategoryId } from '../types/content'
+import type { VeilleArticle, VeilleCategoryId } from '../types/content.ts'
 
 export type VeilleOrder = 'recent' | 'ancien'
 
@@ -24,7 +24,7 @@ export function groupByYear<T extends Pick<VeilleArticle, 'date'>>(articles: T[]
   for (const article of articles) {
     const year = article.date.slice(0, 4)
     const last = groups.at(-1)
-    if (last?.year === year) last.articles.push(article)
+    if (last && last.year === year) last.articles.push(article)
     else groups.push({ year, articles: [article] })
   }
   return groups

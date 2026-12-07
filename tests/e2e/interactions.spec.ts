@@ -13,7 +13,7 @@ test.describe('Interactions', () => {
   })
 
   test('le tableau de synthèse met en évidence une compétence', async ({ page }) => {
-    await page.goto('/parcours-bts')
+    await page.goto('/epreuves/e5')
     const table = page.locator('table')
     await table.getByRole('button', { name: /^C3/ }).click()
     await expect(table.getByRole('button', { name: /^C3/ })).toHaveAttribute('aria-pressed', 'true')

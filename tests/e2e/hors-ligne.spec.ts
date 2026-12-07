@@ -11,12 +11,15 @@ test.describe('Hors ligne (oral sans réseau)', () => {
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
 
     await context.setOffline(true)
-    await page.goto('/projets/windows-laps')
+    await page.goto('/experience/windows-laps')
     await expect(page.locator('h1')).toContainText('Windows LAPS')
     await page.goto('/presentation')
     await expect(page.getByRole('region', { name: "Visite guidée de l'oral" })).toBeVisible()
     await page.keyboard.press('ArrowRight')
-    await expect(page.locator('main h1')).toContainText('Parcours BTS SIO')
+    await expect(page).toHaveURL(/\/#synoptique$/)
+    await expect(page.locator('#synoptique h2')).toHaveText('Plan du portfolio')
+    await page.goto('/epreuves/e5')
+    await expect(page.locator('main h1')).toHaveText('Tableau de synthèse')
     // Un fichier en cache ouvert directement (document, image) est servi tel quel, pas la page 404
     const file = await page.goto('/favicon.svg')
     expect(file?.headers()['content-type']).toContain('image/svg+xml')

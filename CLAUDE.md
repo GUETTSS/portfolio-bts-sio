@@ -19,13 +19,30 @@
 Ne **jamais inventer** : ni compétence, ni réalisation, ni résultat chiffré, ni
 certification, ni actualité de veille. Une information manquante reste vide dans
 `src/data/` (repère « À compléter » en développement, masquée en production).
+Les rubriques du synoptique restent toujours présentes : une fiche vide affiche en production
+« Fiche en cours de rédaction » et son plan (`EmptyState`, `SheetLayout`), jamais de contenu
+provisoire ; elle est `noIndex` et absente du sitemap.
+
+## Architecture (synoptique de l'établissement — référence)
+
+Six rubriques, dans cet ordre : Accueil (`/` : candidat, BTS SIO, entreprise et rôle, école,
+CV), Épreuves (`/epreuves`, E5 `/epreuves/e5`, E6 `/epreuves/e6/reseau|systeme`), Atelier
+professionnel (`/ateliers/<slug>`, A1 à A4), Veille (`/veille/<catégorie>/<article>`),
+Certifications — EF3 (`/certifications#<groupe>`), Expérience professionnelle
+(`/experience/<mission>[/<fiche>]`). Ne jamais mélanger ateliers (formation) et missions
+(entreprise). Adresses centralisées dans `src/lib/routes.ts` (lu aussi par
+`scripts/postbuild.ts` : imports en `.ts`, pas d'`import.meta.env`) ; menu, plan, pied de
+page, visite et sitemap sont générés depuis `src/data/navigation.ts` et les données.
+Anciennes adresses (`/projets`, `/parcours-bts`) redirigées (`LegacyRedirect`).
 
 ## Projet
 
 - Stack : React 19, TypeScript, Vite, Tailwind CSS 4, Motion (LazyMotion), React Router.
 - Contenu : uniquement dans `src/data/*.ts` (types dans `src/types/content.ts`).
-- Brouillons : `published: false` (projet) et `verified: false` (compétence) sont masqués
-  en production.
+- Brouillons : `published: false` (fiche de réalisation) et `verified: false` (compétence)
+  sont masqués en production.
+- Fiches : gabarit commun `src/components/sheet/SheetLayout.tsx`, sections en blocs
+  (`SheetSection`, rendu par `SectionBlocks`).
 - Chemins de fichiers publics (CV, captures, PDF) : toujours passer par `asset()`
   (`src/lib/assets.ts`), le site étant servi sous `/portfolio-bts-sio/` sur GitHub Pages.
 
@@ -37,7 +54,8 @@ npm run build          # TypeScript + build + sitemap + 404.html
 npm run lint           # oxlint
 npm run format         # Prettier (format:check en CI)
 npm test               # build + tests Playwright (tests/e2e : fonctionnels, mobile, 3D, terminal,
-                       # visite guidée, hors ligne, interactions, accessibilité axe dans les deux thèmes)
+                       # visite guidée, hors ligne, interactions, accessibilité axe dans les deux thèmes,
+                       # synoptique : chaque lien du plan mène à une page et une zone existantes)
 ```
 
 Avant chaque commit : `npm run lint`, `npm run format:check`, puis `npm test` (tous verts).
@@ -52,8 +70,9 @@ et simple à naviguer.
 - L'utilisateur veut **l'univers d'un site web, pas un diaporama** : pas de diapositives.
 - Visite guidée `/presentation` (`src/components/tour/`, `src/pages/TourStartPage.tsx`) : une
   barre flottante parcourt les vraies pages et sections du site dans l'ordre du synoptique de
-  l'enseignant (Accueil, Épreuves E5 / E6, Ateliers, Certifications, Veille 3 à 4 min,
-  Questions). Étapes générées depuis `src/data/` (`steps.ts`) ; rubrique vide = étape omise.
+  l'établissement (Accueil, Épreuves E5 / E6, Atelier professionnel, Veille 3 à 4 min,
+  Certifications, Expérience professionnelle, Questions). Étapes générées depuis `src/data/`
+  (`steps.ts`) ; fiche vide = pas d'étape à elle seule.
   Clavier → / ← (et Page suivante / précédente des télécommandes), T chronomètre (10 min),
   Échap. État conservé dans `sessionStorage` (rechargement sans perte).
 - Toute ancre ciblée par une étape doit exister (test automatisé `visite.spec.ts`).
@@ -87,6 +106,8 @@ tout en restant professionnelle et lisible pour un jury.
 - Typographie (skill `frontend-design`) : pas de numérotation sur ce qui n'est pas une
   séquence, pas de mot isolé en italique dans les titres, pas de sur-titres en capitales,
   pas d'effet de survol sur un élément non cliquable.
+- Chiffres alignés (`lining-nums`, réglé sur `html`) : en chiffres elzéviriens, le « 1 » de la
+  serif se lit comme un « I » (A1, E5, bloc 1).
 - Typographie française : les textes issus des données passent par `fr()` (`src/lib/content.ts` :
   espaces insécables avant `: ; ? ! »`, apostrophe typographique) ; « d’Imad » via `ofName()`.
 

@@ -4,9 +4,9 @@ import { trackErrors } from './helpers.ts'
 const bar = (page: Page) => page.getByRole('region', { name: "Visite guidée de l'oral" })
 
 test.describe("Visite guidée de l'oral (le vrai site, étape par étape)", () => {
-  test('démarrage depuis la page BTS, clavier et télécommande', async ({ page }) => {
+  test('démarrage depuis le plan du portfolio, clavier et télécommande', async ({ page }) => {
     const errors = trackErrors(page)
-    await page.goto('/parcours-bts')
+    await page.goto('/#synoptique')
     await page.getByRole('link', { name: 'Lancer la visite guidée (oral)' }).click()
     await expect(page).toHaveURL(/\/$/)
     await expect(bar(page)).toContainText('Présentation du candidat')
@@ -14,17 +14,17 @@ test.describe("Visite guidée de l'oral (le vrai site, étape par étape)", () =
     await expect(page.getByRole('banner')).toBeVisible()
 
     await page.keyboard.press('ArrowRight')
-    await expect(page).toHaveURL(/\/parcours-bts#synoptique$/)
-    await expect(bar(page)).toContainText('Plan de la présentation')
+    await expect(page).toHaveURL(/\/#synoptique$/)
+    await expect(bar(page)).toContainText('Plan du portfolio')
     await page.keyboard.press('PageDown')
-    await expect(page).toHaveURL(/\/#a-propos$/)
+    await expect(page).toHaveURL(/\/#candidat$/)
     await page.keyboard.press('PageUp')
-    await expect(page).toHaveURL(/\/parcours-bts#synoptique$/)
+    await expect(page).toHaveURL(/\/#synoptique$/)
     // Deux appuis rapprochés (télécommande) : aucun n'est perdu
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press('ArrowRight')
-    await expect(page).toHaveURL(/\/#formation$/)
-    await expect(bar(page)).toContainText('Le BTS SIO')
+    await expect(page).toHaveURL(/\/#competences$/)
+    await expect(bar(page)).toContainText('Compétences techniques')
     expect(errors).toEqual([])
   })
 
@@ -53,7 +53,7 @@ test.describe("Visite guidée de l'oral (le vrai site, étape par étape)", () =
       .getByRole('button', { name: /Afficher la liste des étapes/ })
       .click()
     await page.getByRole('navigation', { name: 'Étapes de la visite' }).getByText('Tableau de synthèse (E5)').click()
-    await expect(page).toHaveURL(/\/parcours-bts#tableau-synthese$/)
+    await expect(page).toHaveURL(/\/epreuves\/e5$/)
 
     await page.keyboard.press('t')
     await expect(bar(page).locator('button[aria-pressed="true"]')).toHaveCount(1)
@@ -71,8 +71,8 @@ test.describe("Visite guidée de l'oral (le vrai site, étape par étape)", () =
     const counter = bar(page).locator('[data-tour-counter]')
     await expect(counter).toHaveText(/^1 \//)
     // Page hors parcours ouverte depuis le menu : l'étape ne change pas
-    await page.getByRole('banner').getByRole('link', { name: 'Réalisations' }).click()
-    await expect(page).toHaveURL(/\/projets$/)
+    await page.getByRole('banner').getByRole('link', { name: 'Épreuves', exact: true }).click()
+    await expect(page).toHaveURL(/\/epreuves$/)
     await expect(counter).toHaveText(/^1 \//)
     await expect(bar(page).getByRole('button', { name: /Revenir à l’étape|Revenir à l'étape/ })).toBeEnabled()
     await page.keyboard.press('ArrowLeft')
@@ -84,12 +84,12 @@ test.describe("Visite guidée de l'oral (le vrai site, étape par étape)", () =
     await page.goto('/presentation', { waitUntil: 'networkidle' })
     const counter = bar(page).locator('[data-tour-counter]')
     await page.keyboard.press('ArrowRight')
-    await expect(page).toHaveURL(/\/parcours-bts#synoptique$/)
+    await expect(page).toHaveURL(/\/#synoptique$/)
     await page.keyboard.press('ArrowRight')
-    await expect(page).toHaveURL(/\/#a-propos$/)
+    await expect(page).toHaveURL(/\/#candidat$/)
     await expect(counter).toHaveText(/^3 \//)
     await page.goBack()
-    await expect(page).toHaveURL(/\/parcours-bts#synoptique$/)
+    await expect(page).toHaveURL(/\/#synoptique$/)
     await expect(counter).toHaveText(/^2 \//)
   })
 

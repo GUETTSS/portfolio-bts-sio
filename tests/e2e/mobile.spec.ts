@@ -15,9 +15,27 @@ test.describe('Mobile', () => {
     await page.keyboard.press('Escape')
     await expect(page.locator('dialog#menu-mobile[open]')).toHaveCount(0)
     await trigger.click()
-    await page.locator('#menu-mobile a', { hasText: 'Veille' }).click()
+    await page.locator('#menu-mobile').getByRole('link', { name: 'Veille', exact: true }).click()
     await expect(page).toHaveURL(/\/veille$/)
     await expect(page.locator('dialog#menu-mobile[open]')).toHaveCount(0)
+  })
+
+  test('menu plein écran : chaque rubrique se déplie sur ses sous-rubriques', async ({ page }) => {
+    await page.goto('/')
+    await page.locator('button[aria-controls="menu-mobile"]').click()
+    const menu = page.locator('#menu-mobile')
+    const toggle = menu.getByRole('button', { name: 'Sous-rubriques : Épreuves' })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await menu.getByRole('link', { name: 'Situation 2 — Système' }).click()
+    await expect(page).toHaveURL(/\/epreuves\/e6\/systeme$/)
+    // Rouvert sur une page de la rubrique : la rubrique courante est dépliée d'emblée
+    await page.locator('button[aria-controls="menu-mobile"]').click()
+    await expect(menu.getByRole('button', { name: 'Sous-rubriques : Épreuves' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
   })
 
   test("pas d'anneau de curseur ni de 3D avant interaction sur écran tactile", async ({ page }) => {
@@ -30,7 +48,19 @@ test.describe('Mobile', () => {
 
 test.describe('Aucun débordement horizontal (360 px)', () => {
   test.use({ viewport: { width: 360, height: 780 } })
-  for (const route of ['/', '/projets', '/projets/windows-laps', '/parcours-bts', '/veille', '/404-test']) {
+  for (const route of [
+    '/',
+    '/epreuves',
+    '/epreuves/e5',
+    '/epreuves/e6/reseau',
+    '/ateliers',
+    '/ateliers/cisco',
+    '/veille',
+    '/certifications',
+    '/experience',
+    '/experience/windows-laps',
+    '/404-test',
+  ]) {
     test(route, async ({ page }) => {
       await page.goto(route)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)

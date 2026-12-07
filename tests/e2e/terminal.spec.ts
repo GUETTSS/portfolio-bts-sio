@@ -16,8 +16,9 @@ test.describe('Terminal interactif', () => {
 
     expect(await run(page, 'whoami')).toContain('BTS SIO')
     expect(await run(page, 'Get-Projets')).toContain('Déploiement automatisé de postes Windows')
-    // Les ateliers en brouillon ne sont pas listés en production
-    expect(await page.locator('[role=log]').innerText()).not.toContain('Projet GLPI')
+    // Projets d'atelier et missions en entreprise restent séparés
+    expect(await run(page, 'Get-Ateliers')).toContain('A2')
+    expect(await run(page, 'Get-Certifications')).toContain('NDG Linux')
     expect(await run(page, 'Get-Competences cloud')).toContain('Microsoft Intune')
     expect(await run(page, 'xyz')).toContain('n’est pas reconnu')
 
@@ -29,8 +30,18 @@ test.describe('Terminal interactif', () => {
     await expect(page.locator('#terminal-input')).toHaveValue('xyz')
 
     await run(page, 'Open-Projet 4')
-    await expect(page).toHaveURL(/\/projets\/windows-laps$/)
+    await expect(page).toHaveURL(/\/experience\/windows-laps$/)
     await expect(page.locator('dialog#terminal[open]')).toHaveCount(0)
+  })
+
+  test('navigation vers une rubrique et un atelier', async ({ page }) => {
+    await page.goto('/')
+    await page.locator('button[aria-controls="terminal"]').click()
+    await run(page, 'cd e5')
+    await expect(page).toHaveURL(/\/epreuves\/e5$/)
+    await page.locator('button[aria-controls="terminal"]').click()
+    await run(page, 'Open-Projet A4')
+    await expect(page).toHaveURL(/\/ateliers\/cisco$/)
   })
 
   test('Échap ferme le terminal', async ({ page }) => {

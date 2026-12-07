@@ -4,10 +4,19 @@ import { useTheme } from './helpers.ts'
 
 const routes = [
   '/',
-  '/projets',
-  '/projets/deploiement-autopilot-intune',
-  '/parcours-bts',
+  '/epreuves',
+  '/epreuves/e5',
+  '/epreuves/e6',
+  '/epreuves/e6/reseau',
+  '/ateliers',
+  '/ateliers/cisco',
   '/veille',
+  '/veille/cybersecurite',
+  '/certifications',
+  '/experience',
+  '/experience/autopilot',
+  '/experience/intune-entra-id',
+  '/experience/microsoft-defender',
   '/presentation',
   '/page-inconnue',
 ]
