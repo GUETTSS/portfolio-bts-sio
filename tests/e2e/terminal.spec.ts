@@ -7,6 +7,10 @@ async function run(page: Page, command: string): Promise<string> {
 }
 
 test.describe('Terminal interactif', () => {
+  // Sans la scène 3D (testée à part) : son chargement sature le processeur de la CI
+  // et retarderait les navigations déclenchées par le terminal
+  test.use({ reducedMotion: 'reduce' })
+
   test('commandes, complétion, historique et navigation', async ({ page }) => {
     await page.goto('/')
     // Le raccourci est actif une fois l'interface montée (bouton du terminal visible dans l'en-tête)

@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('Hors ligne (oral sans réseau)', () => {
+  // Sans la scène 3D (testée à part) : son chargement sature le processeur de la CI
+  test.use({ reducedMotion: 'reduce' })
+
   test('après une première visite, le site et la visite guidée fonctionnent sans réseau', async ({ page, context }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
     // Attente du service worker actif et du contrôle de la page
@@ -15,6 +18,8 @@ test.describe('Hors ligne (oral sans réseau)', () => {
     await expect(page.locator('h1')).toContainText('Windows LAPS')
     await page.goto('/presentation')
     await expect(page.getByRole('region', { name: "Visite guidée de l'oral" })).toBeVisible()
+    // Première étape affichée (accueil) avant de passer à la suivante
+    await expect(page).toHaveURL(/\/$/)
     await page.keyboard.press('ArrowRight')
     await expect(page).toHaveURL(/\/#synoptique$/)
     await expect(page.locator('#synoptique h2')).toHaveText('Plan du portfolio')
