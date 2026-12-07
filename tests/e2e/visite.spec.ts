@@ -4,6 +4,10 @@ import { trackErrors } from './helpers.ts'
 const bar = (page: Page) => page.getByRole('region', { name: "Visite guidée de l'oral" })
 
 test.describe("Visite guidée de l'oral (le vrai site, étape par étape)", () => {
+  // Sans la scène 3D (testée à part) : en rendu logiciel, elle sature le processeur de la CI
+  // et retarde le chargement des pages ouvertes au fil de la visite
+  test.use({ reducedMotion: 'reduce' })
+
   test('démarrage depuis le plan du portfolio, clavier et télécommande', async ({ page }) => {
     const errors = trackErrors(page)
     await page.goto('/#synoptique')
@@ -39,7 +43,10 @@ test.describe("Visite guidée de l'oral (le vrai site, étape par étape)", () =
       await expect(page.locator('main h1')).not.toContainText('nulle part')
       if (step < total) {
         await page.keyboard.press('ArrowRight')
-        await expect(bar(page).locator('[data-tour-counter]')).toHaveText(`${step + 1} / ${total}`)
+        // Page chargée à la demande : délai élargi pour les exécuteurs lents de la CI
+        await expect(bar(page).locator('[data-tour-counter]')).toHaveText(`${step + 1} / ${total}`, {
+          timeout: 15_000,
+        })
       }
     }
     await expect(page).toHaveURL(/\/#contact$/)
