@@ -6,6 +6,7 @@ async function run(page: Page, command: string): Promise<string> {
   return page.locator('[role=log]').innerText()
 }
 
+// Navigation vers une page chargée à la demande : délai élargi pour les exécuteurs lents de la CI
 test.describe('Terminal interactif', () => {
   // Sans la scène 3D (testée à part) : son chargement sature le processeur de la CI
   // et retarderait les navigations déclenchées par le terminal
@@ -34,7 +35,7 @@ test.describe('Terminal interactif', () => {
     await expect(page.locator('#terminal-input')).toHaveValue('xyz')
 
     await run(page, 'Open-Projet 4')
-    await expect(page).toHaveURL(/\/experience\/windows-laps$/)
+    await expect(page).toHaveURL(/\/experience\/windows-laps$/, { timeout: 15_000 })
     await expect(page.locator('dialog#terminal[open]')).toHaveCount(0)
   })
 
@@ -42,10 +43,10 @@ test.describe('Terminal interactif', () => {
     await page.goto('/')
     await page.locator('button[aria-controls="terminal"]').click()
     await run(page, 'cd e5')
-    await expect(page).toHaveURL(/\/epreuves\/e5$/)
+    await expect(page).toHaveURL(/\/epreuves\/e5$/, { timeout: 15_000 })
     await page.locator('button[aria-controls="terminal"]').click()
     await run(page, 'Open-Projet A4')
-    await expect(page).toHaveURL(/\/ateliers\/cisco$/)
+    await expect(page).toHaveURL(/\/ateliers\/cisco$/, { timeout: 15_000 })
   })
 
   test('Échap ferme le terminal', async ({ page }) => {
