@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>CV — Imad Guettouche</title>
+    <style>
+      @font-face {
+        font-family: Cormorant;
+        src: url(../../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2)
+          format('woff2');
+        font-weight: 300 700;
+      }
+      @font-face {
+        font-family: Cormorant;
+        src: url(../../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2)
+          format('woff2');
+        font-weight: 300 700;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: Manrope;
+        src: url(../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2) format('woff2');
+        font-weight: 200 800;
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        font-variant-numeric: lining-nums;
+      }
+      body {
+        font-family: Manrope, sans-serif;
+        color: #211817;
+        font-size: 8pt;
+        line-height: 1.36;
+        width: 210mm;
+        height: 297mm;
+        display: grid;
+        grid-template-columns: 64mm 1fr;
+      }
+      aside {
+        background: #211817;
+        color: #e9dfcf;
+        padding: 11mm 6mm 8mm 8mm;
+      }
+      main {
+        padding: 11mm 9mm 8mm 8mm;
+      }
+      h1 {
+        font-family: Cormorant, serif;
+        font-weight: 500;
+        font-size: 27pt;
+        line-height: 1;
+        letter-spacing: 0.2pt;
+      }
+      .target {
+        margin-top: 2.2mm;
+        font-size: 9.4pt;
+        font-weight: 600;
+        color: #5b2029;
+      }
+      .sub {
+        margin-top: 1mm;
+        color: #5a4a44;
+      }
+      aside h1 {
+        color: #e9dfcf;
+      }
+      h2 {
+        font-family: Cormorant, serif;
+        font-weight: 600;
+        font-size: 13.5pt;
+        margin: 4.2mm 0 1.6mm;
+        padding-bottom: 1mm;
+        border-bottom: 0.5pt solid #b69a70;
+        color: #5b2029;
+      }
+      aside h2 {
+        color: #b69a70;
+        border-color: rgba(182, 154, 112, 0.45);
+      }
+      aside h2:first-of-type {
+        margin-top: 7mm;
+      }
+      aside p,
+      aside li {
+        color: #e9dfcf;
+      }
+      .muted {
+        color: #c9bca8;
+      }
+      ul {
+        list-style: none;
+      }
+      li {
+        position: relative;
+        padding-left: 3.2mm;
+        margin-top: 0.6mm;
+      }
+      li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 1.6mm;
+        width: 1.2mm;
+        height: 1.2mm;
+        background: #b69a70;
+        transform: rotate(45deg);
+      }
+      aside li::before {
+        background: #b69a70;
+      }
+      .skill {
+        margin-top: 2mm;
+      }
+      .skill b {
+        display: block;
+        font-weight: 700;
+        color: #b69a70;
+        font-size: 8.2pt;
+      }
+      .job {
+        margin-top: 2.4mm;
+      }
+      .job:first-of-type {
+        margin-top: 0;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+        align-items: baseline;
+      }
+      .head strong {
+        font-weight: 700;
+        font-size: 9.4pt;
+      }
+      .date {
+        white-space: nowrap;
+        color: #5b2029;
+        font-weight: 600;
+      }
+      .org {
+        color: #5a4a44;
+        font-style: italic;
+        font-family: Cormorant, serif;
+        font-size: 11pt;
+        line-height: 1.2;
+      }
+      .desc {
+        margin-top: 0.8mm;
+        color: #4a3c37;
+      }
+      .label {
+        margin-top: 1.8mm;
+        font-weight: 700;
+        color: #211817;
+      }
+      .contact p {
+        margin-top: 1.2mm;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>Imad<br />Guettouche</h1>
+      <div class="contact" style="margin-top: 5mm">
+        <p><a href="mailto:imad.guettss@gmail.com">imad.guettss@gmail.com</a></p>
+        <p><a href="tel:+33749339400">07 49 33 94 00</a></p>
+        <p>Permis B, véhiculé</p>
+        <p><a href="https://guettss.github.io/portfolio-bts-sio/">guettss.github.io/portfolio-bts-sio</a></p>
+      </div>
+      <h2>Compétences</h2>
+      <p class="muted" style="font-size: 7.8pt">Utilisées en entreprise, sauf mention contraire.</p>
+      <div class="skill">
+        <b>Automatisation &amp; scripting</b>PowerShell (en progression) · n8n (perso) · Bash (formation)
+      </div>
+      <div class="skill"><b>Linux &amp; déploiement</b>Linux Ubuntu, Vercel (perso) · Git / GitHub (formation)</div>
+      <div class="skill">
+        <b>Cloud &amp; Microsoft 365</b>Intune, Windows Autopilot, Entra ID, accès conditionnel, Exchange Online,
+        SharePoint, BitLocker
+      </div>
+      <div class="skill">
+        <b>Systèmes &amp; virtualisation</b>Windows 10/11 · Windows Server 2022 : Active Directory sur VMware
+        (formation)
+      </div>
+      <div class="skill">
+        <b>Réseaux &amp; supervision</b>Alcatel OmniSwitch, OmniVista 2500 · Cisco Packet Tracer (formation)
+      </div>
+      <div class="skill">
+        <b>Outils IT</b>Microsoft Win32 Content Prep Tool, Apple Business Manager, TeamViewer, Copilot Studio · support
+        des applications hôtelières (OPERA Cloud, Simphony)
+      </div>
+      <h2>Langues</h2>
+      <p>Français</p>
+      <p>Anglais : intermédiaire (B1)</p>
+    </aside>
+    <main>
+      <p class="target" style="margin-top: 0">Recherche alternance – Administrateur systèmes / DevOps junior</p>
+      <p class="sub">
+        Bachelor 3<sup>e</sup> année Ingénierie DevOps – ESGI · Rentrée 2027 · Rythme : 1 semaine école / 3 semaines
+        entreprise
+      </p>
+
+      <h2>Profil</h2>
+      <p>
+        Alternant en BTS SIO option SISR au service informatique de l’Hôtel Costes, établissement 5 étoiles emblématique
+        de Paris, je participe depuis 2025 à l’industrialisation du déploiement des postes (Windows Autopilot, Intune,
+        Microsoft 365 100 % cloud) et j’en assure l’administration au quotidien. Je recherche une alternance en Bachelor
+        Ingénierie DevOps pour progresser sur la conteneurisation, le CI/CD et le cloud.
+      </p>
+
+      <h2>Expériences</h2>
+      <div class="job">
+        <div class="head">
+          <strong>Technicien IT – Assistant DSI (alternance)</strong><span class="date">2025 – 2027</span>
+        </div>
+        <p class="org">Hôtel Costes (5 étoiles), Paris 1er</p>
+        <p class="desc">
+          Hôtel de luxe de renommée internationale · 2 bâtiments · parc de plus de 78 postes · Microsoft 365 100 % cloud
+          sur 2 tenants
+        </p>
+        <p class="label">Projet phare : déploiement automatisé des postes avec Windows Autopilot et Intune</p>
+        <ul>
+          <li>
+            Configuration des profils Autopilot et des groupes dynamiques Entra ID, avec retrait des droits
+            administrateur locaux.
+          </li>
+          <li>
+            Mise en production progressive par service : plus de 30 postes déployés avec tests, suivi d’avancement et
+            documentation.
+          </li>
+          <li>
+            Enregistrement des postes par script PowerShell (hash matériel) ; diagnostic des échecs d’enrôlement (ESP,
+            numéro de série absent) et escalade constructeur.
+          </li>
+        </ul>
+        <p class="label">Administration &amp; automatisation</p>
+        <ul>
+          <li>
+            Automatisation : synchronisation automatique d’un enregistreur audio vers SharePoint ; prototype d’assistant
+            IA sous Copilot Studio.
+          </li>
+          <li>
+            Déploiement applicatif : packaging Win32 via Intune (Firefox, Webex, VLC, 7-Zip, TeamViewer, imprimantes
+            avec scripts de détection) ; conformité BitLocker.
+          </li>
+          <li>
+            Supervision &amp; réseau : supervision des switchs Alcatel via OmniVista 2500 ; modèle d’audit technique des
+            chambres (Wi-Fi, switchs, IPTV, VoIP).
+          </li>
+          <li>
+            Microsoft 365 : Exchange Online et SharePoint (boîtes partagées, délégations, groupe dynamique, incidents de
+            messagerie).
+          </li>
+          <li>
+            Support : assistance aux équipes et suivi des tickets prestataires ; cartographie du SI (plus de 20
+            prestataires).
+          </li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="head"><strong>Agent de nuit</strong><span class="date">2025 – 2026</span></div>
+        <p class="org">Hôtel de La Trémoille, Paris 8e</p>
+        <p class="desc">
+          Accueil et prise en charge des clients la nuit (arrivées tardives, demandes, réclamations) ; gestion autonome
+          des imprévus et transmission aux équipes du matin.
+        </p>
+      </div>
+
+      <h2>Projet personnel</h2>
+      <div class="job">
+        <div class="head">
+          <strong>Costes IT Universe · application web interne</strong><span class="date">2026</span>
+        </div>
+        <ul>
+          <li>
+            Application conçue pour l’équipe IT de l’Hôtel Costes : point d’accès central aux outils et informations du
+            service ; développement assisté par IA (Claude Code).
+          </li>
+          <li>
+            Évolutions en cours : module de gestion des tickets basé sur GLPI et outil d’aide à la mise à jour des
+            packages Intune (commandes PowerShell, règles de détection).
+          </li>
+        </ul>
+      </div>
+
+      <h2>Formation</h2>
+      <div class="job">
+        <div class="head">
+          <strong>Bachelor 3<sup>e</sup> année Ingénierie DevOps – en alternance</strong
+          ><span class="date">2027 – 2028</span>
+        </div>
+        <p class="org">ESGI, Paris</p>
+      </div>
+      <div class="job">
+        <div class="head">
+          <strong>BTS SIO option SISR – en alternance</strong><span class="date">2025 – 2027</span>
+        </div>
+        <p class="org">Ingetis, Paris 5e</p>
+        <ul>
+          <li>
+            Labs : Windows Server 2022 et Active Directory sur VMware · Cisco Packet Tracer · gestion AD et Intune en
+            PowerShell.
+          </li>
+          <li>
+            Attestations 2025 : SecNumacadémie (ANSSI) · Atelier RGPD (CNIL) · SensCyber (Cybermalveillance.gouv.fr).
+          </li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="head">
+          <strong>Baccalauréat général – spécialités Mathématiques et SES</strong><span class="date">2024</span>
+        </div>
+        <p class="org">Lycée Eugène Hénaff</p>
+      </div>
+    </main>
+  </body>
+</html>

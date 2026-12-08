@@ -32,10 +32,10 @@ export const site: SiteConfig = {
   },
 
   cv: {
-    // À compléter : déposez votre CV dans public/documents/ puis indiquez son chemin
-    // (ex. '/documents/CV-Imad.pdf'). Vide = boutons CV masqués et étape « CV à jour » omise.
-    href: '',
-    fileName: 'CV-Imad-Technicien-informatique.pdf',
+    // Vide = boutons CV masqués et étape « CV à jour » omise.
+    // PDF généré depuis scripts/cv/cv.html (npm run cv:pdf).
+    href: '/documents/CV-Imad-Guettouche.pdf',
+    fileName: 'CV-Imad-Guettouche.pdf',
   },
 
   availability: {

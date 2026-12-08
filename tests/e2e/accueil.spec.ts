@@ -20,8 +20,13 @@ test.describe('Accueil', () => {
       await expect(page.locator(`#${id}`), id).toHaveCount(1)
     }
     // Sans CV renseigné : un état vide neutre, aucun bouton de téléchargement
-    await expect(page.locator('#cv [data-empty-state]')).toHaveCount(1)
-    await expect(page.locator('a[download]')).toHaveCount(0)
+    await expect(page.locator('#cv [data-empty-state]')).toHaveCount(0)
+    // Le CV est téléchargeable et le fichier existe bien
+    const download = page.locator('#cv a[download]').first()
+    await expect(download).toHaveAttribute('href', /\/documents\/CV-Imad-Guettouche\.pdf$/)
+    const response = await page.request.get((await download.getAttribute('href')) ?? '')
+    expect(response.ok()).toBe(true)
+    expect(response.headers()['content-type']).toContain('pdf')
   })
 
   test('coordonnées : e-mail, téléphone et GitHub', async ({ page }) => {
