@@ -153,14 +153,27 @@ Rythme visé : environ 130 mots par minute. Si je suis en retard, je raccourcis 
 **→ Veille**
 
 > Ma veille est organisée en quatre thèmes : la 5G et l’IA, le RGPD et la CNIL, les
-> cryptomonnaies et la cybersécurité. Chaque article est daté et sourcé.
+> cryptomonnaies et la cybersécurité. Pour chaque thème, j’ai un article daté, avec ses sources
+> officielles : l’IA dans les antennes 5G de Bouygues Telecom, une sanction de la CNIL, la fin de
+> la période de transition MiCA pour les cryptomonnaies, et une alerte du CERT-FR sur OpenSSH.
 >
-> `[Choisir UN article réel et le présenter en 3 temps :]`
-> `[1. Le sujet et la source : « Le [date], [média ou organisme] a publié… »]`
-> `[2. Ce qu’il faut retenir : deux ou trois informations importantes.]`
-> `[3. Mon analyse : en quoi cela concerne mon métier, par exemple à l’hôtel.]`
+> Je vais vous en présenter un.
+
+**→ cliquer sur « Mots de passe stockés en clair »**
+
+> Le 18 novembre 2026, la CNIL a sanctionné une entreprise de 5 millions d’euros.
+> Elle conservait en clair, donc lisibles par n’importe qui, les mots de passe des espaces de
+> ses clients. La CNIL a aussi relevé des identifiants partagés entre plusieurs salariés, et des
+> données de contact conservées depuis plus de dix ans.
 >
-> `[Mes outils de veille : ex. alertes, flux RSS, newsletters — uniquement ceux que j’utilise vraiment.]`
+> Ce que j’en retiens : la sécurité fait partie du RGPD. Une fuite de mots de passe en clair
+> donnerait directement accès aux comptes des clients. Pour un technicien, les règles sont
+> simples : jamais de mot de passe dans un fichier ou un e-mail, un compte personnel par
+> utilisateur plutôt qu’un compte partagé, et supprimer les données dont on n’a plus besoin.
+
+**Si le jury demande un autre article** : ouvrir celui du thème demandé et suivre le même plan
+(sujet et date → ce qu’il faut retenir → mon analyse). Les quatre articles sont résumés en
+annexe, à la fin de ce document.
 
 ## 7. Certifications — 30 s
 
@@ -192,9 +205,74 @@ Rythme visé : environ 130 mots par minute. Si je suis en retard, je raccourcis 
 - **Qu’est-ce qu’un groupe dynamique Entra ID ?** → `[ma définition]`
 - **Comment fonctionne la règle de détection d’une application Win32 ?** → `[ma réponse]`
 - **Quelle compétence du bloc 1 illustre le mieux ce projet ?** → `[d’après mon tableau de synthèse]`
+- **Comment faites-vous votre veille ?** → je m’appuie sur les sources officielles (CNIL, AMF,
+  CERT-FR) et les communiqués des entreprises ; `[mes outils réels : alertes, flux RSS, newsletters…]`
 
 ## Avant l’oral
 
 - Ouvrir le site une première fois avec du réseau : il reste ensuite consultable hors ligne.
 - Tester l’affichage sur l’écran ou le vidéoprojecteur de la salle.
 - Répéter avec un chronomètre au moins deux fois, à voix haute.
+
+---
+
+## Annexe — mes quatre articles de veille en 30 secondes
+
+Pour chaque article : **le sujet**, **les chiffres à retenir**, **mon analyse en une phrase**.
+
+### 5G et IA — 4 décembre 2026
+
+Bouygues Telecom et Ericsson ont mis de l’intelligence artificielle dans les antennes 5G. L’IA
+choisit en temps réel la meilleure façon d’envoyer les données à chaque téléphone.
+
+- Test du 28 septembre au 9 octobre 2026 dans quatre villes au sud de Paris.
+- Débit en hausse de 13 % en moyenne, jusqu’à 21 % par endroits.
+- Simple mise à jour logicielle, sans nouvelle antenne ; déploiement national prévu en 2027.
+
+**Mon analyse** : l’IA peut optimiser une infrastructure existante sans racheter de matériel.
+
+### RGPD et CNIL — 18 novembre 2026
+
+La CNIL a sanctionné une entreprise de 5 millions d’euros pour des mots de passe clients
+stockés en clair.
+
+- Mots de passe en clair, identifiants partagés entre salariés, données gardées plus de 10 ans.
+- Règle de la CNIL : un mot de passe ne doit jamais être stocké en clair.
+
+**Mon analyse** : la sécurité fait partie du RGPD ; pas de mot de passe en clair, pas de compte
+partagé, pas de données conservées sans raison.
+
+### Cryptomonnaies — 6 juillet 2026
+
+Depuis le 1er juillet 2026, seules les plateformes agréées par le règlement européen MiCA
+peuvent proposer leurs services en France.
+
+- Fin de la période de transition entre la loi Pacte (régime français) et MiCA (règlement
+  européen).
+- Exercer sans agrément : jusqu’à deux ans de prison et 30 000 € d’amende.
+- Conseil de l’AMF : vérifier que sa plateforme est sur la liste des prestataires agréés.
+
+**Mon analyse** : les cryptomonnaies ont désormais un cadre européen commun, plus protecteur
+pour les utilisateurs.
+
+### Cybersécurité — 5 novembre 2026
+
+Le CERT-FR (ANSSI) alerte sur une faille d’OpenSSH qui permet, dans certaines configurations
+Linux, de se connecter sans le bon mot de passe.
+
+- Alerte CERTFR-2026-ALE-015 ; versions d’OpenSSH antérieures à 10.6p2.
+- Solution : mettre à jour ; sinon désactiver l’authentification par mot de passe, puis
+  redémarrer sshd.
+
+**Mon analyse** : suivre les alertes du CERT-FR, appliquer vite les correctifs et préférer
+l’authentification par clé SSH.
+
+### Vocabulaire à savoir expliquer
+
+- **RGPD** : règlement européen sur la protection des données personnelles.
+- **CNIL** : autorité française qui contrôle le respect du RGPD et peut sanctionner.
+- **MiCA** : règlement européen qui encadre les cryptomonnaies. **AMF** : le gendarme
+  français des marchés financiers.
+- **CERT-FR** : équipe de l’ANSSI qui publie les alertes de sécurité.
+- **CVE** : identifiant unique d’une faille de sécurité connue.
+- **SSH** : protocole de connexion à distance sécurisée à un serveur.

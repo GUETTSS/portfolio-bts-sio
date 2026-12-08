@@ -39,9 +39,18 @@ test.describe('Contenu', () => {
     ])
   })
 
-  test('veille : quatre thèmes, aucun article inventé', async ({ page }) => {
+  test('veille : quatre thèmes, un article sourcé par thème', async ({ page }) => {
     await page.goto('/veille')
     await expect(page.locator('main h2')).toHaveText(['5G et IA', 'RGPD et CNIL', 'Cryptomonnaies', 'Cybersécurité'])
+    for (const theme of ['5g-ia', 'rgpd-cnil', 'cryptomonnaies', 'cybersecurite']) {
+      await expect(page.locator(`[id="${theme}"] li a`), theme).toHaveCount(1)
+    }
+    await page.getByRole('link', { name: /Mots de passe stockés en clair/ }).click()
+    await expect(page).toHaveURL(/\/veille\/cnil-sanction-mots-de-passe-en-clair$/)
+    for (const heading of ['Résumé', 'Informations importantes', 'Mon analyse', 'Sources']) {
+      await expect(page.getByRole('heading', { name: heading })).toBeVisible()
+    }
+    await expect(page.locator('main a[href^="https://www.cnil.fr/"]').first()).toBeVisible()
   })
 
   test('expérience : cinq missions, un projet personnel et le détail Autopilot', async ({ page }) => {

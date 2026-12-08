@@ -58,7 +58,9 @@ d'`import.meta.env`). Anciennes adresses redirigées (`legacyRedirects`, `NotFou
 - Chemins de fichiers publics (CV, captures, PDF) : toujours passer par `asset()`
   (`src/lib/assets.ts`), le site étant servi sous `/portfolio-bts-sio/` sur GitHub Pages.
 - CV PDF : `npm run cv:pdf` (source `scripts/cv/cv.html` → `public/documents/`).
-- Script de l'oral (10 min) : `docs/script-oral.md`, à garder aligné sur les pages du site.
+- Script de l'oral (10 min) : `docs/script-oral.md`, à garder aligné sur les pages du site ;
+  PDF régénéré par `npm run oral:pdf` (`docs/script-oral.pdf`) après chaque modification.
+- Veille : un article par thème, faits repris uniquement des sources officielles citées.
 
 ## Commandes
 

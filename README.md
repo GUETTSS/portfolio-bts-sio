@@ -10,7 +10,7 @@ Site en ligne : **https://guettss.github.io/portfolio-bts-sio/**
 | Accueil               | `/`               | Qui je suis, le BTS SIO, l'entreprise, l'école, CV, contact |
 | Épreuves              | `/epreuves`       | E5 (tableau de synthèse, C1 à C6) et E6 (Réseau, Système) |
 | Atelier professionnel | `/ateliers`       | A1 Active Directory, A2 GLPI, A3 Cybersécurité, A4 Cisco  |
-| Veille                | `/veille`         | 5G et IA, RGPD et CNIL, Cryptomonnaies, Cybersécurité     |
+| Veille                | `/veille`         | Un article sourcé par thème : 5G et IA, RGPD et CNIL, Cryptomonnaies, Cybersécurité |
 | Certifications        | `/certifications` | Attestations obtenues (ANSSI, CNIL, Cybermalveillance)    |
 | Expérience            | `/experience`     | Hôtel Costes : missions, projet phare Autopilot           |
 
@@ -18,7 +18,8 @@ Les ateliers (formation) et les missions en entreprise sont séparés.
 
 ## Oral (10 minutes)
 
-Le script est dans [`docs/script-oral.md`](docs/script-oral.md) : il suit le menu du site,
+Le script est dans [`docs/script-oral.md`](docs/script-oral.md) (version PDF :
+[`docs/script-oral.pdf`](docs/script-oral.pdf)) : il suit le menu du site,
 de gauche à droite, avec le minutage de chaque partie.
 
 Le site fonctionne **hors ligne** après une première visite (service worker) : l'ouvrir une
@@ -57,6 +58,7 @@ npm run lint
 npm run format
 npm test           # build + tests Playwright
 npm run cv:pdf     # régénère le CV PDF depuis scripts/cv/cv.html
+npm run oral:pdf   # régénère docs/script-oral.pdf depuis docs/script-oral.md
 ```
 
 ## Stack

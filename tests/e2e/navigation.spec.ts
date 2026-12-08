@@ -49,9 +49,15 @@ test.describe('Navigation', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
   })
 
-  test('le sitemap liste les rubriques et les missions', async ({ request }) => {
+  test('le sitemap liste les rubriques, les missions et les articles', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text()
-    for (const path of ['/epreuves', '/certifications', '/experience/autopilot', '/experience/costes-it-universe']) {
+    for (const path of [
+      '/epreuves',
+      '/certifications',
+      '/experience/autopilot',
+      '/experience/costes-it-universe',
+      '/veille/faille-openssh-alerte-cert-fr',
+    ]) {
       expect(sitemap, path).toContain(`portfolio-bts-sio${path}<`)
     }
   })
