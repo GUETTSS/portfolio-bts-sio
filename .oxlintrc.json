@@ -9,13 +9,5 @@
         "allowConstantExport": true
       }
     ]
-  },
-  "overrides": [
-    {
-      "files": ["src/components/three/**"],
-      "rules": {
-        "react/immutability": "off"
-      }
-    }
-  ]
+  }
 }

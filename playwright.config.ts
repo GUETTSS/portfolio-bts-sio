@@ -27,8 +27,6 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1440, height: 900 },
-        // WebGL logiciel : la scène 3D fonctionne aussi sans carte graphique (CI)
-        launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
       },
     },
   ],

@@ -15,7 +15,12 @@ export async function useTheme(page: Page, theme: 'dark' | 'light'): Promise<voi
   await page.addInitScript((value) => localStorage.setItem('portfolio-theme', value), theme)
 }
 
-/** Position verticale d'un élément par rapport au haut de la fenêtre. */
-export function topOf(page: Page, id: string): Promise<number> {
-  return page.evaluate((target) => document.getElementById(target)?.getBoundingClientRect().top ?? -1, id)
-}
+/** Les six rubriques et le titre attendu de chaque page. */
+export const rubriques = [
+  { label: 'Accueil', path: '/', h1: 'Imad Guettouche' },
+  { label: 'Épreuves', path: '/epreuves', h1: 'Épreuves' },
+  { label: 'Atelier professionnel', path: '/ateliers', h1: 'Atelier professionnel' },
+  { label: 'Veille', path: '/veille', h1: 'Veille' },
+  { label: 'Certifications', path: '/certifications', h1: 'Certifications' },
+  { label: 'Expérience', path: '/experience', h1: 'Expérience professionnelle' },
+]

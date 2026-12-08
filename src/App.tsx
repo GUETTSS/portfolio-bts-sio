@@ -1,18 +1,41 @@
-import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
+import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { router } from './router'
+import { Layout } from './components/Layout'
+import { ArticlePage } from './pages/ArticlePage'
+import { AteliersPage } from './pages/AteliersPage'
+import { CertificationsPage } from './pages/CertificationsPage'
+import { EpreuvesPage } from './pages/EpreuvesPage'
+import { ExperiencePage } from './pages/ExperiencePage'
+import { HomePage } from './pages/HomePage'
+import { MissionPage } from './pages/MissionPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { VeillePage } from './pages/VeillePage'
 
-/**
- * Racine de l'application.
- * - LazyMotion : charge uniquement les fonctions d'animation utilisées (bundle allégé).
- * - MotionConfig : respecte la préférence système « réduire les animations ».
- */
+/** Adresse de base (« /portfolio-bts-sio/ » sur GitHub Pages). */
+const basename = import.meta.env.BASE_URL === '/' ? undefined : import.meta.env.BASE_URL
+
+/** Une page par rubrique, plus une page par mission et par article de veille. */
+const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      Component: Layout,
+      children: [
+        { index: true, Component: HomePage },
+        { path: 'epreuves', Component: EpreuvesPage },
+        { path: 'ateliers', Component: AteliersPage },
+        { path: 'veille', Component: VeillePage },
+        { path: 'veille/:slug', Component: ArticlePage },
+        { path: 'certifications', Component: CertificationsPage },
+        { path: 'experience', Component: ExperiencePage },
+        { path: 'experience/:id', Component: MissionPage },
+        { path: '*', Component: NotFoundPage },
+      ],
+    },
+  ],
+  { basename },
+)
+
 export function App() {
-  return (
-    <LazyMotion features={domAnimation} strict>
-      <MotionConfig reducedMotion="user">
-        <RouterProvider router={router} />
-      </MotionConfig>
-    </LazyMotion>
-  )
+  return <RouterProvider router={router} />
 }

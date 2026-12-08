@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto'
 import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { fullName, ofName, site } from '../src/data/site.ts'
+import { fullName, site } from '../src/data/site.ts'
 import { sitemapPaths } from '../src/lib/routes.ts'
 
 const dist = new URL('../dist/', import.meta.url)
@@ -47,10 +47,9 @@ console.log('[postbuild] 404.html créé.')
 // Manifeste d'application : nom issu des données du site
 const manifestUrl = new URL('manifest.webmanifest', dist)
 const manifest = JSON.parse(readFileSync(manifestUrl, 'utf8'))
-manifest.name = `Portfolio ${ofName(fullName)}, BTS SIO SISR`
+manifest.name = `Portfolio d’${fullName}, BTS SIO SISR`
 manifest.short_name = `Portfolio ${site.firstName}`
-manifest.description = `${site.headline}, ${site.specialty.toLowerCase()}. ${site.education}.`
-manifest.shortcuts = [{ name: 'Visite guidée de l’oral', short_name: 'Visite guidée', url: './presentation' }]
+manifest.description = `${site.headline}. ${site.education}.`
 writeFileSync(manifestUrl, `${JSON.stringify(manifest, null, 2)}\n`)
 
 // Service worker : liste des fichiers mis en cache pour le fonctionnement hors ligne

@@ -1,67 +1,44 @@
-import { Link } from 'react-router'
-import { PageHeader } from '../components/layout/PageHeader'
-import { Seo } from '../components/layout/Seo'
-import { ProjectStatus } from '../components/project/ProjectStatus'
-import { SheetIndex } from '../components/sheet/SheetIndex'
-import { Reveal } from '../components/ui/Reveal'
+import { SheetSections } from '../components/SheetSections'
+import { Seo } from '../components/Seo'
+import { PageTitle, Section, Tags } from '../components/ui'
 import { ateliers } from '../data/ateliers'
-import { showPlaceholders } from '../lib/config'
-import { atelierPath, paths } from '../lib/routes'
-import { hasContent } from '../lib/sheet'
+import { fr } from '../lib/content'
 
-/**
- * Atelier professionnel : les quatre projets d'atelier du synoptique (A1 à A4), réalisés en
- * formation. Ils sont volontairement séparés des missions menées en entreprise.
- */
+/** Atelier professionnel : les quatre projets de la formation (A1 à A4), sur une seule page. */
 export function AteliersPage() {
   return (
     <>
       <Seo
         title="Atelier professionnel"
-        path={paths.ateliers}
-        description="Les quatre projets d'atelier professionnel du BTS SIO option SISR : Active Directory, GLPI, cybersécurité et Cisco."
+        description="Les quatre projets d’atelier professionnel du BTS SIO : Active Directory, GLPI, cybersécurité et Cisco."
+        path="/ateliers"
       />
-      <PageHeader
-        crumbs={[{ label: 'Atelier professionnel' }]}
-        kicker="A1 à A4"
+      <PageTitle
         title="Atelier professionnel"
-        intro="Les quatre projets d'atelier réalisés en formation. Chacun dispose de sa page détaillée."
-      />
+        intro="Les quatre projets réalisés en formation, à distinguer des missions menées en entreprise."
+      >
+        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+          {ateliers.map((atelier) => (
+            <li key={atelier.id}>
+              <a href={`#${atelier.id}`} className="text-muted hover:text-accent">
+                {atelier.code} — {atelier.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </PageTitle>
 
-      <div className="container-luxe py-16 md:py-24">
-        <h2 className="sr-only">Les quatre projets</h2>
-        <SheetIndex
-          entries={ateliers.map((atelier) => ({
-            to: atelierPath(atelier.slug),
-            code: atelier.code,
-            icon: atelier.icon,
-            title: atelier.title,
-            description: atelier.tagline,
-            category: atelier.category,
-            meta: 'Formation',
-            status:
-              atelier.status || showPlaceholders ? (
-                <ProjectStatus status={atelier.status} hint={atelier.hints?.status} />
-              ) : hasContent(atelier.sections) ? undefined : (
-                <span className="label-meta">Fiche en cours de rédaction</span>
-              ),
-          }))}
-        />
-
-        <Reveal className="mt-14 max-w-3xl">
-          <p className="border-l border-line-strong pl-4 text-[0.9rem] leading-relaxed text-muted">
-            Ces projets sont ceux de l’atelier professionnel de la formation. Les missions réalisées en entreprise sont
-            présentées séparément, dans la rubrique{' '}
-            <Link
-              to={paths.experience}
-              className="text-fg underline decoration-line-strong underline-offset-4 transition-colors duration-500 hover:text-accent hover:decoration-accent"
-            >
-              Expérience professionnelle
-            </Link>
-            .
-          </p>
-        </Reveal>
-      </div>
+      {ateliers.map((atelier) => (
+        <Section key={atelier.id} id={atelier.id} title={`${atelier.code} — ${atelier.title}`}>
+          <p className="max-w-2xl leading-relaxed text-muted">{fr(atelier.summary)}</p>
+          <div className="mt-4">
+            <Tags items={atelier.technologies} />
+          </div>
+          <div className="mt-8">
+            <SheetSections sections={atelier.sections} />
+          </div>
+        </Section>
+      ))}
     </>
   )
 }

@@ -1,105 +1,81 @@
-import { LockKeyhole } from 'lucide-react'
-import { ExperienceSheet } from '../components/experience/ExperienceSheet'
-import { PageHeader } from '../components/layout/PageHeader'
-import { Seo } from '../components/layout/Seo'
-import { SheetIndex } from '../components/sheet/SheetIndex'
-import { Reveal } from '../components/ui/Reveal'
-import { experiences, missions } from '../data/experience'
-import { site } from '../data/site'
-import { showPlaceholders } from '../lib/config'
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router'
+import { Seo } from '../components/Seo'
+import { Facts, PageTitle, Section, Tags } from '../components/ui'
+import { company, missions } from '../data/experience'
 import { fr } from '../lib/content'
-import { complementaryProjects, missionProjects } from '../lib/experience'
-import { missionPath, paths, projectPath } from '../lib/routes'
-import { hasContent } from '../lib/sheet'
+import { missionPath } from '../lib/routes'
 import type { Mission } from '../types/content'
 
-/** Une mission sans fiche, sans activité et sans section rédigée est encore à décrire. */
-function isBlank(mission: Mission): boolean {
-  return missionProjects(mission).length === 0 && mission.activities.length === 0 && !hasContent(mission.sections)
+function MissionCard({ mission }: { mission: Mission }) {
+  return (
+    <li>
+      <Link
+        to={missionPath(mission.id)}
+        className="group flex h-full flex-col border border-line p-6 transition-colors hover:border-line-strong"
+      >
+        <h3 className="display text-2xl text-fg group-hover:text-accent">{mission.title}</h3>
+        <p className="mt-3 flex-1 leading-relaxed text-muted">{fr(mission.summary)}</p>
+        <span className="mt-5 inline-flex items-center gap-2 text-[0.9rem] text-accent">
+          Voir la mission
+          <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.5} />
+        </span>
+      </Link>
+    </li>
+  )
 }
 
-/**
- * Expérience professionnelle : les missions menées en entreprise, volontairement séparées des
- * projets d'atelier de la formation (rubrique « Atelier professionnel »).
- */
+/** Expérience professionnelle : l'alternance à l'Hôtel Costes et ses missions. */
 export function ExperiencePage() {
-  const company = experiences[0].company
+  const work = missions.filter((mission) => !mission.personal)
+  const personal = missions.filter((mission) => mission.personal)
 
   return (
     <>
       <Seo
         title="Expérience professionnelle"
-        path={paths.experience}
-        description={`Missions menées en alternance (${company}) : Windows Autopilot, Microsoft Intune et Entra ID, Windows LAPS, Microsoft Defender, gestion du parc et support informatique.`}
+        description="Alternance à l’Hôtel Costes : déploiement Autopilot et Intune, Microsoft 365, automatisation, réseau et support."
+        path="/experience"
       />
-      <PageHeader
-        crumbs={[{ label: 'Expérience professionnelle' }]}
-        kicker="En entreprise"
-        title="Expérience professionnelle"
-        intro="Mes missions en alternance, au cœur d'un établissement hôtelier haut de gamme. Elles sont distinctes des projets d'atelier réalisés en formation."
-      />
+      <PageTitle title="Expérience professionnelle" intro={company.summary} />
 
-      <div className="container-luxe py-16 md:py-24">
-        <div className="space-y-10">
-          {experiences.map((experience) => (
-            <Reveal key={experience.id}>
-              <ExperienceSheet experience={experience} />
-            </Reveal>
-          ))}
-        </div>
-
-        <section id="missions" aria-labelledby="missions-title" className="mt-24 md:mt-32">
-          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="missions-title" className="display text-[2.2rem] text-fg sm:text-5xl">
-              Missions
-            </h2>
-            <span className="label-meta">{company}, en alternance</span>
-          </Reveal>
-          <SheetIndex
-            entries={missions.map((mission) => ({
-              to: missionPath(mission.id),
-              icon: mission.icon,
-              title: mission.title,
-              subtitle: mission.subtitle,
-              description: mission.summary,
-              category: mission.technologies.slice(0, 2).join(', '),
-              meta: isBlank(mission) && !showPlaceholders ? 'Fiche en cours de rédaction' : undefined,
-            }))}
-          />
-        </section>
-
-        {complementaryProjects.length > 0 && (
-          <section aria-labelledby="complementaires-title" className="mt-24 md:mt-32">
-            <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
-              <h2 id="complementaires-title" className="display text-[2.2rem] text-fg sm:text-5xl">
-                Réalisations complémentaires
-              </h2>
-              <span className="label-meta">Hors des six missions</span>
-            </Reveal>
-            <SheetIndex
-              entries={complementaryProjects.map((project) => ({
-                to: projectPath(project.slug),
-                icon: project.icon,
-                title: project.title,
-                subtitle: project.subtitle,
-                description: project.tagline,
-                category: project.category,
-                meta: project.setting,
-              }))}
+      <Section id="poste" title={`${company.role}, ${company.name}`}>
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+          <div className="border border-line p-6">
+            <Facts
+              facts={[
+                { label: 'Contrat', value: company.contract },
+                { label: 'Lieu', value: company.location },
+                { label: 'Période', value: company.period },
+              ]}
             />
-          </section>
-        )}
-
-        <Reveal className="mt-20">
-          <div className="flex gap-5 border border-line bg-surface p-6 sm:p-8">
-            <LockKeyhole aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.25} />
-            <div>
-              <p className="eyebrow">Confidentialité</p>
-              <p className="mt-2 max-w-3xl text-[0.88rem] leading-relaxed text-muted">{fr(site.confidentiality)}</p>
+          </div>
+          <div>
+            <h3 className="label-meta">Environnement technique</h3>
+            <div className="mt-3">
+              <Tags items={company.environment} />
             </div>
           </div>
-        </Reveal>
-      </div>
+        </div>
+      </Section>
+
+      <Section id="missions" title="Mes missions">
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {work.map((mission) => (
+            <MissionCard key={mission.id} mission={mission} />
+          ))}
+        </ul>
+      </Section>
+
+      {personal.length > 0 && (
+        <Section id="projet-personnel" title="Projet personnel">
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {personal.map((mission) => (
+              <MissionCard key={mission.id} mission={mission} />
+            ))}
+          </ul>
+        </Section>
+      )}
     </>
   )
 }
