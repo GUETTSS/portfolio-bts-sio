@@ -24,6 +24,17 @@ test.describe('Accueil', () => {
     await expect(page.locator('a[download]')).toHaveCount(0)
   })
 
+  test('coordonnées : e-mail, téléphone et GitHub', async ({ page }) => {
+    await page.goto('/#contact')
+    const contact = page.locator('#contact')
+    await expect(contact.locator('a[href="mailto:imad.guettss@gmail.com"]')).toHaveCount(1)
+    const phone = contact.locator('a[href="tel:+33749339400"]')
+    await expect(phone).toContainText('07 49 33 94 00')
+    await expect(phone).not.toHaveAttribute('target', /.+/)
+    await expect(contact.locator('a[href="https://github.com/GUETTSS"]')).toHaveAttribute('target', '_blank')
+    await expect(page.getByRole('contentinfo').locator('a[href="tel:+33749339400"]')).toHaveCount(1)
+  })
+
   test('le bouton « Haut de page » n’est recouvert par aucun élément flottant', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/experience/windows-laps', { waitUntil: 'networkidle' })

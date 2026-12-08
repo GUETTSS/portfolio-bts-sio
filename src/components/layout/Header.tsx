@@ -41,7 +41,11 @@ export function Header() {
         <Link to="/" className="group flex items-center gap-3" aria-label={`${fullName} — accueil`}>
           <Monogram className="h-9 w-auto transition-transform duration-700 ease-luxe group-hover:-translate-y-0.5" />
           <span className="flex flex-col leading-none">
-            <span className="font-serif text-[1.35rem] text-fg">{fullName}</span>
+            {/* Prénom seul sur petit écran : le nom complet tiendrait sur deux lignes */}
+            <span className="font-serif text-[1.35rem] whitespace-nowrap text-fg">
+              <span className="sm:hidden">{site.firstName}</span>
+              <span className="hidden sm:inline">{fullName}</span>
+            </span>
             <span className="mt-1 hidden text-[0.8rem] whitespace-nowrap text-subtle sm:block">Systèmes & réseaux</span>
           </span>
         </Link>

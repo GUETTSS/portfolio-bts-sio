@@ -43,3 +43,9 @@ export function fr(text: string): string {
     .replace(/« /g, '« ')
     .replace(/(\p{L})'(\p{L})/gu, '$1’$2')
 }
+
+/** Lien d'appel à partir d'un numéro affiché : « 07 00 00 00 00 » → « tel:+33700000000 ». */
+export function telHref(phone: string): string {
+  const digits = phone.replace(/[^\d+]/g, '')
+  return digits.startsWith('0') ? `tel:+33${digits.slice(1)}` : `tel:${digits}`
+}

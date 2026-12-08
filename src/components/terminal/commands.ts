@@ -243,6 +243,7 @@ export const commands: Command[] = [
     run: () => {
       const entries = [
         ['E-mail', site.contact.email],
+        ['Téléphone', site.contact.phone],
         ['LinkedIn', site.contact.linkedin],
         ['GitHub', site.contact.github],
       ].filter(([, value]) => isFilled(value))

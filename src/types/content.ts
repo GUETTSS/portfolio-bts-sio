@@ -65,6 +65,8 @@ export interface SiteConfig {
   url: string
   contact: {
     email: string
+    /** Numéro affiché tel quel (ex. « 07 00 00 00 00 ») ; vide = masqué. */
+    phone: string
     linkedin: string
     github: string
   }

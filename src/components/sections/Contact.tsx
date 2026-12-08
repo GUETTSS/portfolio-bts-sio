@@ -1,8 +1,8 @@
-import { ArrowUpRight, Check, Copy, Download, MapPin } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Download, MapPin, Phone } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { headlineSentence, site } from '../../data/site'
 import { showPlaceholders } from '../../lib/config'
-import { isFilled } from '../../lib/content'
+import { isFilled, telHref } from '../../lib/content'
 import { ContactForm } from '../contact/ContactForm'
 import { AvailabilityBadge } from '../ui/AvailabilityBadge'
 import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons'
@@ -54,10 +54,16 @@ function CopyEmailButton({ email }: { email: string }) {
 }
 
 export function Contact() {
-  const { email, linkedin, github } = site.contact
+  const { email, phone, linkedin, github } = site.contact
   const formEnabled = site.contactForm.enabled && isFilled(site.contactForm.endpoint)
 
   const channels: Channel[] = [
+    {
+      label: 'Téléphone',
+      value: phone,
+      href: isFilled(phone) ? telHref(phone) : '',
+      icon: <Phone aria-hidden="true" className="size-4" strokeWidth={1.25} />,
+    },
     { label: 'LinkedIn', value: prettyUrl(linkedin), href: linkedin, icon: <LinkedinIcon className="size-4" /> },
     { label: 'GitHub', value: prettyUrl(github), href: github, icon: <GithubIcon className="size-4" /> },
     {
@@ -115,9 +121,8 @@ export function Contact() {
                       <li key={channel.label} className="border-b border-line">
                         <a
                           href={channel.href}
-                          {...(channel.download
-                            ? { download: channel.download }
-                            : { target: '_blank', rel: 'noopener noreferrer' })}
+                          {...(channel.download ? { download: channel.download } : {})}
+                          {...(channel.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                           className="group flex items-center justify-between gap-6 py-5"
                         >
                           <span className="flex items-center gap-4 text-fg">
@@ -126,8 +131,8 @@ export function Contact() {
                           </span>
                           <span className="flex min-w-0 items-center gap-3 text-[0.85rem] text-subtle transition-colors duration-500 group-hover:text-fg">
                             <span className="truncate">{channel.value}</span>
-                            {/* Flèche ↗ seulement pour les liens externes (nouvel onglet), pas pour le téléchargement */}
-                            {!channel.download && (
+                            {/* Flèche ↗ seulement pour les liens externes (nouvel onglet) */}
+                            {channel.href.startsWith('http') && (
                               <>
                                 <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.25} />
                                 <span className="sr-only">(nouvel onglet)</span>

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { navigation, secondaryLinks } from '../../data/navigation'
 import { fullName, headlineSentence, site } from '../../data/site'
 import { showPlaceholders } from '../../lib/config'
-import { fr, isFilled } from '../../lib/content'
+import { fr, isFilled, telHref } from '../../lib/content'
 import type { NavGroup, NavLink } from '../../types/content'
 import { Monogram } from '../ui/Monogram'
 import { Ornament } from '../ui/Ornament'
@@ -41,6 +41,10 @@ function SitemapLinks({ links, group, nested = false }: { links: NavLink[]; grou
 export function Footer() {
   const contactLinks = [
     { label: 'E-mail', href: isFilled(site.contact.email) ? `mailto:${site.contact.email}` : '' },
+    {
+      label: 'Téléphone',
+      href: isFilled(site.contact.phone) ? telHref(site.contact.phone) : '',
+    },
     { label: 'LinkedIn', href: site.contact.linkedin },
     { label: 'GitHub', href: site.contact.github },
     { label: 'CV (PDF)', href: asset(site.cv.href), download: site.cv.fileName },

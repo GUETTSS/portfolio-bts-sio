@@ -23,10 +23,12 @@ export const site: SiteConfig = {
   url: 'https://guettss.github.io/portfolio-bts-sio',
 
   contact: {
-    // À compléter : laissez vide pour masquer le lien correspondant.
-    email: '',
+    // Publiés avec l'accord d'Imad. Laissez vide pour masquer le lien correspondant.
+    email: 'imad.guettss@gmail.com',
+    phone: '07 49 33 94 00',
+    // À compléter : adresse du profil LinkedIn.
     linkedin: '',
-    github: '',
+    github: 'https://github.com/GUETTSS',
   },
 
   cv: {
