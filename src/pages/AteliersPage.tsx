@@ -4,18 +4,18 @@ import { PageTitle, Section, Tags } from '../components/ui'
 import { ateliers } from '../data/ateliers'
 import { fr } from '../lib/content'
 
-/** Atelier professionnel : les quatre projets de la formation (A1 à A4), sur une seule page. */
+/** Atelier professionnel : les projets de la formation publiés dans src/data/ateliers.ts, sur une seule page. */
 export function AteliersPage() {
   return (
     <>
       <Seo
         title="Atelier professionnel"
-        description="Les quatre projets d’atelier professionnel du BTS SIO : Active Directory, GLPI, cybersécurité et Cisco."
+        description="Les projets d’atelier professionnel du BTS SIO : Active Directory, GLPI et cybersécurité."
         path="/ateliers"
       />
       <PageTitle
         title="Atelier professionnel"
-        intro="Les quatre projets réalisés en formation, à distinguer des missions menées en entreprise."
+        intro="Les projets réalisés en formation, à distinguer des missions menées en entreprise."
       >
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
           {ateliers.map((atelier) => (

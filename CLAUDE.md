@@ -40,7 +40,7 @@ Six rubriques, dans cet ordre, une page chacune :
 | --------------------- | ---------------------------- | ----------------------------- |
 | Accueil               | `/`                          | `site.ts`, `about.ts`, `presentation.ts` |
 | Épreuves (E5, E6)     | `/epreuves` (`#e5`, `#e6`)   | `epreuves.ts`, `bts.ts`       |
-| Atelier professionnel | `/ateliers` (`#a1` à `#a4`)  | `ateliers.ts`                 |
+| Atelier professionnel | `/ateliers` (`#a1` à `#a3`)  | `ateliers.ts`                 |
 | Veille                | `/veille`, `/veille/<article>` | `veille.ts`                 |
 | Certifications        | `/certifications`            | `certifications.ts`           |
 | Expérience            | `/experience`, `/experience/<mission>` | `experience.ts`     |
@@ -63,7 +63,8 @@ d'`import.meta.env`). Anciennes adresses redirigées (`legacyRedirects`, `NotFou
 - Veille : un article par thème, faits repris uniquement des sources officielles citées.
 - E6 : Réseau = compte rendu de TP du 23/09/2026 (services réseau Windows Server, captures dans
   `public/images/e6/reseau/`) ; Système = projet Autopilot (CV). Ateliers : faits du CV, de la
-  veille et du fichier Packet Tracer du 02/06/2026 (A4, schéma `public/images/ateliers/a4/`) ;
+  veille et du fichier Packet Tracer du 02/06/2026 (A4, schéma `public/images/ateliers/a4/`). A4 Cisco retiré
+  du site pour l'instant à la demande de l'utilisateur (`ateliersEnAttente`) ;
   aucun compte rendu de TP reçu pour A1 à A3.
 
 ## Commandes

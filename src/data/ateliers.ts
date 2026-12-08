@@ -97,6 +97,13 @@ export const ateliers: Atelier[] = [
       },
     ],
   },
+]
+
+/**
+ * Ateliers retirés du site pour l'instant (demande de l'utilisateur). Pour en republier un,
+ * le replacer dans « ateliers » ci-dessus. Le schéma A4 reste dans public/images/ateliers/a4/.
+ */
+export const ateliersEnAttente: Atelier[] = [
   {
     id: 'a4',
     code: 'A4',

@@ -98,11 +98,10 @@ Rythme visé : environ 130 mots par minute. Si je suis en retard, je raccourcis 
 
 **→ Atelier professionnel**
 
-> En formation, j’ai quatre ateliers, présentés sur cette page :
+> En formation, j’ai trois ateliers, présentés sur cette page :
 > A1, Active Directory, sur Windows Server 2022 virtualisé sous VMware, administré en PowerShell ;
 > A2, GLPI, pour la gestion de parc et les tickets d’assistance ;
-> A3, la cybersécurité, avec trois attestations de l’ANSSI, de la CNIL et de Cybermalveillance ;
-> et A4, Cisco : par exemple ce TP sous Packet Tracer, avec trois routeurs et cinq commutateurs.
+> et A3, la cybersécurité, avec trois attestations de l’ANSSI, de la CNIL et de Cybermalveillance.
 >
 > Ces ateliers sont des projets de formation, à ne pas confondre avec mes missions en
 > entreprise, que je vous présente maintenant.

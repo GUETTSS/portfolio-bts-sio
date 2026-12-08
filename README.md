@@ -9,7 +9,7 @@ Site en ligne : **https://guettss.github.io/portfolio-bts-sio/**
 | --------------------- | ----------------- | --------------------------------------------------------- |
 | Accueil               | `/`               | Qui je suis, le BTS SIO, l'entreprise, l'école, CV, contact |
 | Épreuves              | `/epreuves`       | E5 (tableau de synthèse, C1 à C6) et E6 (Réseau, Système) |
-| Atelier professionnel | `/ateliers`       | A1 Active Directory, A2 GLPI, A3 Cybersécurité, A4 Cisco  |
+| Atelier professionnel | `/ateliers`       | A1 Active Directory, A2 GLPI, A3 Cybersécurité (A4 Cisco retiré pour l'instant) |
 | Veille                | `/veille`         | Un article sourcé par thème : 5G et IA, RGPD et CNIL, Cryptomonnaies, Cybersécurité |
 | Certifications        | `/certifications` | Attestations obtenues (ANSSI, CNIL, Cybermalveillance)    |
 | Expérience            | `/experience`     | Hôtel Costes : missions, projet phare Autopilot           |
@@ -36,7 +36,7 @@ Tout le contenu est dans `src/data/` ; aucun composant à toucher.
 | `presentation.ts`   | Blocs « BTS SIO », « Entreprise », « École »             |
 | `bts.ts`            | Compétences C1 à C6                                      |
 | `epreuves.ts`       | Tableau de synthèse (PDF) et situations E6               |
-| `ateliers.ts`       | Ateliers A1 à A4                                         |
+| `ateliers.ts`       | Ateliers publiés, et ceux retirés pour l'instant (`ateliersEnAttente`) |
 | `veille.ts`         | Thèmes et articles de veille (datés, sourcés)            |
 | `certifications.ts` | Certifications obtenues uniquement                       |
 | `experience.ts`     | Entreprise, missions et projet personnel                 |

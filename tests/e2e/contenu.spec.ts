@@ -29,14 +29,9 @@ test.describe('Contenu', () => {
     await expect(page.locator('#e6 [data-empty-state]')).toHaveCount(0)
   })
 
-  test('atelier professionnel : A1 à A4 sur une page', async ({ page }) => {
+  test('atelier professionnel : A1 à A3 sur une page (A4 retiré pour l’instant)', async ({ page }) => {
     await page.goto('/ateliers')
-    await expect(page.locator('main h2')).toHaveText([
-      'A1 — Active Directory',
-      'A2 — GLPI',
-      'A3 — Cybersécurité',
-      'A4 — Cisco',
-    ])
+    await expect(page.locator('main h2')).toHaveText(['A1 — Active Directory', 'A2 — GLPI', 'A3 — Cybersécurité'])
   })
 
   test('E6 : deux situations renseignées, captures affichées', async ({ page }) => {
@@ -51,12 +46,10 @@ test.describe('Contenu', () => {
     }
   })
 
-  test('ateliers : quatre fiches renseignées, schéma Cisco affiché', async ({ page }) => {
+  test('ateliers : fiches renseignées, pas d’atelier Cisco', async ({ page }) => {
     await page.goto('/ateliers')
     await expect(page.locator('main [data-empty-state]')).toHaveCount(0)
-    const schema = page.locator('#a4 img')
-    await schema.scrollIntoViewIfNeeded()
-    await expect.poll(() => schema.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+    await expect(page.locator('#a4')).toHaveCount(0)
   })
 
   test('veille : quatre thèmes, un article sourcé par thème', async ({ page }) => {
