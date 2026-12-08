@@ -239,9 +239,13 @@ j’explique comment je chercherais.
   enregistré dans Intune. Au premier démarrage connecté à Internet, Windows interroge le
   service Autopilot, qui le reconnaît et affiche directement la connexion au compte de
   l’entreprise.
-- **Que font les 3 commandes ?** → Set-ExecutionPolicy autorise les scripts, seulement pour la
-  fenêtre ouverte ; Install-Script télécharge le script officiel Get-WindowsAutopilotInfo ;
-  Get-WindowsAutopilotInfo -Online envoie le hash matériel dans Intune.
+- **Que font les 3 commandes ?** → Set-ExecutionPolicy Bypass autorise les scripts, seulement
+  pour la fenêtre ouverte ; Install-Script télécharge le script officiel
+  Get-WindowsAutopilotInfo ; Get-WindowsAutopilotInfo -Online envoie le hash matériel dans
+  Intune.
+- **Bypass, ce n’est pas dangereux ?** → Non, grâce à -Scope Process : le blocage des scripts
+  n’est levé que dans cette fenêtre PowerShell. Dès qu’on la ferme, la sécurité normale
+  revient. Et le script vient de la source officielle de Microsoft, la PowerShell Gallery.
 - **Comment lancer les commandes sur un poste neuf ?** → À l’écran d’installation de Windows,
   Maj + F10 ouvre une invite de commandes ; on tape « powershell » puis les 3 commandes.
 - **C’est quoi l’ESP ?** → La page d’état d’inscription : l’écran qui s’affiche pendant la

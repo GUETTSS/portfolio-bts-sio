@@ -233,11 +233,11 @@ export const e6Situations: E6Situation[] = [
       {
         title: 'Les 3 commandes d’enregistrement',
         text: ['Dans PowerShell, en administrateur, sur le poste à enregistrer :'],
-        code: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+        code: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 Install-Script -Name Get-WindowsAutopilotInfo -Force
 Get-WindowsAutopilotInfo -Online`,
         items: [
-          'Set-ExecutionPolicy : autorise l’exécution de scripts, seulement pour cette fenêtre PowerShell (-Scope Process). Rien n’est modifié durablement sur le poste.',
+          'Set-ExecutionPolicy Bypass : lève le blocage des scripts, seulement pour cette fenêtre PowerShell (-Scope Process). Dès qu’on la ferme, la sécurité normale revient : rien n’est modifié durablement sur le poste.',
           'Install-Script : télécharge le script officiel Get-WindowsAutopilotInfo depuis la PowerShell Gallery.',
           'Get-WindowsAutopilotInfo -Online : lit le hash matériel du poste et l’envoie directement dans Intune, après connexion avec un compte administrateur.',
         ],
