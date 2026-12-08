@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1484 584" font-family="Manrope, Arial, sans-serif" role="img" aria-label="Topologie du TP Cisco Packet Tracer du 2 juin 2026">
+<rect width="100%" height="100%" fill="#F6F1E8"/>
+<line x1="70" y1="319" x2="232" y2="311" stroke="#8a6d43" stroke-width="2"/>
+<line x1="70" y1="504" x2="230" y2="504" stroke="#8a6d43" stroke-width="2"/>
+<line x1="579" y1="309" x2="750" y2="306" stroke="#8a6d43" stroke-width="2"/>
+<line x1="586" y1="496" x2="748" y2="495" stroke="#8a6d43" stroke-width="2"/>
+<line x1="1065" y1="310" x2="1224" y2="306" stroke="#8a6d43" stroke-width="2"/>
+<line x1="396" y1="315" x2="232" y2="311" stroke="#8a6d43" stroke-width="2"/>
+<line x1="401" y1="504" x2="230" y2="504" stroke="#8a6d43" stroke-width="2"/>
+<line x1="891" y1="304" x2="750" y2="306" stroke="#8a6d43" stroke-width="2"/>
+<line x1="908" y1="494" x2="748" y2="495" stroke="#8a6d43" stroke-width="2"/>
+<line x1="1410" y1="305" x2="1224" y2="306" stroke="#8a6d43" stroke-width="2"/>
+<line x1="232" y1="311" x2="230" y2="504" stroke="#8a6d43" stroke-width="2"/>
+<line x1="750" y1="306" x2="748" y2="495" stroke="#8a6d43" stroke-width="2"/>
+<line x1="232" y1="90" x2="232" y2="311" stroke="#8a6d43" stroke-width="2"/>
+<line x1="750" y1="92" x2="750" y2="306" stroke="#8a6d43" stroke-width="2"/>
+<line x1="1226" y1="100" x2="1224" y2="306" stroke="#8a6d43" stroke-width="2"/>
+<line x1="232" y1="90" x2="750" y2="92" stroke="#5B2029" stroke-width="4"/>
+<line x1="750" y1="92" x2="1226" y2="100" stroke="#5B2029" stroke-width="4"/>
+<line x1="1414" y1="384" x2="1224" y2="306" stroke="#8a6d43" stroke-width="2"/>
+<line x1="352" y1="389" x2="232" y2="311" stroke="#8a6d43" stroke-width="2"/>
+<circle cx="232" cy="90" r="26" fill="#5B2029"/>
+<text x="232" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">R</text>
+<text x="232" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#211817">Router0</text>
+<text x="232" y="136" text-anchor="middle" font-size="12" fill="#211817">Cisco 2621XM</text>
+<circle cx="750" cy="92" r="26" fill="#5B2029"/>
+<text x="750" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">R</text>
+<text x="750" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#211817">Router1</text>
+<text x="750" y="138" text-anchor="middle" font-size="12" fill="#211817">Cisco 2621XM</text>
+<circle cx="1226" cy="100" r="26" fill="#5B2029"/>
+<text x="1226" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">R</text>
+<text x="1226" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#211817">Router2</text>
+<text x="1226" y="146" text-anchor="middle" font-size="12" fill="#211817">Cisco 2621XM</text>
+<rect x="198" y="295" width="68" height="32" rx="4" fill="#211817"/>
+<text x="232" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">SW</text>
+<text x="232" y="345" text-anchor="middle" font-size="13" font-weight="700" fill="#211817">Switch0</text>
+<rect x="196" y="488" width="68" height="32" rx="4" fill="#211817"/>
+<text x="230" y="509" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">SW</text>
+<text x="230" y="538" text-anchor="middle" font-size="13" font-weight="700" fill="#211817">Switch1</text>
+<rect x="716" y="290" width="68" height="32" rx="4" fill="#211817"/>
+<text x="750" y="311" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">SW</text>
+<text x="750" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#211817">Switch2</text>
+<rect x="714" y="479" width="68" height="32" rx="4" fill="#211817"/>
+<text x="748" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">SW</text>
+<text x="748" y="529" text-anchor="middle" font-size="13" font-weight="700" fill="#211817">Switch3</text>
+<rect x="1190" y="290" width="68" height="32" rx="4" fill="#211817"/>
+<text x="1224" y="311" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">SW</text>
+<text x="1224" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#211817">Switch4</text>
+<rect x="53" y="307" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="70" y="349" text-anchor="middle" font-size="13" fill="#211817">PC0</text>
+<rect x="379" y="303" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="396" y="345" text-anchor="middle" font-size="13" fill="#211817">PC1</text>
+<rect x="53" y="492" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="70" y="534" text-anchor="middle" font-size="13" fill="#211817">PC2</text>
+<rect x="384" y="492" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="401" y="534" text-anchor="middle" font-size="13" fill="#211817">PC3</text>
+<rect x="562" y="297" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="579" y="339" text-anchor="middle" font-size="13" fill="#211817">PC4</text>
+<rect x="874" y="292" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="891" y="334" text-anchor="middle" font-size="13" fill="#211817">PC5</text>
+<rect x="569" y="484" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="586" y="526" text-anchor="middle" font-size="13" fill="#211817">PC6</text>
+<rect x="891" y="482" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="908" y="524" text-anchor="middle" font-size="13" fill="#211817">PC7</text>
+<rect x="1048" y="298" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="1065" y="340" text-anchor="middle" font-size="13" fill="#211817">PC8</text>
+<rect x="1393" y="293" width="34" height="24" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="1410" y="335" text-anchor="middle" font-size="13" fill="#211817">PC9</text>
+<rect x="1400" y="367" width="26" height="34" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="1414" y="419" text-anchor="middle" font-size="13" fill="#211817">Server0</text>
+<rect x="338" y="372" width="26" height="34" rx="3" fill="#F6F1E8" stroke="#211817" stroke-width="2"/>
+<text x="352" y="424" text-anchor="middle" font-size="13" fill="#211817">Server1</text>
+</svg>

@@ -51,6 +51,14 @@ test.describe('Contenu', () => {
     }
   })
 
+  test('ateliers : quatre fiches renseignées, schéma Cisco affiché', async ({ page }) => {
+    await page.goto('/ateliers')
+    await expect(page.locator('main [data-empty-state]')).toHaveCount(0)
+    const schema = page.locator('#a4 img')
+    await schema.scrollIntoViewIfNeeded()
+    await expect.poll(() => schema.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+  })
+
   test('veille : quatre thèmes, un article sourcé par thème', async ({ page }) => {
     await page.goto('/veille')
     await expect(page.locator('main h2')).toHaveText(['5G et IA', 'RGPD et CNIL', 'Cryptomonnaies', 'Cybersécurité'])
