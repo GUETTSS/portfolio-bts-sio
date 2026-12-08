@@ -213,24 +213,73 @@ annexe, à la fin de ce document.
 
 ---
 
-## Questions probables du jury (réponses courtes à préparer)
+## Questions probables du jury (réponses courtes)
 
-- **Pourquoi Autopilot plutôt qu’une image (master) classique ?** → `[ma réponse]`
-- **Que se passe-t-il si un poste échoue à l’enrôlement ?** → diagnostic de l’ESP, vérification
-  du numéro de série et du hash, puis escalade constructeur.
-- **Pourquoi retirer les droits administrateur locaux ?** → `[ma réponse : sécurité, conformité…]`
-- **Qu’est-ce qu’un groupe dynamique Entra ID ?** → `[ma définition]`
-- **Comment fonctionne la règle de détection d’une application Win32 ?** → `[ma réponse]`
-- **Pourquoi un agent de relais DHCP ?** → les demandes DHCP sont envoyées en diffusion
-  (broadcast) et un routeur ne transmet pas la diffusion : le relais les fait passer d’un réseau
-  à l’autre.
-- **À quoi sert le basculement DHCP ?** → deux serveurs partagent les mêmes étendues : si l’un
+Réponses à dire avec mes mots, en deux ou trois phrases. Si je ne sais pas, je le dis et
+j’explique comment je chercherais.
+
+### Projet Autopilot (E6 Système, expérience)
+
+- **Pourquoi Autopilot plutôt qu’une image (master) classique ?** → Avec une image, il faut
+  maintenir un master et passer sur chaque poste pour l’installer. Avec Autopilot, le poste
+  part de la version de Windows déjà installée : à la première connexion à Internet, il
+  s’enregistre et récupère automatiquement sa configuration et ses applications depuis Intune.
+  C’est adapté à un environnement 100 % cloud comme celui de l’hôtel, et chaque poste est
+  configuré de la même façon.
+- **Que se passe-t-il si un poste échoue à l’enrôlement ?** → Je diagnostique l’échec sur la
+  page d’état d’inscription (ESP), je vérifie que le poste est bien enregistré avec son numéro
+  de série et son hash matériel, puis j’escalade au constructeur si besoin.
+- **C’est quoi l’ESP ?** → La page d’état d’inscription : l’écran qui s’affiche pendant la
+  première configuration et qui bloque l’accès au poste tant que les applications et paramètres
+  obligatoires ne sont pas installés.
+- **Pourquoi retirer les droits administrateur locaux ?** → C’est le principe du moindre
+  privilège : l’utilisateur ne peut pas installer de logiciel non autorisé ni désactiver les
+  protections, et un logiciel malveillant lancé par l’utilisateur a beaucoup moins de pouvoir
+  sur le poste. Les applications nécessaires sont installées par Intune à la place.
+- **Qu’est-ce qu’un groupe dynamique Entra ID ?** → Un groupe dont les membres sont ajoutés et
+  retirés automatiquement selon une règle sur leurs propriétés. Par exemple, une règle peut
+  regrouper tous les appareils enregistrés dans Autopilot : chaque nouveau poste entre dans le
+  groupe et reçoit automatiquement les bons profils, sans action manuelle.
+- **Comment fonctionne la règle de détection d’une application Win32 ?** → Après
+  l’installation, Intune vérifie que l’application est bien présente : un fichier ou un dossier
+  (par exemple l’exécutable et sa version), une clé de registre, un code produit MSI ou un
+  script PowerShell. Si la règle ne trouve rien, l’installation est considérée en échec ; si
+  l’application est déjà là, Intune ne la réinstalle pas.
+- **À quoi sert BitLocker ?** → À chiffrer le disque : si un ordinateur est perdu ou volé, ses
+  données restent illisibles. Je suis la conformité BitLocker des postes dans Intune.
+- **Quelle compétence du bloc 1 illustre le mieux ce projet ?** → Surtout « mettre à disposition
+  des utilisateurs un service informatique » (C5) : des postes prêts à l’emploi. Et aussi
+  « travailler en mode projet » (C4) : mise en production progressive, suivi et documentation.
+  (À garder cohérent avec mon tableau de synthèse.)
+- **Différence entre Active Directory et Entra ID ?** → Active Directory est l’annuaire installé
+  sur un serveur local de l’entreprise ; Entra ID est l’annuaire de Microsoft dans le cloud,
+  utilisé avec Microsoft 365 et Intune. À l’hôtel, tout est dans le cloud, donc avec Entra ID ;
+  Active Directory, je le pratique en formation.
+
+### Situation réseau (E6 Réseau)
+
+- **Pourquoi un agent de relais DHCP ?** → Les demandes DHCP sont envoyées en diffusion
+  (broadcast), et un routeur ne transmet pas la diffusion : le relais les fait passer d’un
+  réseau à l’autre.
+- **À quoi sert le basculement DHCP ?** → Deux serveurs partagent les mêmes étendues : si l’un
   tombe en panne, l’autre continue de distribuer les adresses.
-- **Différence entre zone DNS principale et secondaire ?** → la principale est modifiable ; la
+- **Différence entre zone DNS principale et secondaire ?** → La principale est modifiable ; la
   secondaire est une copie en lecture seule, qui sert de secours.
-- **Quelle compétence du bloc 1 illustre le mieux ce projet ?** → `[d’après mon tableau de synthèse]`
-- **Comment faites-vous votre veille ?** → je m’appuie sur les sources officielles (CNIL, AMF,
-  CERT-FR) et les communiqués des entreprises ; `[mes outils réels : alertes, flux RSS, newsletters…]`
+- **À quoi sert le NAT ?** → À faire sortir sur Internet plusieurs machines d’un réseau privé
+  avec une seule adresse : le routeur remplace l’adresse privée par la sienne. C’est ce qui
+  permet le ping vers 8.8.8.8 depuis le LAN01.
+- **Que veut dire /18 dans 172.16.64.1 /18 ?** → Les 18 premiers bits identifient le réseau
+  (masque 255.255.192.0) ; le reste sert à numéroter les machines, soit 16 382 adresses
+  utilisables.
+
+### Veille
+
+- **Comment faites-vous votre veille ?** → Je m’appuie en priorité sur les sources officielles :
+  la CNIL pour le RGPD, l’AMF pour les cryptomonnaies, le CERT-FR pour les alertes de sécurité,
+  et les communiqués des entreprises pour la 5G. Pour chaque article, je note la date, la
+  source, ce qu’il faut retenir et mon analyse.
+- **Pourquoi la CNIL ne cite pas le nom de l’entreprise ?** → Elle a choisi de ne pas la nommer :
+  le but est de rappeler les règles à toutes les entreprises.
 
 ## Avant l’oral
 
