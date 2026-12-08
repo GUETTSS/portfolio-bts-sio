@@ -61,6 +61,9 @@ d'`import.meta.env`). Anciennes adresses redirigées (`legacyRedirects`, `NotFou
 - Script de l'oral (10 min) : `docs/script-oral.md`, à garder aligné sur les pages du site ;
   PDF régénéré par `npm run oral:pdf` (`docs/script-oral.pdf`) après chaque modification.
 - Veille : un article par thème, faits repris uniquement des sources officielles citées.
+- E6 : Réseau = compte rendu de TP du 23/09/2026 (services réseau Windows Server, captures dans
+  `public/images/e6/reseau/`) ; Système = projet Autopilot (CV). Ateliers A1 à A4 : aucun
+  compte rendu disponible, fiches laissées « en cours de rédaction ».
 
 ## Commandes
 

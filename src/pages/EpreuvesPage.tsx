@@ -47,16 +47,16 @@ export function EpreuvesPage() {
       </Section>
 
       <Section id="e6" title="E6 — Situations professionnelles">
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="space-y-10">
           {e6Situations.map((situation) => (
             <article key={situation.id} id={situation.id} className="border border-line p-6">
-              <h3 className="display text-2xl text-fg">{situation.label}</h3>
+              <h3 className="display text-3xl text-fg">{situation.label}</h3>
               {situation.title && <p className="mt-2 text-lg text-fg">{fr(situation.title)}</p>}
               <div className="mt-4">
                 <Tags items={situation.technologies} />
               </div>
               <div className="mt-6">
-                <SheetSections sections={situation.sections} />
+                <SheetSections sections={situation.sections} level={4} />
               </div>
             </article>
           ))}

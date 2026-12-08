@@ -10,8 +10,8 @@ sont à compléter avec mes vraies informations avant l’oral (je ne dois rien 
 | ------------- | -------------------------- | ----------------------------------- |
 | 0:00 – 1:30   | Introduction et parcours   | Accueil                             |
 | 1:30 – 2:30   | Entreprise et école        | Accueil (bas de page)               |
-| 2:30 – 3:30   | Épreuves E5 et E6          | Épreuves                            |
-| 3:30 – 4:30   | Atelier professionnel      | Atelier professionnel               |
+| 2:30 – 4:00   | Épreuves E5 et E6          | Épreuves                            |
+| 4:00 – 4:30   | Atelier professionnel      | Atelier professionnel               |
 | 4:30 – 7:30   | Expérience professionnelle | Expérience → Déploiement des postes |
 | 7:30 – 9:00   | Veille                     | Veille                              |
 | 9:00 – 9:30   | Certifications             | Certifications                      |
@@ -60,7 +60,7 @@ Rythme visé : environ 130 mots par minute. Si je suis en retard, je raccourcis 
 > Directory sur VMware, Cisco Packet Tracer pour le réseau, et la gestion d’Active Directory et
 > d’Intune en PowerShell.
 
-## 3. Épreuves E5 et E6 — 1 min
+## 3. Épreuves E5 et E6 — 1 min 30
 
 **→ Épreuves**
 
@@ -71,11 +71,30 @@ Rythme visé : environ 130 mots par minute. Si je suis en retard, je raccourcis 
 >
 > `[Si le tableau est en ligne : « Le voici » → ouvrir le PDF et montrer une ligne, par exemple
 > le déploiement Autopilot.]`
->
-> Pour l’épreuve E6, je présente deux situations professionnelles :
-> une réseau, `[intitulé de la situation 1]`, et une système, `[intitulé de la situation 2]`.
 
-## 4. Atelier professionnel — 1 min
+**→ descendre sur « E6 — Situations professionnelles »**
+
+> Pour l’épreuve E6, je présente deux situations.
+>
+> La situation réseau est un TP de formation : la mise en place des services réseau d’une
+> infrastructure Windows Server. J’avais trois serveurs Windows Server 2022 et deux réseaux,
+> LAN01 et LAN02. TP-SRV2 sert de routeur entre les deux réseaux, avec du NAT pour l’accès à
+> Internet. TP-SRV1 et TP-SRV3 gèrent le DNS, avec deux zones, guettouche.local et imad.lan, et
+> le DHCP.
+>
+> Deux points importants : le DHCP ne traverse pas un routeur, donc j’ai mis un agent de relais
+> DHCP sur TP-SRV2 ; et j’ai configuré le basculement DHCP entre TP-SRV1 et TP-SRV3, pour que
+> les postes reçoivent toujours une adresse si un serveur tombe en panne.
+
+**→ montrer la capture du test final**
+
+> Pour valider, un client de chaque réseau obtient automatiquement son adresse, sa passerelle et
+> son serveur DNS, et un ping vers 8.8.8.8 prouve que l’accès à Internet fonctionne.
+>
+> La situation système, c’est mon projet en entreprise : le déploiement automatisé des postes
+> avec Windows Autopilot et Intune, que je vais détailler dans la partie expérience.
+
+## 4. Atelier professionnel — 30 s
 
 **→ Atelier professionnel**
 
@@ -204,6 +223,13 @@ annexe, à la fin de ce document.
 - **Pourquoi retirer les droits administrateur locaux ?** → `[ma réponse : sécurité, conformité…]`
 - **Qu’est-ce qu’un groupe dynamique Entra ID ?** → `[ma définition]`
 - **Comment fonctionne la règle de détection d’une application Win32 ?** → `[ma réponse]`
+- **Pourquoi un agent de relais DHCP ?** → les demandes DHCP sont envoyées en diffusion
+  (broadcast) et un routeur ne transmet pas la diffusion : le relais les fait passer d’un réseau
+  à l’autre.
+- **À quoi sert le basculement DHCP ?** → deux serveurs partagent les mêmes étendues : si l’un
+  tombe en panne, l’autre continue de distribuer les adresses.
+- **Différence entre zone DNS principale et secondaire ?** → la principale est modifiable ; la
+  secondaire est une copie en lecture seule, qui sert de secours.
 - **Quelle compétence du bloc 1 illustre le mieux ce projet ?** → `[d’après mon tableau de synthèse]`
 - **Comment faites-vous votre veille ?** → je m’appuie sur les sources officielles (CNIL, AMF,
   CERT-FR) et les communiqués des entreprises ; `[mes outils réels : alertes, flux RSS, newsletters…]`

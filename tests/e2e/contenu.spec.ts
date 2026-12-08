@@ -22,11 +22,11 @@ test.describe('Contenu', () => {
     }
   })
 
-  test('épreuves : E5 et E6, sans contenu inventé', async ({ page }) => {
+  test('épreuves : E5 (six compétences) et E6 (deux situations)', async ({ page }) => {
     await page.goto('/epreuves')
-    await expect(page.locator('#e5 li')).toHaveCount(6)
+    await expect(page.locator('#e5 ul.grid > li')).toHaveCount(6)
     await expect(page.locator('#e6 article')).toHaveCount(2)
-    await expect(page.locator('#e6 [data-empty-state]')).toHaveCount(2)
+    await expect(page.locator('#e6 [data-empty-state]')).toHaveCount(0)
   })
 
   test('atelier professionnel : A1 à A4 sur une page', async ({ page }) => {
@@ -37,6 +37,18 @@ test.describe('Contenu', () => {
       'A3 — Cybersécurité',
       'A4 — Cisco',
     ])
+  })
+
+  test('E6 : deux situations renseignées, captures affichées', async ({ page }) => {
+    await page.goto('/epreuves')
+    await expect(page.locator('#reseau')).toContainText('routage et NAT, DNS, DHCP avec relais et basculement')
+    await expect(page.locator('#systeme')).toContainText('Windows Autopilot')
+    const images = page.locator('#reseau img')
+    await expect(images).toHaveCount(5)
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded()
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+    }
   })
 
   test('veille : quatre thèmes, un article sourcé par thème', async ({ page }) => {

@@ -9,10 +9,10 @@ import { Facts, InProgress } from './ui'
  * Contenu d'une fiche : seules les sections renseignées sont affichées.
  * Sans aucune section renseignée : « Fiche en cours de rédaction ».
  */
-export function SheetSections({ sections, level = 3 }: { sections: SheetSection[]; level?: 2 | 3 }) {
+export function SheetSections({ sections, level = 3 }: { sections: SheetSection[]; level?: 2 | 3 | 4 }) {
   const filled = filledSections(sections)
   if (filled.length === 0) return <InProgress />
-  const Heading = level === 2 ? 'h2' : 'h3'
+  const Heading = level === 2 ? 'h2' : level === 3 ? 'h3' : 'h4'
 
   return (
     <div className="space-y-10">
