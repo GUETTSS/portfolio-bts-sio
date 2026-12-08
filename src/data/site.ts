@@ -6,15 +6,14 @@ import type { SiteConfig } from '../types/content'
  */
 export const site: SiteConfig = {
   firstName: 'Imad',
-  // À compléter : votre nom de famille (laissé vide, il n'est pas affiché).
-  lastName: '',
+  lastName: 'Guettouche',
 
   headline: 'Technicien informatique',
   specialty: 'Administration systèmes & réseaux',
   education: 'Étudiant en BTS SIO, option SISR',
 
   intro:
-    "Étudiant en BTS SIO option SISR et alternant au sein du service informatique d'un hôtel haut de gamme parisien, j'administre un environnement Microsoft moderne — Intune, Autopilot, Entra ID — avec l'exigence de qualité et de discrétion propre à l'hôtellerie de luxe.",
+    "Étudiant en BTS SIO option SISR et alternant depuis 2025 au service informatique d'un hôtel 5 étoiles parisien, j'administre un environnement Microsoft moderne — Intune, Autopilot, Entra ID — avec l'exigence de qualité et de discrétion propre à l'hôtellerie de luxe.",
 
   motto: 'L’art du service, appliqué à l’infrastructure.',
 
@@ -41,8 +40,8 @@ export const site: SiteConfig = {
     visible: true,
     // 'open' : en recherche active · 'listening' : à l'écoute · 'unavailable' : non disponible
     state: 'open',
-    label: "À l'écoute d'opportunités en alternance",
-    detail: 'en Bachelor systèmes, réseaux et cloud',
+    label: "En recherche d'alternance",
+    detail: 'en Bachelor Ingénierie DevOps, rentrée 2027',
   },
 
   contactForm: {

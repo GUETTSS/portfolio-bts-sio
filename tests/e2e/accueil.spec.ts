@@ -9,8 +9,8 @@ test.describe('Accueil', () => {
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.locator('[data-placeholder]')).toHaveCount(0)
     expect(await page.locator('body').innerText()).not.toMatch(/À compléter|Brouillon/)
-    // Compétence non confirmée : masquée en production
-    await expect(page.getByText('Active Directory', { exact: true })).toHaveCount(0)
+    // Compétence absente du CV : non affichée
+    await expect(page.getByText('Docker', { exact: true })).toHaveCount(0)
     expect(errors).toEqual([])
   })
 
@@ -50,6 +50,17 @@ test.describe('Accueil', () => {
     await expect(page.locator('header nav a[aria-current="true"]', { hasText: 'BTS SIO' })).toHaveCount(1)
     // Le sous-menu se referme après la navigation
     await expect(banner.getByRole('button', { name: 'Sous-menu Accueil' })).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('à la souris, un clic sur le chevron après le survol garde le sous-menu ouvert', async ({ page }) => {
+    await page.goto('/')
+    const banner = page.getByRole('banner')
+    const toggle = banner.getByRole('button', { name: 'Sous-menu Veille' })
+    await toggle.hover()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(banner.getByRole('link', { name: 'RGPD / CNIL', exact: true })).toBeVisible()
   })
 
   test('sous-menus au clavier : ouverture, Échap rend le focus au bouton', async ({ page }) => {

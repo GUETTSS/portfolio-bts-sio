@@ -13,6 +13,11 @@ interface NavMenuProps {
 
 /** Délai avant fermeture au survol : laisse le temps de rejoindre le sous-menu. */
 const CLOSE_DELAY = 180
+/**
+ * À la souris, le survol ouvre déjà le sous-menu : un clic sur le chevron qui suit de près
+ * ce survol confirme l'ouverture au lieu de refermer aussitôt le menu.
+ */
+const HOVER_CLICK_GRACE = 700
 
 /**
  * Navigation principale (ordinateur) : chaque rubrique du synoptique est un lien vers sa page,
@@ -85,6 +90,7 @@ interface NavMenuItemProps {
 function NavMenuItem({ group, open, alignEnd, activeSection, onOpen, onClose, onCloseSoon }: NavMenuItemProps) {
   const location = useLocation()
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const hoverOpenedAt = useRef(Number.NEGATIVE_INFINITY)
   const active = isGroupActive(group, location.pathname)
   const panelId = `sous-menu-${group.id}`
   const mouse = (handler: () => void) => (event: PointerEvent) => {
@@ -101,7 +107,11 @@ function NavMenuItem({ group, open, alignEnd, activeSection, onOpen, onClose, on
   return (
     <li
       className="relative"
-      onPointerEnter={mouse(onOpen)}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== 'mouse') return
+        hoverOpenedAt.current = event.timeStamp
+        onOpen()
+      }}
       onPointerLeave={mouse(onCloseSoon)}
       onKeyDown={onKeyDown}
       onBlur={(event) => {
@@ -130,7 +140,10 @@ function NavMenuItem({ group, open, alignEnd, activeSection, onOpen, onClose, on
         <button
           ref={toggleRef}
           type="button"
-          onClick={() => (open ? onClose() : onOpen())}
+          onClick={(event) => {
+            if (!open) onOpen()
+            else if (event.timeStamp - hoverOpenedAt.current > HOVER_CLICK_GRACE) onClose()
+          }}
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={`Sous-menu ${group.label}`}

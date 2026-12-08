@@ -37,11 +37,18 @@ export const projects: Project[] = [
     icon: 'laptop',
     setting: 'Alternance',
     status: 'realise',
-    period: '',
-    role: '',
-    technologies: ['Windows Autopilot', 'Microsoft Intune', 'Microsoft Entra ID', 'Windows 11', 'Microsoft 365'],
+    period: 'Depuis 2025',
+    role: 'Participation au projet, de la configuration à la mise en production',
+    technologies: [
+      'Windows Autopilot',
+      'Microsoft Intune',
+      'Microsoft Entra ID',
+      'PowerShell',
+      'Windows 11',
+      'Microsoft 365',
+    ],
     context:
-      'Au sein du service informatique d’un hôtel haut de gamme, les postes de travail doivent être disponibles rapidement, configurés de façon homogène et conformes aux règles de sécurité de l’établissement. Le déploiement s’appuie sur l’environnement Microsoft 365 de l’entreprise.',
+      'Au sein du service informatique d’un hôtel 5 étoiles, les postes de travail doivent être disponibles rapidement, configurés de façon homogène et conformes aux règles de sécurité de l’établissement. Le déploiement s’appuie sur l’environnement Microsoft 365, entièrement dans le cloud, de l’entreprise.',
     problem:
       'Comment livrer des postes Windows homogènes, sécurisés et prêts à l’emploi, tout en limitant les interventions manuelles ?',
     objectives: [
@@ -56,6 +63,7 @@ export const projects: Project[] = [
       { label: 'Gestion des appareils', value: 'Microsoft Intune' },
       { label: 'Identité', value: 'Microsoft Entra ID' },
       { label: 'Suite collaborative', value: 'Microsoft 365' },
+      { label: 'Enregistrement des postes', value: 'Script PowerShell (hash matériel)' },
     ],
     diagram: {
       title: 'Provisionnement d’un poste avec Windows Autopilot',
@@ -68,9 +76,31 @@ export const projects: Project[] = [
         { label: 'Poste prêt', detail: 'Remis à l’utilisateur' },
       ],
     },
-    steps: [],
-    challenges: [],
-    results: [],
+    steps: [
+      {
+        title: 'Configuration des profils Autopilot',
+        detail: 'Profils de déploiement et groupes dynamiques Entra ID, avec retrait des droits administrateur locaux.',
+      },
+      {
+        title: 'Enregistrement des postes',
+        detail: 'Enregistrement des postes par script PowerShell (hash matériel).',
+      },
+      {
+        title: 'Mise en production progressive',
+        detail: 'Déploiement service par service, avec tests, suivi d’avancement et documentation.',
+      },
+    ],
+    challenges: [
+      {
+        difficulty: 'Échecs d’enrôlement de certains postes : page d’état d’inscription (ESP), numéro de série absent.',
+        solution: 'Diagnostic des échecs d’enrôlement et escalade auprès du constructeur.',
+      },
+    ],
+    results: [
+      'Plus de 30 postes déployés par Windows Autopilot et Intune',
+      'Droits administrateur locaux retirés aux utilisateurs',
+      'Déploiement documenté et suivi service par service',
+    ],
     gallery: [
       { alt: '', caption: 'Profil de déploiement Autopilot (anonymisé)' },
       { alt: '', caption: 'Page d’état d’inscription (ESP)' },
@@ -99,7 +129,7 @@ export const projects: Project[] = [
     status: 'realise',
     period: '',
     role: '',
-    technologies: ['Microsoft Intune', 'Microsoft Entra ID', 'Windows 11'],
+    technologies: ['Microsoft Intune', 'Microsoft Entra ID', 'BitLocker', 'Accès conditionnel', 'Windows 11'],
     context:
       'Les postes de l’établissement sont gérés dans Microsoft Intune. Les règles de sécurité y sont définies de manière centralisée afin de garantir un niveau de protection homogène, quel que soit l’appareil.',
     problem:
@@ -113,6 +143,7 @@ export const projects: Project[] = [
     environment: [
       { label: 'Gestion des appareils', value: 'Microsoft Intune' },
       { label: 'Identité & groupes', value: 'Microsoft Entra ID' },
+      { label: 'Chiffrement', value: 'BitLocker' },
       { label: 'Système', value: 'Windows 10 / Windows 11' },
     ],
     diagram: {
@@ -155,7 +186,13 @@ export const projects: Project[] = [
     status: 'realise',
     period: '',
     role: '',
-    technologies: ['Microsoft Entra ID', 'Microsoft 365', 'Centre d’administration Microsoft 365'],
+    technologies: [
+      'Microsoft Entra ID',
+      'Microsoft 365',
+      'Exchange Online',
+      'SharePoint',
+      'Centre d’administration Microsoft 365',
+    ],
     context:
       'La gestion des identités est au cœur de l’environnement Microsoft 365 : chaque collaborateur doit disposer des bons accès, au bon moment, et les perdre lorsqu’il quitte l’entreprise.',
     problem:
@@ -168,7 +205,7 @@ export const projects: Project[] = [
     ],
     environment: [
       { label: 'Annuaire', value: 'Microsoft Entra ID' },
-      { label: 'Services', value: 'Microsoft 365' },
+      { label: 'Services', value: 'Microsoft 365 (Exchange Online, SharePoint)' },
     ],
     diagram: {
       title: 'Cycle de vie d’une identité',
@@ -263,7 +300,7 @@ export const projects: Project[] = [
     status: 'realise',
     period: '',
     role: '',
-    technologies: ['PowerShell', 'Windows', 'Microsoft 365'],
+    technologies: ['PowerShell', 'Windows', 'Microsoft 365', 'SharePoint', 'Copilot Studio'],
     context:
       'Certaines opérations d’administration reviennent régulièrement. Les automatiser avec PowerShell permet de gagner en fiabilité et de consacrer davantage de temps aux tâches à plus forte valeur.',
     problem: 'Comment réduire les erreurs et le temps consacré aux tâches répétitives, sans compromettre la sécurité ?',
@@ -288,7 +325,20 @@ export const projects: Project[] = [
         { label: 'Documentation', detail: 'Réutilisation par l’équipe' },
       ],
     },
-    steps: [],
+    steps: [
+      {
+        title: 'Enregistrement des postes Autopilot',
+        detail: 'Enregistrement des postes par script PowerShell (hash matériel).',
+      },
+      {
+        title: 'Synchronisation vers SharePoint',
+        detail: 'Synchronisation automatique d’un enregistreur audio vers SharePoint.',
+      },
+      {
+        title: 'Assistant IA',
+        detail: 'Prototype d’assistant IA réalisé sous Copilot Studio.',
+      },
+    ],
     challenges: [],
     results: [],
     gallery: [{ alt: '', caption: 'Exécution d’un script (sortie anonymisée)' }],
@@ -303,6 +353,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'infrastructure-linux-docker',
+    // Brouillon : ce laboratoire ne figure pas dans le CV. À publier (supprimer la ligne) une fois réalisé.
+    published: false,
     title: 'Infrastructure personnelle Linux & Docker',
     subtitle: 'Laboratoire d’expérimentation',
     tagline: 'Un environnement personnel pour pratiquer l’administration Linux et la conteneurisation.',
@@ -356,6 +408,45 @@ export const projects: Project[] = [
       steps:
         'Ex. : choix de la distribution, installation, sécurisation SSH, installation de Docker, déploiement des services.',
       links: 'Ajoutez le lien vers le dépôt GitHub du projet.',
+    },
+  },
+  {
+    slug: 'portail-equipe-it',
+    title: 'Portail web de l’équipe informatique',
+    subtitle: 'Costes IT Universe, application web interne',
+    tagline: 'Un point d’accès central aux outils et aux informations du service informatique.',
+    category: 'Développement',
+    icon: 'workflow',
+    setting: 'Projet personnel',
+    status: 'en-cours',
+    period: '2026',
+    role: 'Conception et développement, assistés par IA (Claude Code)',
+    technologies: ['Application web', 'Claude Code', 'GLPI', 'PowerShell', 'Microsoft Intune'],
+    context:
+      'Application conçue pour l’équipe informatique de l’hôtel : elle rassemble en un même point d’accès les outils et les informations du service. Elle est développée à titre personnel, avec l’assistance de l’IA.',
+    problem: 'Comment donner à l’équipe informatique un accès unique et rapide à ses outils et à ses informations ?',
+    objectives: [
+      'Centraliser l’accès aux outils et informations du service',
+      'Ajouter un module de gestion des tickets basé sur GLPI',
+      'Aider à la mise à jour des packages Intune : commandes PowerShell, règles de détection',
+    ],
+    environment: [{ label: 'Développement', value: 'Assisté par IA (Claude Code)' }],
+    steps: [
+      { title: 'Point d’accès central', detail: 'Accès aux outils et aux informations du service informatique.' },
+      { title: 'Gestion des tickets (en cours)', detail: 'Module basé sur GLPI.' },
+      {
+        title: 'Mise à jour des packages Intune (en cours)',
+        detail: 'Outil d’aide : commandes PowerShell et règles de détection.',
+      },
+    ],
+    challenges: [],
+    results: [],
+    gallery: [],
+    skills: ['Développement web assisté par IA', 'Outillage du service informatique'],
+    bts: ['C5', 'C6'],
+    hints: {
+      ...commonHints,
+      gallery: 'Ajoutez des captures anonymisées de l’application, sans donnée interne.',
     },
   },
 ]

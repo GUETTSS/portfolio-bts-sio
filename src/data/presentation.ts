@@ -27,33 +27,32 @@ export const presentation: PresentationBlock[] = [
     id: 'entreprise',
     label: "L'entreprise",
     title: 'Hôtel Costes',
-    subtitle: 'Hôtellerie de luxe, Paris',
+    subtitle: 'Hôtel 5 étoiles, Paris 1er',
     paragraphs: [
-      "Établissement hôtelier haut de gamme parisien, où l'informatique accompagne au quotidien l'ensemble des services de l'hôtel.",
-      // À compléter : présentez le service informatique (taille de l'équipe, périmètre, environnement).
-      '',
+      "Hôtel de luxe de renommée internationale, où l'informatique accompagne au quotidien l'ensemble des services de l'établissement.",
+      'Le service informatique gère un parc de plus de 78 postes répartis sur deux bâtiments, dans un environnement Microsoft 365 entièrement dans le cloud.',
     ],
     facts: [
-      { label: 'Secteur', value: 'Hôtellerie de luxe' },
-      { label: 'Lieu', value: 'Paris' },
-      { label: 'Service', value: 'Service informatique (DSI)' },
-      { label: 'Mon poste', value: 'Technicien informatique & Assistant DSI' },
+      { label: 'Secteur', value: 'Hôtellerie de luxe (5 étoiles)' },
+      { label: 'Lieu', value: 'Paris 1er' },
+      { label: 'Parc', value: 'Plus de 78 postes, 2 bâtiments' },
+      { label: 'Mon poste', value: 'Technicien IT & Assistant DSI, en alternance' },
     ],
     hint: "Présentez le service informatique : organisation, périmètre, environnement technique. N'indiquez que des informations publiques ou validées par votre tuteur.",
   },
   {
     id: 'ecole',
     label: "L'école",
-    // À compléter : nom de votre établissement de formation.
-    title: '',
-    subtitle: '',
-    paragraphs: [],
+    title: 'Ingetis',
+    subtitle: 'BTS SIO en alternance, Paris',
+    paragraphs: [
+      'Les labs de la formation complètent la pratique en entreprise : Windows Server 2022 et Active Directory sur VMware, simulation réseau sous Cisco Packet Tracer, gestion d’Active Directory et d’Intune en PowerShell.',
+    ],
     facts: [
       { label: 'Formation', value: 'BTS SIO, option SISR' },
-      // À compléter : ville de l'établissement.
-      { label: 'Lieu', value: '' },
-      // À compléter : promotion (ex. « 2025 — 2027 »).
-      { label: 'Promotion', value: '' },
+      { label: 'Lieu', value: 'Paris 5e' },
+      { label: 'Promotion', value: '2025 — 2027' },
+      { label: 'Rythme', value: 'Alternance' },
     ],
     hint: "Indiquez le nom de l'établissement, sa ville, votre promotion et, si vous le souhaitez, une courte présentation de l'école.",
   },

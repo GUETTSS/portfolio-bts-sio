@@ -44,7 +44,7 @@ export const ateliers: Atelier[] = [
     status: undefined,
     period: '',
     role: '',
-    technologies: ['Active Directory', 'Windows Server'],
+    technologies: ['Active Directory', 'Windows Server 2022', 'VMware', 'PowerShell'],
     bts: [],
     sections: [
       {
@@ -251,7 +251,7 @@ export const ateliers: Atelier[] = [
     status: undefined,
     period: '',
     role: '',
-    technologies: ['Cisco'],
+    technologies: ['Cisco', 'Cisco Packet Tracer'],
     bts: [],
     sections: [
       {

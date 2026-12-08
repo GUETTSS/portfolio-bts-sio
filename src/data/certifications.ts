@@ -98,4 +98,27 @@ export const certificationStatusLabels: Record<CertificationStatus, string> = {
  *   proof: '/documents/certifications/attestation-anssi.pdf',  // PDF ou lien de vérification
  * },
  */
-export const certifications: Certification[] = []
+export const certifications: Certification[] = [
+  // Attestations 2025 déclarées dans le CV. Justificatifs (PDF) à ajouter dans « proof ».
+  {
+    track: 'anssi',
+    name: 'SecNumacadémie',
+    issuer: 'ANSSI',
+    status: 'obtenue',
+    date: '2025',
+  },
+  {
+    track: 'cnil',
+    name: 'L’Atelier RGPD',
+    issuer: 'CNIL',
+    status: 'obtenue',
+    date: '2025',
+  },
+  {
+    track: 'autres',
+    name: 'SensCyber',
+    issuer: 'Cybermalveillance.gouv.fr',
+    status: 'obtenue',
+    date: '2025',
+  },
+]

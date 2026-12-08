@@ -21,7 +21,10 @@ test.describe('Expérience professionnelle', () => {
     await expect(page.locator('h1')).toContainText('Déploiement automatisé')
     expect(await page.locator('nav[aria-label="Sommaire de la fiche"] a').count()).toBeGreaterThanOrEqual(6)
     await expect(page.locator('#schema figure')).toHaveCount(1)
-    await expect(page.locator('#etapes')).toHaveCount(0)
+    await expect(page.locator('#etapes')).toContainText('Mise en production progressive')
+    await expect(page.locator('#resultats')).toContainText('Plus de 30 postes déployés')
+    // Captures sans image : section masquée en production
+    await expect(page.locator('#captures')).toHaveCount(0)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/experience\/autopilot$/)
   })
 

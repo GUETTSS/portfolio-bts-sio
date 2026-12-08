@@ -70,9 +70,9 @@ export const networkNodes: NetworkNode[] = [
     id: 'infrastructure',
     position: [-0.62, -1.55, 0.15],
     size: 0.06,
-    label: 'Infrastructure',
-    detail: 'Linux et Docker',
-    to: projectPath('infrastructure-linux-docker'),
+    label: 'Réseau',
+    detail: 'Supervision et parc',
+    to: missionPath('gestion-du-parc'),
   },
   {
     id: 'bts',

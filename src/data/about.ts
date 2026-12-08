@@ -7,7 +7,7 @@ export const about: AboutContent = {
   lead: "Technicien informatique en alternance, je fais le lien entre les utilisateurs, le parc et l'administration d'un environnement Microsoft moderne.",
 
   paragraphs: [
-    "Au sein du service informatique d'un hôtel haut de gamme parisien, j'occupe un poste de technicien informatique et d'assistant DSI. Mon activité couvre aussi bien le support de proximité que l'administration de Microsoft 365, la gestion des postes avec Microsoft Intune et Windows Autopilot, ou la gestion des identités avec Microsoft Entra ID.",
+    "Depuis 2025, au sein du service informatique d'un hôtel 5 étoiles parisien, j'occupe un poste de technicien informatique et d'assistant DSI. Mon activité couvre aussi bien le support de proximité que l'administration de Microsoft 365, la gestion des postes avec Microsoft Intune et Windows Autopilot, ou la gestion des identités avec Microsoft Entra ID.",
     "En parallèle, je prépare un BTS SIO option SISR (Solutions d'Infrastructure, Systèmes et Réseaux), qui me donne les bases théoriques des systèmes, des réseaux et de la sécurité.",
     "L'hôtellerie de luxe m'apprend une exigence particulière : une informatique fiable, discrète et attentive aux personnes qui l'utilisent.",
   ],
@@ -21,8 +21,8 @@ export const about: AboutContent = {
       description: "Consolider mes compétences d'administration sur des infrastructures Windows et Linux.",
     },
     {
-      title: 'Cloud',
-      description: "Approfondir les services Cloud, en particulier l'écosystème Microsoft Azure.",
+      title: 'Cloud & DevOps',
+      description: 'Progresser sur la conteneurisation, le CI/CD et le cloud.',
     },
     {
       title: 'Cybersécurité',
@@ -47,36 +47,46 @@ export const about: AboutContent = {
   timeline: [
     {
       kind: 'formation',
-      period: '',
-      title: 'Baccalauréat',
-      organization: '',
-      description: '',
-      hint: "Précisez la série ou les spécialités, l'établissement et l'année d'obtention.",
+      period: '2024',
+      title: 'Baccalauréat général',
+      organization: 'Lycée Eugène Hénaff',
+      description: 'Spécialités Mathématiques et Sciences économiques et sociales (SES).',
     },
     {
       kind: 'formation',
-      period: '',
+      period: '2025 — 2027',
       title: 'BTS SIO, option SISR, en alternance',
-      organization: '',
-      description: "Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux.",
-      hint: "Précisez l'établissement et les années de formation.",
+      organization: 'Ingetis',
+      location: 'Paris 5e',
+      description:
+        'Labs : Windows Server 2022 et Active Directory sur VMware, Cisco Packet Tracer, gestion d’Active Directory et d’Intune en PowerShell.',
     },
     {
       kind: 'experience',
-      period: '',
-      title: 'Technicien informatique & Assistant DSI',
+      period: '2025 — 2027',
+      title: 'Technicien IT & Assistant DSI, en alternance',
       organization: 'Hôtel Costes',
-      location: 'Paris',
+      location: 'Paris 1er',
       description:
-        'Support utilisateurs, gestion du parc, déploiement de postes avec Intune et Autopilot, administration Microsoft 365 et Entra ID.',
-      hint: 'Précisez la date de début de votre alternance.',
+        'Déploiement automatisé des postes avec Windows Autopilot et Intune, administration Microsoft 365 (Exchange Online, SharePoint), supervision réseau et support des équipes.',
+    },
+    {
+      kind: 'experience',
+      period: '2025 — 2026',
+      title: 'Agent de nuit',
+      organization: 'Hôtel de La Trémoille',
+      location: 'Paris 8e',
+      description:
+        'Accueil et prise en charge des clients la nuit, gestion autonome des imprévus et transmission aux équipes du matin.',
     },
     {
       kind: 'objectif',
-      period: 'Prochaine étape',
-      title: 'Bachelor en systèmes, réseaux, cloud et cybersécurité',
-      description: "Poursuivre en alternance vers l'administration systèmes et réseaux, le Cloud et la cybersécurité.",
-      hint: 'Précisez les formations visées et la rentrée concernée.',
+      period: 'Rentrée 2027',
+      title: 'Bachelor 3e année Ingénierie DevOps, en alternance',
+      organization: 'ESGI',
+      location: 'Paris',
+      description:
+        'Progresser sur la conteneurisation, le CI/CD et le cloud, au rythme d’une semaine à l’école pour trois semaines en entreprise.',
     },
   ],
 }
