@@ -125,7 +125,9 @@ Rythme visé : environ 130 mots par minute. Si je suis en retard, je raccourcis 
 > J’ai configuré les profils Autopilot et des groupes dynamiques dans Entra ID, avec le retrait
 > des droits administrateur locaux pour les utilisateurs.
 >
-> Pour enregistrer les postes, j’utilise un script PowerShell qui récupère le hash matériel.
+> Pour enregistrer les postes, j’utilise trois commandes PowerShell : la première autorise les
+> scripts dans la fenêtre, la deuxième télécharge le script officiel Get-WindowsAutopilotInfo,
+> et la troisième envoie le hash matériel du poste directement dans Intune.
 >
 > Ensuite, on a mis en production progressivement, service par service, avec des tests, un suivi
 > d’avancement et de la documentation.
@@ -231,6 +233,17 @@ j’explique comment je chercherais.
 - **Que se passe-t-il si un poste échoue à l’enrôlement ?** → Je diagnostique l’échec sur la
   page d’état d’inscription (ESP), je vérifie que le poste est bien enregistré avec son numéro
   de série et son hash matériel, puis j’escalade au constructeur si besoin.
+- **C’est quoi le hash matériel ?** → Une empreinte unique de l’ordinateur, calculée à partir
+  de ses composants. C’est grâce à elle que le service Autopilot reconnaît le poste.
+- **Comment un poste neuf sait-il qu’il appartient à l’hôtel ?** → Son hash matériel est
+  enregistré dans Intune. Au premier démarrage connecté à Internet, Windows interroge le
+  service Autopilot, qui le reconnaît et affiche directement la connexion au compte de
+  l’entreprise.
+- **Que font les 3 commandes ?** → Set-ExecutionPolicy autorise les scripts, seulement pour la
+  fenêtre ouverte ; Install-Script télécharge le script officiel Get-WindowsAutopilotInfo ;
+  Get-WindowsAutopilotInfo -Online envoie le hash matériel dans Intune.
+- **Comment lancer les commandes sur un poste neuf ?** → À l’écran d’installation de Windows,
+  Maj + F10 ouvre une invite de commandes ; on tape « powershell » puis les 3 commandes.
 - **C’est quoi l’ESP ?** → La page d’état d’inscription : l’écran qui s’affiche pendant la
   première configuration et qui bloque l’accès au poste tant que les applications et paramètres
   obligatoires ne sont pas installés.

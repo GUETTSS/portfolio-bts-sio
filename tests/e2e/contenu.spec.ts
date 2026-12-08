@@ -42,6 +42,7 @@ test.describe('Contenu', () => {
     await page.goto('/epreuves')
     await expect(page.locator('#reseau')).toContainText('routage et NAT, DNS, DHCP avec relais et basculement')
     await expect(page.locator('#systeme')).toContainText('Windows Autopilot')
+    await expect(page.locator('#systeme pre').first()).toContainText('Get-WindowsAutopilotInfo -Online')
     const images = page.locator('#reseau img')
     await expect(images).toHaveCount(5)
     for (const image of await images.all()) {

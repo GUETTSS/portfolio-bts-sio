@@ -24,6 +24,12 @@ export function SheetSections({ sections, level = 3 }: { sections: SheetSection[
               <p key={paragraph}>{fr(paragraph)}</p>
             ))}
 
+            {section.code && (
+              <pre className="scroll-x border border-line bg-surface p-4 font-mono text-[0.85rem] text-fg">
+                <code>{section.code}</code>
+              </pre>
+            )}
+
             {section.items && section.items.length > 0 && (
               <ul className="list-disc space-y-1.5 pl-5 marker:text-accent">
                 {section.items.map((item) => (
@@ -87,12 +93,6 @@ export function SheetSections({ sections, level = 3 }: { sections: SheetSection[
                 <dd className="text-fg">{fr(pair.solution)}</dd>
               </dl>
             ))}
-
-            {section.code && (
-              <pre className="scroll-x border border-line bg-surface p-4 font-mono text-[0.85rem] text-fg">
-                <code>{section.code}</code>
-              </pre>
-            )}
 
             {section.images
               ?.filter((image) => image.src)

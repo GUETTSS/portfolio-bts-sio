@@ -202,18 +202,75 @@ export const e6Situations: E6Situation[] = [
         ],
       },
       {
+        title: 'Comment fonctionne Autopilot',
+        steps: [
+          {
+            title: 'Le poste est enregistré',
+            detail:
+              'Son hash matériel, une empreinte unique de l’ordinateur, est envoyé dans Intune. Le poste est alors reconnu comme appartenant à l’entreprise.',
+          },
+          {
+            title: 'Il reçoit un profil',
+            detail:
+              'Un groupe dynamique Entra ID le récupère automatiquement, et le profil Autopilot attribué à ce groupe décide de la configuration.',
+          },
+          {
+            title: 'Premier démarrage',
+            detail:
+              'Connecté à Internet, Windows interroge le service Autopilot, reconnaît le poste et affiche directement la connexion au compte Microsoft 365 de l’entreprise.',
+          },
+          {
+            title: 'Connexion de l’utilisateur',
+            detail: 'Le poste rejoint Entra ID et s’inscrit dans Intune.',
+          },
+          {
+            title: 'Page d’état d’inscription (ESP)',
+            detail:
+              'Intune installe les applications et les paramètres obligatoires ; l’utilisateur n’accède au bureau qu’une fois tout installé.',
+          },
+        ],
+      },
+      {
+        title: 'Les 3 commandes d’enregistrement',
+        text: ['Dans PowerShell, en administrateur, sur le poste à enregistrer :'],
+        code: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+Install-Script -Name Get-WindowsAutopilotInfo -Force
+Get-WindowsAutopilotInfo -Online`,
+        items: [
+          'Set-ExecutionPolicy : autorise l’exécution de scripts, seulement pour cette fenêtre PowerShell (-Scope Process). Rien n’est modifié durablement sur le poste.',
+          'Install-Script : télécharge le script officiel Get-WindowsAutopilotInfo depuis la PowerShell Gallery.',
+          'Get-WindowsAutopilotInfo -Online : lit le hash matériel du poste et l’envoie directement dans Intune, après connexion avec un compte administrateur.',
+        ],
+      },
+      {
+        title: 'Le groupe dynamique',
+        text: [
+          'Un groupe dynamique Entra ID ajoute ses membres tout seul, selon une règle. Exemple de règle qui regroupe tous les appareils enregistrés dans Autopilot :',
+        ],
+        code: '(device.devicePhysicalIDs -any (_ -startsWith "[ZTDId]"))',
+      },
+      {
         title: 'Travaux réalisés',
         steps: [
           {
             title: 'Configuration',
             detail:
-              'Profils Autopilot et groupes dynamiques Entra ID, avec retrait des droits administrateur locaux des utilisateurs.',
+              'Profils Autopilot et groupes dynamiques Entra ID. Dans le profil, le type de compte utilisateur est « Standard » : les utilisateurs n’ont plus les droits administrateur locaux.',
           },
-          { title: 'Enregistrement des postes', detail: 'Script PowerShell qui récupère le hash matériel.' },
+          { title: 'Enregistrement des postes', detail: 'Les 3 commandes PowerShell ci-dessus (hash matériel).' },
           {
             title: 'Mise en production',
             detail: 'Progressive, service par service, avec tests, suivi d’avancement et documentation.',
           },
+        ],
+      },
+      {
+        title: 'Astuces à connaître',
+        items: [
+          'Sur un poste neuf, à l’écran d’installation de Windows, Maj + F10 ouvre une invite de commandes : on tape « powershell » puis les 3 commandes, sans terminer l’installation.',
+          'La première fois, PowerShell demande d’installer le fournisseur NuGet : il faut répondre Oui, il sert à télécharger le script.',
+          'Sans -Online, le script peut aussi produire un fichier CSV (-OutputFile), à importer ensuite dans Intune.',
+          'Après l’enregistrement, il faut attendre que le poste apparaisse dans Intune avec son profil attribué avant de le démarrer chez l’utilisateur.',
         ],
       },
       {
