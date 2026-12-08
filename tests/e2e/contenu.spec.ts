@@ -61,7 +61,14 @@ test.describe('Contenu', () => {
 
   test('veille : quatre thèmes, un article sourcé par thème', async ({ page }) => {
     await page.goto('/veille')
-    await expect(page.locator('main h2')).toHaveText(['5G et IA', 'RGPD et CNIL', 'Cryptomonnaies', 'Cybersécurité'])
+    await expect(page.locator('main h2')).toHaveText([
+      'Ma méthode',
+      '5G et IA',
+      'RGPD et CNIL',
+      'Cryptomonnaies',
+      'Cybersécurité',
+    ])
+    await expect(page.locator('#methode')).toContainText('Google Alertes')
     for (const theme of ['5g-ia', 'rgpd-cnil', 'cryptomonnaies', 'cybersecurite']) {
       await expect(page.locator(`[id="${theme}"] li a`), theme).toHaveCount(1)
     }

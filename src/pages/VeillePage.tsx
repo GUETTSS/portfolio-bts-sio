@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { Seo } from '../components/Seo'
 import { InProgress, PageTitle, Section } from '../components/ui'
-import { veilleArticles, veilleCategories } from '../data/veille'
+import { veilleArticles, veilleCategories, veilleMethode } from '../data/veille'
 import { formatDate, fr } from '../lib/content'
 import { articlePath } from '../lib/routes'
 import { sortByDate } from '../lib/veille'
@@ -19,6 +19,14 @@ export function VeillePage() {
         title="Veille"
         intro="Ma veille technologique et juridique, organisée en quatre thèmes. Chaque article est daté et sourcé."
       />
+
+      <Section id="methode" title="Ma méthode">
+        <ul className="max-w-3xl list-disc space-y-1.5 pl-5 text-muted marker:text-accent">
+          {veilleMethode.map((step) => (
+            <li key={step}>{fr(step)}</li>
+          ))}
+        </ul>
+      </Section>
 
       {veilleCategories.map((category) => {
         const articles = sortByDate(veilleArticles.filter((article) => article.category === category.id))

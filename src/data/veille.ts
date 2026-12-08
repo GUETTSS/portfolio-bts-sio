@@ -24,6 +24,13 @@ export const veilleCategories: VeilleCategory[] = [
   },
 ]
 
+/** Ma méthode de veille : outils réellement utilisés. */
+export const veilleMethode: string[] = [
+  'Google Alertes : une alerte par thème (« 5G intelligence artificielle », « CNIL sanction », « MiCA cryptoactifs », « CERT-FR alerte »), reçue par e-mail chaque semaine.',
+  'Vérification sur les sources officielles : CNIL, AMF, CERT-FR, et communiqués des entreprises.',
+  'Pour chaque article retenu : la date, la source, ce qu’il faut retenir et mon analyse.',
+]
+
 /**
  * Articles de veille : un sujet réel, daté, avec le lien d'origine de chaque source.
  * Aucune source ni publication ne doit être inventée. Le site les classe par thème et par date.

@@ -170,7 +170,9 @@ Rythme visé : environ 130 mots par minute. Si je suis en retard, je raccourcis 
 **→ Veille**
 
 > Ma veille est organisée en quatre thèmes : la 5G et l’IA, le RGPD et la CNIL, les
-> cryptomonnaies et la cybersécurité. Pour chaque thème, j’ai un article daté, avec ses sources
+> cryptomonnaies et la cybersécurité. J’ai créé une alerte Google Alertes par thème : je reçois
+> les nouveaux articles par e-mail chaque semaine, puis je vérifie l’information sur la source
+> officielle. Pour chaque thème, j’ai un article daté, avec ses sources
 > officielles : l’IA dans les antennes 5G de Bouygues Telecom, une sanction de la CNIL, la fin de
 > la période de transition MiCA pour les cryptomonnaies, et une alerte du CERT-FR sur OpenSSH.
 >
@@ -274,10 +276,13 @@ j’explique comment je chercherais.
 
 ### Veille
 
-- **Comment faites-vous votre veille ?** → Je m’appuie en priorité sur les sources officielles :
-  la CNIL pour le RGPD, l’AMF pour les cryptomonnaies, le CERT-FR pour les alertes de sécurité,
-  et les communiqués des entreprises pour la 5G. Pour chaque article, je note la date, la
-  source, ce qu’il faut retenir et mon analyse.
+- **Comment faites-vous votre veille ?** → Avec Google Alertes : une alerte par thème, par
+  exemple « CNIL sanction » ou « CERT-FR alerte », que je reçois par e-mail chaque semaine.
+  Ensuite, je vérifie l’information sur la source officielle : la CNIL pour le RGPD, l’AMF pour
+  les cryptomonnaies, le CERT-FR pour la sécurité, et les communiqués des entreprises pour la
+  5G. Pour chaque article, je note la date, la source, ce qu’il faut retenir et mon analyse.
+- **Pourquoi vérifier sur la source officielle ?** → Google Alertes remonte aussi des articles
+  de blogs ou de sites peu fiables : la source officielle garantit que l’information est exacte.
 - **Pourquoi la CNIL ne cite pas le nom de l’entreprise ?** → Elle a choisi de ne pas la nommer :
   le but est de rappeler les règles à toutes les entreprises.
 
