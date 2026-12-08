@@ -3,8 +3,8 @@
 Présentation du portfolio d’Imad Guettouche, BTS SIO option SISR.
 
 **Principe** : je parle en naviguant sur le site, une rubrique après l’autre, dans l’ordre du menu.
-Les indications **→ entre flèches** disent quelle page ouvrir. Les passages entre `[crochets]`
-sont à compléter avec mes vraies informations avant l’oral (je ne dois rien inventer).
+Les indications **→ entre flèches** disent quelle page ouvrir. Tout le contenu vient de mes
+vraies réalisations (je ne dois rien inventer).
 
 | Temps         | Partie                     | Page du site                        |
 | ------------- | -------------------------- | ----------------------------------- |
@@ -69,8 +69,9 @@ Rythme visé : environ 130 mots par minute. Si je suis en retard, je raccourcis 
 > travailler en mode projet, mettre à disposition un service et organiser son développement
 > professionnel.
 >
-> `[Si le tableau est en ligne : « Le voici » → ouvrir le PDF et montrer une ligne, par exemple
-> le déploiement Autopilot.]`
+> Le voici : une ligne par réalisation, en entreprise et en formation, et une colonne par
+> compétence. Par exemple, le déploiement Autopilot couvre quatre compétences : la gestion du
+> parc (C1), les incidents (C2), le mode projet (C4) et la mise à disposition d’un service (C5).
 
 **→ descendre sur « E6 — Situations professionnelles »**
 

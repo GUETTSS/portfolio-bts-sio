@@ -1,9 +1,9 @@
 import { FileText } from 'lucide-react'
 import { SheetSections } from '../components/SheetSections'
 import { Seo } from '../components/Seo'
-import { ButtonLink, InProgress, PageTitle, Section, Tags } from '../components/ui'
+import { ButtonLink, PageTitle, Section, Tags } from '../components/ui'
 import { btsCompetencies } from '../data/bts'
-import { e6Situations, tableauSynthese } from '../data/epreuves'
+import { e6Situations, realisations, tableauSynthese } from '../data/epreuves'
 import { fr } from '../lib/content'
 
 /** Épreuves : E5 (tableau de synthèse) et E6 (deux situations professionnelles). */
@@ -23,16 +23,70 @@ export function EpreuvesPage() {
       <Section
         id="e5"
         title="E5 — Tableau de synthèse"
-        intro="Le tableau de synthèse relie mes réalisations aux six compétences du bloc 1."
+        intro="Le tableau de synthèse relie mes réalisations, en entreprise et en formation, aux six compétences du bloc 1."
       >
-        {tableauSynthese.href ? (
-          <ButtonLink to={tableauSynthese.href}>
-            <FileText aria-hidden="true" className="size-4" strokeWidth={1.5} />
-            {tableauSynthese.title}
-          </ButtonLink>
-        ) : (
-          <InProgress>Tableau de synthèse en cours de rédaction.</InProgress>
+        {tableauSynthese.href && (
+          <div className="mb-8">
+            <ButtonLink to={tableauSynthese.href}>
+              <FileText aria-hidden="true" className="size-4" strokeWidth={1.5} />
+              {tableauSynthese.title}
+            </ButtonLink>
+          </div>
         )}
+
+        <div className="relative scroll-x">
+          <table className="w-full min-w-[44rem] border-collapse text-left text-[0.9rem]">
+            <caption className="sr-only">
+              Tableau de synthèse : mes réalisations et les compétences du bloc 1 qu’elles couvrent
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" className="border-b border-line-strong py-2 pr-4 font-medium text-fg">
+                  Réalisation
+                </th>
+                <th scope="col" className="border-b border-line-strong py-2 pr-4 font-medium text-fg">
+                  Lieu
+                </th>
+                <th scope="col" className="border-b border-line-strong py-2 pr-4 font-medium text-fg">
+                  Période
+                </th>
+                {btsCompetencies.map((competency) => (
+                  <th
+                    key={competency.id}
+                    scope="col"
+                    title={competency.title}
+                    className="border-b border-line-strong px-2 py-2 text-center font-medium text-fg"
+                  >
+                    {competency.id}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {realisations.map((realisation) => (
+                <tr key={realisation.title}>
+                  <th scope="row" className="border-b border-line py-2 pr-4 font-normal text-fg">
+                    {fr(realisation.title)}
+                  </th>
+                  <td className="border-b border-line py-2 pr-4 text-muted">{realisation.place}</td>
+                  <td className="border-b border-line py-2 pr-4 whitespace-nowrap text-muted">{realisation.period}</td>
+                  {btsCompetencies.map((competency) => (
+                    <td key={competency.id} className="border-b border-line px-2 py-2 text-center text-accent">
+                      {realisation.competencies.includes(competency.id) ? (
+                        <>
+                          <span aria-hidden="true">●</span>
+                          <span className="sr-only">Oui</span>
+                        </>
+                      ) : (
+                        <span className="sr-only">Non</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <h3 className="mt-12 display text-2xl text-fg">Les six compétences évaluées</h3>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">

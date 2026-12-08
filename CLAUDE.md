@@ -61,6 +61,9 @@ d'`import.meta.env`). Anciennes adresses redirigées (`legacyRedirects`, `NotFou
 - Script de l'oral (10 min) : `docs/script-oral.md`, à garder aligné sur les pages du site ;
   PDF régénéré par `npm run oral:pdf` (`docs/script-oral.pdf`) après chaque modification.
 - Veille : un article par thème, faits repris uniquement des sources officielles citées.
+- E5 : tableau de synthèse affiché depuis `realisations` (`src/data/epreuves.ts`), réalisations
+  réelles uniquement ; cases C1 à C6 proposées puis acceptées par l'utilisateur, à valider avec
+  son formateur. Si le PDF officiel arrive : `tableauSynthese.href`.
 - E6 : Réseau = compte rendu de TP du 23/09/2026 (services réseau Windows Server, captures dans
   `public/images/e6/reseau/`) ; Système = projet Autopilot (CV). Ateliers : faits du CV, de la
   veille et du fichier Packet Tracer du 02/06/2026 (A4, schéma `public/images/ateliers/a4/`). A4 Cisco retiré

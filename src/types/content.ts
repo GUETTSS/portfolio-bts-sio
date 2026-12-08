@@ -117,6 +117,15 @@ export interface SheetSection {
 
 /* ------------------------------------------------------------ Épreuves -- */
 
+/** Ligne du tableau de synthèse (E5) : une réalisation réelle et les compétences couvertes. */
+export interface Realisation {
+  title: string
+  /** Entreprise, formation ou personnel. */
+  place: string
+  period: string
+  competencies: BtsCompetencyId[]
+}
+
 /** Fiche de situation professionnelle de l'épreuve E6 : une « Réseau », une « Système ». */
 export interface E6Situation {
   id: 'reseau' | 'systeme'

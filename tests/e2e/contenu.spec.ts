@@ -27,6 +27,10 @@ test.describe('Contenu', () => {
     await expect(page.locator('#e5 ul.grid > li')).toHaveCount(6)
     await expect(page.locator('#e6 article')).toHaveCount(2)
     await expect(page.locator('#e6 [data-empty-state]')).toHaveCount(0)
+    await expect(page.locator('#e5 tbody tr')).toHaveCount(10)
+    await expect(page.locator('#e5 [data-empty-state]')).toHaveCount(0)
+    await page.setViewportSize({ width: 390, height: 844 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   })
 
   test('atelier professionnel : A1 à A3 sur une page (A4 retiré pour l’instant)', async ({ page }) => {

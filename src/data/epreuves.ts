@@ -1,14 +1,80 @@
-import type { DocumentLink, E6Situation } from '../types/content'
+import type { DocumentLink, E6Situation, Realisation } from '../types/content'
 
 /**
  * Épreuve E5 — tableau de synthèse.
- * Le document officiel fait référence : déposez le PDF dans public/documents/ puis renseignez
- * « href » (ex. '/documents/tableau-de-synthese.pdf'). Vide = « en cours de rédaction ».
+ * Réalisations réelles uniquement (CV, compte rendu de TP, veille, portfolio). Compétences
+ * cochées proposées par Claude et acceptées par l'utilisateur (« fais un truc, qu'importe »),
+ * à valider avec le formateur. Version PDF officielle : la déposer dans public/documents/ puis
+ * renseigner « href » ci-dessous (un bouton s'affiche alors au-dessus du tableau).
  */
 export const tableauSynthese: DocumentLink = {
   title: 'Tableau de synthèse (PDF)',
   href: '',
 }
+
+export const realisations: Realisation[] = [
+  {
+    title: 'Déploiement automatisé des postes (Windows Autopilot, Intune)',
+    place: 'Hôtel Costes',
+    period: 'Depuis 2025',
+    competencies: ['C1', 'C2', 'C4', 'C5'],
+  },
+  {
+    title: 'Packaging d’applications Win32 et conformité BitLocker (Intune)',
+    place: 'Hôtel Costes',
+    period: 'Depuis 2025',
+    competencies: ['C1', 'C5'],
+  },
+  {
+    title: 'Exchange Online et SharePoint : boîtes partagées, délégations, incidents de messagerie',
+    place: 'Hôtel Costes',
+    period: 'Depuis 2025',
+    competencies: ['C2', 'C5'],
+  },
+  {
+    title: 'Supervision des switchs, audit technique des chambres, cartographie du SI',
+    place: 'Hôtel Costes',
+    period: 'Depuis 2025',
+    competencies: ['C1'],
+  },
+  {
+    title: 'Support des équipes et suivi des tickets prestataires',
+    place: 'Hôtel Costes',
+    period: 'Depuis 2025',
+    competencies: ['C2'],
+  },
+  {
+    title:
+      'Automatisation : enregistrement des postes, synchronisation audio vers SharePoint, prototype Copilot Studio',
+    place: 'Hôtel Costes',
+    period: 'Depuis 2025',
+    competencies: ['C5'],
+  },
+  {
+    title: 'Services réseau Windows Server : routage et NAT, DNS, DHCP avec relais et basculement',
+    place: 'Formation (TP)',
+    period: '23/09/2026',
+    competencies: ['C5'],
+  },
+  {
+    title: 'Portfolio en ligne',
+    place: 'Personnel',
+    period: '2026',
+    competencies: ['C3', 'C6'],
+  },
+  {
+    title: 'Veille technologique et juridique',
+    place: 'Personnel',
+    period: '2026',
+    competencies: ['C6'],
+  },
+  {
+    title: 'Attestations SecNumacadémie, Atelier RGPD, SensCyber',
+    place: 'Formation',
+    period: '2025',
+    competencies: ['C6'],
+  },
+]
 
 /**
  * Épreuve E6 — deux fiches de situation professionnelle : « Réseau » et « Système ».
