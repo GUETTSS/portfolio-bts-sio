@@ -31,7 +31,7 @@ export const site: SiteConfig = {
   },
 
   searching:
-    'Je recherche une alternance en Bachelor Ingénierie No Code, IA et Business Solutions (ESGI), à la rentrée 2027.',
+    'Je recherche une alternance en Bachelor Ingénierie No Code, IA et Business Solutions (ESGI), à la rentrée 2027, à Paris ou en Île-de-France.',
 
   confidentiality:
     'Les missions menées en entreprise sont présentées dans le respect de la confidentialité de l’établissement : aucune donnée interne ou nominative n’est divulguée.',
