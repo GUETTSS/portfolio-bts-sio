@@ -40,8 +40,9 @@ Rythme visé : environ 130 mots par minute. Si je suis en retard, je raccourcis 
 > En parallèle, j’ai aussi travaillé comme agent de nuit à l’Hôtel de La Trémoille, ce qui m’a
 > appris à gérer les imprévus en autonomie.
 >
-> Mon objectif après le BTS, c’est un Bachelor Ingénierie DevOps à l’ESGI, en alternance, à la
-> rentrée 2027, pour progresser sur la conteneurisation, le CI/CD et le cloud.
+> Mon objectif après le BTS, c’est un Bachelor Ingénierie No Code, IA et Business Solutions à
+> l’ESGI, en alternance, à la rentrée 2027, pour concevoir des automatisations et des outils
+> utiles aux équipes métier.
 
 ## 2. L’entreprise et l’école — 1 min
 
@@ -210,7 +211,7 @@ annexe, à la fin de ce document.
 
 > Pour conclure : cette alternance m’a permis de travailler sur un vrai projet de déploiement,
 > de la configuration jusqu’à la mise en production, dans un environnement exigeant.
-> Elle m’a donné envie d’aller plus loin vers l’automatisation et le DevOps, d’où mon projet de
+> Elle m’a donné envie d’aller plus loin vers l’automatisation, le no code et l’IA, d’où mon projet de
 > Bachelor à l’ESGI.
 >
 > Merci de votre attention, je suis prêt à répondre à vos questions.

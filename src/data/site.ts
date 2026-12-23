@@ -30,7 +30,8 @@ export const site: SiteConfig = {
     fileName: 'CV-Imad-Guettouche.pdf',
   },
 
-  searching: 'Je recherche une alternance en Bachelor Ingénierie DevOps (ESGI), à la rentrée 2027.',
+  searching:
+    'Je recherche une alternance en Bachelor Ingénierie No Code, IA et Business Solutions (ESGI), à la rentrée 2027.',
 
   confidentiality:
     'Les missions menées en entreprise sont présentées dans le respect de la confidentialité de l’établissement : aucune donnée interne ou nominative n’est divulguée.',

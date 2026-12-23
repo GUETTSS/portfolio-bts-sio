@@ -5,7 +5,7 @@ export const about: AboutContent = {
   paragraphs: [
     'Je prépare un BTS SIO option SISR en alternance chez Ingetis. En entreprise, je suis technicien IT et assistant DSI à l’Hôtel Costes, un hôtel 5 étoiles parisien.',
     'Mon projet phare est le déploiement automatisé des postes avec Windows Autopilot et Intune. J’interviens aussi sur Microsoft 365, la supervision du réseau et le support des équipes.',
-    'Après le BTS, je souhaite poursuivre en Bachelor Ingénierie DevOps pour progresser sur la conteneurisation, le CI/CD et le cloud.',
+    'Après le BTS, je souhaite poursuivre en Bachelor Ingénierie No Code, IA et Business Solutions pour concevoir des automatisations et des outils utiles aux équipes métier.',
   ],
 
   timeline: [
@@ -40,7 +40,7 @@ export const about: AboutContent = {
     {
       kind: 'objectif',
       period: 'Rentrée 2027',
-      title: 'Bachelor 3e année Ingénierie DevOps, en alternance',
+      title: 'Bachelor 3e année Ingénierie No Code, IA et Business Solutions, en alternance',
       organization: 'ESGI',
       location: 'Paris',
     },
